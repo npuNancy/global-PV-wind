@@ -1,10 +1,11 @@
 # Custom
 *.zip
 test.ipynb
-Data/CMIP6/*
-Data/CMIP6_bcsd/*
-Data/position/*
-Data/processed/*
+ref_code
+data/CMIP6/*
+data/CMIP6_bcsd/*
+data/position/*
+data/processed/*
 
 
 # Byte-compiled / optimized / DLL files

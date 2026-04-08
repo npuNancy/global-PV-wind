@@ -1,0 +1,16 @@
+numpy<2.0
+pandas
+xarray
+h5py
+joblib
+scipy
+matplotlib
+cartopy
+ipykernel
+shapely
+tqdm
+netCDF4
+h5netcdf
+dask
+pvlib
+gsee
