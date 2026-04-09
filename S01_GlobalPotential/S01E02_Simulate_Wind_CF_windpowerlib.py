@@ -13,6 +13,7 @@
     pip install xarray numpy scipy netCDF4 tqdm
 """
 
+import argparse
 import numpy as np
 import xarray as xr
 from pathlib import Path
@@ -122,12 +123,27 @@ def apply_power_curve(
 # ─────────────────────────────────────────────────────────────────────────────
 
 
+def prepare_static(data_dir: str):
+    """加载粗糙度 & 构建功率曲线（只需执行一次）。"""
+    print("[准备] 加载粗糙度 & 构建功率曲线 ...")
+    z0_da = load_roughness(data_dir)
+    z0_np = z0_da.values  # (lat, lon)
+    log_ratio = compute_log_law_ratio(z0_np, HUB_HEIGHT, REF_HEIGHT)  # (lat, lon)
+    ws_curve, pw_curve, rated_kw = _get_power_curve_arrays()
+    return log_ratio, ws_curve, pw_curve, rated_kw
+
+
 def compute_global_wind_cf(
     data_dir: str,
     year: int,
     month: int,
     output_dir: str = "output",
     chunk_hours: int = 24,
+    *,
+    log_ratio: np.ndarray,
+    ws_curve: np.ndarray,
+    pw_curve: np.ndarray,
+    rated_kw: float,
 ) -> xr.DataArray:
     """
     计算指定年月的全球逐时风电容量因子。
@@ -138,9 +154,12 @@ def compute_global_wind_cf(
     year, month    : 目标年月
     output_dir     : 输出目录
     chunk_hours    : 每次处理的时间步数（控制内存）
+    log_ratio      : 预计算的对数律外推系数 (lat, lon)
+    ws_curve       : 功率曲线风速轴
+    pw_curve       : 功率曲线功率轴
+    rated_kw       : 额定功率 (kW)
     """
     hub_height = HUB_HEIGHT
-    ref_height = REF_HEIGHT
     tag = f"{year:04d}_{month:02d}"
 
     root = Path(data_dir) / "ERA5_land" / "global"
@@ -163,21 +182,8 @@ def compute_global_wind_cf(
         n_time = 50
     ### 测试代码 ####
 
-    # ── 2. 加载粗糙度 & 构建功率曲线 ────────────────────────────────────────
-    print("[2/4] 加载粗糙度 & 构建功率曲线 ...")
-    z0_da = load_roughness(data_dir)
-
-    # 对齐纬度方向（ERA5 可能 90→-90，粗糙度可能 -90→90）
-    if float(z0_da.latitude[0]) > float(z0_da.latitude[-1]) != float(ds_u10.latitude[0]) > float(ds_u10.latitude[-1]):
-        z0_da = z0_da.isel(latitude=slice(None, None, -1))
-
-    z0_np = z0_da.values  # (lat, lon)
-    log_ratio = compute_log_law_ratio(z0_np, hub_height, ref_height)  # (lat, lon)
-
-    # 通过 windpowerlib 数据库加载功率曲线
-    ws_curve, pw_curve, rated_kw = _get_power_curve_arrays()
-
-    # 获取坐标信息
+    # ── 2. 获取坐标信息 ────────────────────────────────────────────────────
+    print("[2/4] 获取坐标信息 ...")
     times = ds_u10.valid_time
     lats = ds_u10.latitude
     lons = ds_u10.longitude
@@ -257,32 +263,59 @@ def compute_global_wind_cf(
 # ─────────────────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
-    import argparse
 
     parser = argparse.ArgumentParser(description="全球逐时风电容量因子计算（ERA5-Land + 对数律外推）")
     parser.add_argument("--data_dir", default="data", help="数据根目录")
-    parser.add_argument("--year", type=int, required=True)
-    parser.add_argument("--month", type=int, required=True)
+    parser.add_argument("--years", default="2015-2024", help="年段 YYYY-YYYY，包含两端")
+    parser.add_argument("--months", default="", help="可选：逗号分隔月份（默认全年 1-12）")
     parser.add_argument("--output_dir", default="output", help="输出目录")
-    parser.add_argument("--chunk_hours", type=int, default=24, help="每次处理的小时数（控制内存）")
+    parser.add_argument("--chunk_hours", type=int, default=120, help="每次处理的小时数（控制内存）")
     args = parser.parse_args()
 
-    cf = compute_global_wind_cf(
-        data_dir=args.data_dir,
-        year=args.year,
-        month=args.month,
-        output_dir=args.output_dir,
-        chunk_hours=args.chunk_hours,
-    )
+    # ── 解析年月范围 ──────────────────────────────────────────────────────
+    y0, y1 = map(int, args.years.split("-"))
+    if args.months.strip():
+        month_list = [int(m) for m in args.months.split(",")]
+    else:
+        month_list = list(range(1, 13))
 
-    print("\n✓ 完成！")
-    print("统计信息：")
-    cf_land = cf.values[cf.values > 0]
-    if len(cf_land) > 0:
-        print(f"  有风时段平均 CF : {float(cf_land.mean()):.4f}")
-        print(f"  全局最大 CF     : {float(cf.max()):.4f}")
-        print(f"  有风时段占比     : {float((cf > 0).mean()):.2%}")
+    year_months = [(y, m) for y in range(y0, y1 + 1) for m in month_list]
+    print(f"共 {len(year_months)} 个年月待处理：{y0}-{y1}，月份 {month_list}")
+
+    # ── 加载粗糙度 & 构建功率曲线（只需一次） ──────────────────────────────
+    log_ratio, ws_curve, pw_curve, rated_kw = prepare_static(args.data_dir)
+
+    # ── 逐年月计算 ────────────────────────────────────────────────────────
+    for i, (year, month) in enumerate(year_months, 1):
+        print(f"\n{'='*60}")
+        print(f"[{i}/{len(year_months)}] 处理 {year}-{month:02d}")
+        print(f"{'='*60}")
+
+        cf = compute_global_wind_cf(
+            data_dir=args.data_dir,
+            year=year,
+            month=month,
+            output_dir=args.output_dir,
+            chunk_hours=args.chunk_hours,
+            log_ratio=log_ratio,
+            ws_curve=ws_curve,
+            pw_curve=pw_curve,
+            rated_kw=rated_kw,
+        )
+
+        cf_land = cf.values[cf.values > 0]
+        if len(cf_land) > 0:
+            print(f"  整体平均 CF : {float(cf.mean()):.4f}")
+            print(f"  有风时段平均 CF : {float(cf_land.mean()):.4f}")
+            print(f"  全局最大 CF     : {float(cf.max()):.4f}")
+            print(f"  有风时段占比     : {float((cf > 0).mean()):.2%}")
+
+    print("\n✓ 全部完成！")
 
 """
-python S01_GlobalPotential/S01E02_Simulate_Wind_CF_windpowerlib.py  --year 2000 --month 1
+# 处理 2015-2024 全部月份
+python S01_GlobalPotential/S01E02_Simulate_Wind_CF_windpowerlib.py --years 2015-2024
+
+# 仅处理 1 月和 7 月
+python S01_GlobalPotential/S01E02_Simulate_Wind_CF_windpowerlib.py --years 2015-2024 --months 1,7
 """

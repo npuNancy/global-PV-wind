@@ -67,10 +67,10 @@ def load_era5(data_dir: str, year: int, month: int) -> xr.Dataset:
     t2m = _open("t2m")
 
     ### 测试代码 ####
-    print("测试代码，仅保留前 50 个时间步（约两天）以加快调试速度。正式运行时请注释掉这一部分！")
-    ssrd = ssrd.isel(valid_time=slice(0, 50))
-    t2m = t2m.isel(valid_time=slice(0, 50))
-
+    if TEST:=False:
+        print("测试代码，仅保留前 50 个时间步（约两天）以加快调试速度。正式运行时请注释掉这一部分！")
+        ssrd = ssrd.isel(valid_time=slice(0, 50))
+        t2m = t2m.isel(valid_time=slice(0, 50))
     ### 测试代码 ####
 
     # ── ssrd: 日内累积 J/m² → 逐小时通量 W/m² ────────────────────────────────
@@ -431,7 +431,7 @@ def compute_global_pv_cf(
     try:
         # netCDF4 engine supports compression
         encoding = {"pv_cf": {"dtype": "float32", "zlib": True, "complevel": 4}}
-        cf_da.to_dataset().to_netcdf(nc_file, engine="netcdf4", encoding=encoding)
+        cf_da.to_dataset().to_netcdf(nc_file, engine="netcdf4")
     except Exception:
         # fallback: scipy engine without compression
         encoding = {"pv_cf": {"dtype": "float32"}}
@@ -450,27 +450,43 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description="全球逐时 PV 容量因子计算（GSEE + ERA5-Land）")
     parser.add_argument("--data_dir", default="data", help="ERA5 数据根目录")
-    parser.add_argument("--year", type=int, required=True)
-    parser.add_argument("--month", type=int, required=True)
+    parser.add_argument("--years", default="2015-2024", help="年段 YYYY-YYYY，包含两端")
+    parser.add_argument("--months", default="", help="可选：逗号分隔月份（默认全年 1-12）")
     parser.add_argument("--output_dir", default="output", help="输出目录")
     parser.add_argument("--n_jobs", type=int, default=-1, help="并行核数（-1=全核）")
     args = parser.parse_args()
 
-    cf = compute_global_pv_cf(
-        data_dir=args.data_dir,
-        year=args.year,
-        month=args.month,
-        output_dir=args.output_dir,
-        n_jobs=args.n_jobs,
-    )
+    # ── 解析年月范围 ──────────────────────────────────────────────────────
+    y0, y1 = map(int, args.years.split("-"))
+    if args.months.strip():
+        month_list = [int(m) for m in args.months.split(",")]
+    else:
+        month_list = list(range(1, 13))
 
-    print("\n✓ 完成！统计信息：")
-    print(f"  全局平均 CF : {float(cf.mean()):.4f}")
-    print(f"  全局最大 CF : {float(cf.max()):.4f}")
-    print(f"  白昼时段占比 : {float((cf > 0).mean()):.2%}")
+    year_months = [(y, m) for y in range(y0, y1 + 1) for m in month_list]
+    print(f"共 {len(year_months)} 个年月待处理：{y0}-{y1}，月份 {month_list}")
+
+
+    # ── 逐年月计算 ────────────────────────────────────────────────────────
+    for i, (year, month) in enumerate(year_months, 1):
+        print(f"\n{'='*60}")
+        print(f"[{i}/{len(year_months)}] 处理 {year}-{month:02d}")
+        print(f"{'='*60}")
+
+        cf = compute_global_pv_cf(
+            data_dir=args.data_dir,
+            year=year,
+            month=month,
+            output_dir=args.output_dir,
+            n_jobs=args.n_jobs,
+        )
+
+        print("\n✓ 完成！统计信息：")
+        print(f"  全局平均 CF : {float(cf.mean()):.4f}")
+        print(f"  全局最大 CF : {float(cf.max()):.4f}")
+        print(f"  白昼时段占比 : {float((cf > 0).mean()):.2%}")
 
 
 """
-# 调试（只跑前50个纬度行）
 python S01_GlobalPotential/S01E01_Simulate_Solar_CF_GSEE.py --year 2000 --month 1
 """
