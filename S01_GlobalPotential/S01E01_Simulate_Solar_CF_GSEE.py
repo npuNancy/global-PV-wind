@@ -482,6 +482,13 @@ if __name__ == "__main__":
         print(f"[{i}/{len(year_months)}] 处理 {year}-{month:02d}")
         print(f"{'='*60}")
 
+        """检查指定年月的 CF 文件是否已完成。"""
+        # 「文件存在」不代表「文件完整」
+        nc_file = Path(args.output_dir) / f"pv_cf_{year:04d}_{month:02d}.nc"
+        if nc_file.exists():
+            print(f"✓ 已存在：{nc_file}，跳过计算。")
+            continue
+
         cf = compute_global_pv_cf(
             data_dir   = args.data_dir,
             year       = year,
