@@ -1,7 +1,9 @@
 # Custom
 *.zip
 test.ipynb
-ref_code
+# ref_code
+data/*
+data/ERA5_land
 data/CMIP6/*
 data/CMIP6_bcsd/*
 data/position/*
