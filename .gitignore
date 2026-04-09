@@ -9,6 +9,8 @@ data/CMIP6_bcsd/*
 data/position/*
 data/processed/*
 
+output/*
+
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
