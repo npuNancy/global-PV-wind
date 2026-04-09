@@ -1,6 +1,6 @@
-numpy<2.0
 pandas
 xarray
+rioxarray
 h5py
 joblib
 scipy
@@ -13,4 +13,6 @@ netCDF4
 h5netcdf
 dask
 pvlib
-gsee
+windpowerlib
+# numpy
+# gsee
