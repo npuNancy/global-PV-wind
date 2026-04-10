@@ -277,7 +277,7 @@ if __name__ == "__main__":
     parser.add_argument("--data_dir", default="data", help="数据根目录")
     parser.add_argument("--years", default="2015-2024", help="年段 YYYY-YYYY，包含两端")
     parser.add_argument("--months", default="", help="可选：逗号分隔月份（默认全年 1-12）")
-    parser.add_argument("--output_dir", default="output", help="输出目录")
+    parser.add_argument("--output_dir", default="output/CFs_of_wind", help="输出目录")
     parser.add_argument("--chunk_hours", type=int, default=72, help="每次处理的小时数（控制内存）")
     args = parser.parse_args()
 

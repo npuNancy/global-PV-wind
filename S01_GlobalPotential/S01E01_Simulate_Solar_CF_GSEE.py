@@ -43,20 +43,21 @@ if not hasattr(pd.Series, "clip_upper"):
 import gsee.trigon as trigon
 
 # ── GSEE CSi 面板参数（来自 gsee/pv.py CSiPanel） ────────────────────────────
-R_IRRADIANCE = 1.0   # 参考辐照度 kW/m²
-R_TMOD       = 25.0  # 参考模组温度 °C
-C_TEMP_AMB   = 1.0   # 环境温度系数
+R_IRRADIANCE = 1.0  # 参考辐照度 kW/m²
+R_TMOD = 25.0  # 参考模组温度 °C
+C_TEMP_AMB = 1.0  # 环境温度系数
 C_TEMP_IRRAD = 35.0  # 辐照→温升系数 °C / (kW/m²)
 
 K1, K2, K3 = -0.017162, -0.040289, -0.004681
-K4, K5, K6 =  0.000148,  0.000169,  0.000005
+K4, K5, K6 = 0.000148, 0.000169, 0.000005
 
-SYSTEM_LOSS = 0.10   # 系统损耗（逆变器 + 线损等）
+SYSTEM_LOSS = 0.10  # 系统损耗（逆变器 + 线损等）
 
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 1. 辐照分解：GHI → 直接 + 漫射（Erbs 模型）
 # ─────────────────────────────────────────────────────────────────────────────
+
 
 def _erbs_diffuse_fraction(kt: np.ndarray) -> np.ndarray:
     """
@@ -68,8 +69,7 @@ def _erbs_diffuse_fraction(kt: np.ndarray) -> np.ndarray:
         1.0 - 0.09 * kt,
         np.where(
             kt <= 0.80,
-            (0.9511 - 0.1604 * kt + 4.388 * kt**2
-             - 16.638 * kt**3 + 12.336 * kt**4),
+            (0.9511 - 0.1604 * kt + 4.388 * kt**2 - 16.638 * kt**3 + 12.336 * kt**4),
             0.165,
         ),
     )
@@ -79,37 +79,36 @@ def _erbs_diffuse_fraction(kt: np.ndarray) -> np.ndarray:
 
 
 def compute_diffuse_fraction(
-    ghi: np.ndarray,       # (T, lat, lon), kW/m²
+    ghi: np.ndarray,  # (T, lat, lon), kW/m²
     times: pd.DatetimeIndex,
-    lats: np.ndarray,      # (lat,)
+    lats: np.ndarray,  # (lat,)
 ) -> np.ndarray:
     """计算逐时漫射分数，使用大气层外辐照度（ETR）+ Erbs 模型。"""
     T, nlat, nlon = ghi.shape
 
-    doy      = times.dayofyear.values.astype(float)
+    doy = times.dayofyear.values.astype(float)
     hour_utc = times.hour.values.astype(float)
 
-    B    = (2 * np.pi / 365) * (doy - 1)
+    B = (2 * np.pi / 365) * (doy - 1)
     decl = (
         0.006918
-        - 0.399912 * np.cos(B) + 0.070257 * np.sin(B)
-        - 0.006758 * np.cos(2 * B) + 0.000907 * np.sin(2 * B)
-        - 0.002697 * np.cos(3 * B) + 0.001480 * np.sin(3 * B)
+        - 0.399912 * np.cos(B)
+        + 0.070257 * np.sin(B)
+        - 0.006758 * np.cos(2 * B)
+        + 0.000907 * np.sin(2 * B)
+        - 0.002697 * np.cos(3 * B)
+        + 0.001480 * np.sin(3 * B)
     )
 
     Gsc = 1.367  # 太阳常数 kW/m²
-    E0  = (
-        1.000110 + 0.034221 * np.cos(B) + 0.001280 * np.sin(B)
-        + 0.000719 * np.cos(2 * B) + 0.000077 * np.sin(2 * B)
-    )
-    Et    = Gsc * E0                          # (T,)
-    omega = (hour_utc - 12) * np.radians(15) # (T,)
+    E0 = 1.000110 + 0.034221 * np.cos(B) + 0.001280 * np.sin(B) + 0.000719 * np.cos(2 * B) + 0.000077 * np.sin(2 * B)
+    Et = Gsc * E0  # (T,)
+    omega = (hour_utc - 12) * np.radians(15)  # (T,)
 
-    lat_rad = np.radians(lats)                # (nlat,)
-    cos_sza = (
-        np.sin(decl[:, None]) * np.sin(lat_rad[None, :])
-        + np.cos(decl[:, None]) * np.cos(lat_rad[None, :]) * np.cos(omega[:, None])
-    )
+    lat_rad = np.radians(lats)  # (nlat,)
+    cos_sza = np.sin(decl[:, None]) * np.sin(lat_rad[None, :]) + np.cos(decl[:, None]) * np.cos(
+        lat_rad[None, :]
+    ) * np.cos(omega[:, None])
     cos_sza = np.maximum(cos_sza, 0.0)
 
     etr = (Et[:, None] * cos_sza)[:, :, None]  # (T, lat, 1)
@@ -125,28 +124,29 @@ def compute_diffuse_fraction(
 # 2. GSEE 辐照几何（按纬度带批量）
 # ─────────────────────────────────────────────────────────────────────────────
 
+
 def _gsee_angles_for_lat(lat: float, times_utc: pd.DatetimeIndex) -> pd.DataFrame:
     """调用 GSEE trigon.sun_angles 为单一纬度计算太阳角。"""
-    coords    = (float(lat), 0.0)
-    rise_set  = trigon.sun_rise_set_times(times_utc, coords)
-    angles    = trigon.sun_angles(times_utc, coords, rise_set)
+    coords = (float(lat), 0.0)
+    rise_set = trigon.sun_rise_set_times(times_utc, coords)
+    angles = trigon.sun_angles(times_utc, coords, rise_set)
     return angles
 
 
 def _aperture_irrad_vectorized(
-    dir_horiz:  np.ndarray,   # (T, nlon), kW/m²
-    diff_horiz: np.ndarray,   # (T, nlon), kW/m²
-    angles:     pd.DataFrame, # (T,)
-    tilt_rad:   float,
-    azim_rad:   float,
+    dir_horiz: np.ndarray,  # (T, nlon), kW/m²
+    diff_horiz: np.ndarray,  # (T, nlon), kW/m²
+    angles: pd.DataFrame,  # (T,)
+    tilt_rad: float,
+    azim_rad: float,
 ) -> tuple[np.ndarray, np.ndarray]:
     """
     向量化版 GSEE trigon.aperture_irradiance（固定倾角）。
     返回 (plane_direct, plane_diffuse)，shape (T, nlon)，单位 kW/m²。
     """
-    sun_zen  = angles["sun_zenith"].values   # (T,) rad
-    sun_az   = angles["sun_azimuth"].values  # (T,) rad
-    duration = angles["duration"].values     # (T,) min
+    sun_zen = angles["sun_zenith"].values  # (T,) rad
+    sun_az = angles["sun_azimuth"].values  # (T,) rad
+    duration = angles["duration"].values  # (T,) min
 
     cos_zen = np.cos(sun_zen)
 
@@ -160,14 +160,13 @@ def _aperture_irrad_vectorized(
 
     # 入射角余弦
     sun_alt = np.pi / 2.0 - sun_zen
-    cos_inc = (
-        np.cos(sun_alt[:, None]) * np.cos(azim_rad - sun_az[:, None]) * np.sin(tilt_rad)
-        + np.sin(sun_alt[:, None]) * np.cos(tilt_rad)
-    )
+    cos_inc = np.cos(sun_alt[:, None]) * np.cos(azim_rad - sun_az[:, None]) * np.sin(tilt_rad) + np.sin(
+        sun_alt[:, None]
+    ) * np.cos(tilt_rad)
     cos_inc = np.maximum(cos_inc, 0.0)
 
-    plane_direct  = np.where(sun_alt[:, None] > 0, dni * cos_inc, 0.0)
-    plane_direct  = np.maximum(plane_direct, 0.0)
+    plane_direct = np.where(sun_alt[:, None] > 0, dni * cos_inc, 0.0)
+    plane_direct = np.maximum(plane_direct, 0.0)
     plane_diffuse = diff_horiz * (1.0 + np.cos(tilt_rad)) / 2.0
 
     return plane_direct, plane_diffuse
@@ -177,9 +176,10 @@ def _aperture_irrad_vectorized(
 # 3. GSEE c-Si 效率修正（向量化）
 # ─────────────────────────────────────────────────────────────────────────────
 
+
 def _csi_relative_efficiency(
     irradiance: np.ndarray,
-    tamb:       np.ndarray,
+    tamb: np.ndarray,
 ) -> np.ndarray:
     """c-Si 面板相对效率修正（GSEE CSiPanel 向量化版）。"""
     G_ = irradiance / R_IRRADIANCE
@@ -188,11 +188,7 @@ def _csi_relative_efficiency(
     with np.errstate(divide="ignore", invalid="ignore"):
         ln_G = np.where(G_ > 0, np.log(np.where(G_ > 0, G_, 1.0)), 0.0)
 
-    eff = (
-        1 + K1 * ln_G + K2 * ln_G**2
-        + T_ * (K3 + K4 * ln_G)
-        + K5 * T_ + K6 * T_**2
-    )
+    eff = 1 + K1 * ln_G + K2 * ln_G**2 + T_ * (K3 + K4 * ln_G) + K5 * T_ + K6 * T_**2
     return np.maximum(eff, 0.0)
 
 
@@ -200,28 +196,27 @@ def _csi_relative_efficiency(
 # 4. 单纬度带处理（供并行调用）
 # ─────────────────────────────────────────────────────────────────────────────
 
+
 def _process_lat_band(
-    lat_val:   float,
-    ghi_band:  np.ndarray,  # (T, nlon) kW/m²
-    fd_band:   np.ndarray,  # (T, nlon) 漫射分数
-    t2m_band:  np.ndarray,  # (T, nlon) °C
+    lat_val: float,
+    ghi_band: np.ndarray,  # (T, nlon) kW/m²
+    fd_band: np.ndarray,  # (T, nlon) 漫射分数
+    t2m_band: np.ndarray,  # (T, nlon) °C
     times_utc: pd.DatetimeIndex,
-    tilt_rad:  float,
-    azim_rad:  float,
+    tilt_rad: float,
+    azim_rad: float,
 ) -> np.ndarray:
     """计算单一纬度行的 CF，返回 (T, nlon)。"""
-    angles     = _gsee_angles_for_lat(lat_val, times_utc)
-    dir_horiz  = ghi_band * (1.0 - fd_band)
+    angles = _gsee_angles_for_lat(lat_val, times_utc)
+    dir_horiz = ghi_band * (1.0 - fd_band)
     diff_horiz = ghi_band * fd_band
 
-    plane_dir, plane_diff = _aperture_irrad_vectorized(
-        dir_horiz, diff_horiz, angles, tilt_rad, azim_rad
-    )
+    plane_dir, plane_diff = _aperture_irrad_vectorized(dir_horiz, diff_horiz, angles, tilt_rad, azim_rad)
     irrad = plane_dir + plane_diff
 
     eff = _csi_relative_efficiency(irrad, t2m_band)
-    cf  = irrad * eff * (1.0 - SYSTEM_LOSS)
-    cf  = np.clip(cf, 0.0, 1.0)
+    cf = irrad * eff * (1.0 - SYSTEM_LOSS)
+    cf = np.clip(cf, 0.0, 1.0)
     return cf.astype(np.float32)
 
 
@@ -229,12 +224,13 @@ def _process_lat_band(
 # 5. 单时间块 CF 计算
 # ─────────────────────────────────────────────────────────────────────────────
 
+
 def compute_cf_for_chunk(
-    ghi_np:    np.ndarray,        # (T, nlat, nlon) kW/m²
-    t2m_np:    np.ndarray,        # (T, nlat, nlon) °C
-    times:     pd.DatetimeIndex,  # 长度 T，UTC
-    lats:      np.ndarray,        # (nlat,)
-    n_jobs:    int = -1,
+    ghi_np: np.ndarray,  # (T, nlat, nlon) kW/m²
+    t2m_np: np.ndarray,  # (T, nlat, nlon) °C
+    times: pd.DatetimeIndex,  # 长度 T，UTC
+    lats: np.ndarray,  # (nlat,)
+    n_jobs: int = -1,
 ) -> np.ndarray:
     """
     对一个时间块内的所有格点计算 PV 容量因子。
@@ -266,19 +262,16 @@ def compute_cf_for_chunk(
         tilt_deg = abs(float(lat))
         azim_deg = 180.0 if float(lat) >= 0 else 0.0
         return _process_lat_band(
-            lat_val   = float(lat),
-            ghi_band  = ghi_np[:, i, :],
-            fd_band   = fd_np[:, i, :],
-            t2m_band  = t2m_np[:, i, :],
-            times_utc = times,
-            tilt_rad  = math.radians(tilt_deg),
-            azim_rad  = math.radians(azim_deg),
+            lat_val=float(lat),
+            ghi_band=ghi_np[:, i, :],
+            fd_band=fd_np[:, i, :],
+            t2m_band=t2m_np[:, i, :],
+            times_utc=times,
+            tilt_rad=math.radians(tilt_deg),
+            azim_rad=math.radians(azim_deg),
         )
 
-    results = Parallel(n_jobs=n_jobs, prefer="threads")(
-        delayed(_worker)(i, lat)
-        for i, lat in enumerate(lats)
-    )
+    results = Parallel(n_jobs=n_jobs, prefer="threads")(delayed(_worker)(i, lat) for i, lat in enumerate(lats))
 
     # ── 步骤 3：堆叠 (nlat,) × (T, nlon) → (T, nlat, nlon) ─────────────────
     cf_np = np.stack(results, axis=1).astype(np.float32)
@@ -288,6 +281,7 @@ def compute_cf_for_chunk(
 # ─────────────────────────────────────────────────────────────────────────────
 # 6. ssrd 差分：将单个时间块的累积辐照转为逐小时通量
 # ─────────────────────────────────────────────────────────────────────────────
+
 
 def _ssrd_to_ghi_chunk(
     ssrd_chunk: np.ndarray,  # (T_chunk+1, nlat, nlon)，J/m²，含"前一步"
@@ -300,15 +294,15 @@ def _ssrd_to_ghi_chunk(
 
     返回 shape (T_chunk, nlat, nlon)，kW/m²。
     """
-    ssrd_chunk = np.maximum(ssrd_chunk, 0.0)     # 负值修正
-    inc = np.diff(ssrd_chunk, axis=0)            # (T_chunk, nlat, nlon)
+    ssrd_chunk = np.maximum(ssrd_chunk, 0.0)  # 负值修正
+    inc = np.diff(ssrd_chunk, axis=0)  # (T_chunk, nlat, nlon)
 
     # 跨日 reset：差分为负 → 取当前累积值
     cur = ssrd_chunk[1:]
     inc = np.where(inc < 0, cur, inc)
 
     # 差分结果负值修正，转为 W/m²，再转为 kW/m²
-    ghi = np.maximum(inc, 0.0) / 3_600_000.0    # J/m² → kW/m²
+    ghi = np.maximum(inc, 0.0) / 3_600_000.0  # J/m² → kW/m²
     return ghi.astype(np.float32)
 
 
@@ -316,13 +310,14 @@ def _ssrd_to_ghi_chunk(
 # 8. 主函数：分块端到端处理
 # ─────────────────────────────────────────────────────────────────────────────
 
+
 def compute_global_pv_cf(
-    data_dir:   str,
-    year:       int,
-    month:      int,
+    data_dir: str,
+    year: int,
+    month: int,
     output_dir: str = "output",
     time_chunk: int = 24,
-    n_jobs:     int = -1,
+    n_jobs: int = -1,
 ) -> xr.DataArray:
     """
     计算指定年月的全球逐时 PV 容量因子（时间分块流式处理）。
@@ -344,23 +339,23 @@ def compute_global_pv_cf(
     cf_da : xr.DataArray，shape (valid_time, latitude, longitude)，值域 [0, 1]
     """
     root = Path(data_dir) / "ERA5_land" / "global"
-    tag  = f"{year:04d}_{month:02d}"
+    tag = f"{year:04d}_{month:02d}"
 
     logger.info(f"[1/4] 打开 ERA5-Land 数据（lazy）：{year}-{month:02d} ...")
     ssrd_ds = xr.open_dataset(root / "ssrd" / f"ssrd_{tag}.nc")
-    t2m_ds  = xr.open_dataset(root / "t2m"  / f"t2m_{tag}.nc")
+    t2m_ds = xr.open_dataset(root / "t2m" / f"t2m_{tag}.nc")
 
     ssrd_da = ssrd_ds["ssrd"]  # (T, lat, lon)
-    t2m_da  = t2m_ds["t2m"]   # (T, lat, lon)
+    t2m_da = t2m_ds["t2m"]  # (T, lat, lon)
 
-    lats = ssrd_da.latitude.values   # (nlat,)
+    lats = ssrd_da.latitude.values  # (nlat,)
     lons = ssrd_da.longitude.values  # (nlon,)
 
     # 完整时间轴（去掉第 0 步，因为差分后第 0 步没有有效前值）
     all_times_raw = pd.DatetimeIndex(ssrd_da.valid_time.values).tz_localize("UTC")
-    all_times     = all_times_raw[1:]   # 去首步
-    T_total       = len(all_times)      # 有效时间步总数
-    T_raw         = len(all_times_raw)  # 原始时间步总数（含首步）
+    all_times = all_times_raw[1:]  # 去首步
+    T_total = len(all_times)  # 有效时间步总数
+    T_raw = len(all_times_raw)  # 原始时间步总数（含首步）
 
     n_chunks = math.ceil(T_total / time_chunk)
     logger.info(f"      原始时间步: {T_raw}，有效时间步: {T_total}")
@@ -369,26 +364,26 @@ def compute_global_pv_cf(
 
     # ── 逐块计算，结果追加到 cf_all ──────────────────────────────────────────
     logger.info("[2/4] 逐块计算 CF ...")
-    cf_all   = []   # list of (T_chunk, nlat, nlon) float32 arrays
-    processed = 0   # 已处理的有效时间步数
+    cf_all = []  # list of (T_chunk, nlat, nlon) float32 arrays
+    processed = 0  # 已处理的有效时间步数
 
     for chunk_idx in tqdm(range(n_chunks), desc="  时间块", unit="块"):
 
         # 在原始时间轴上的范围：
         #   有效步 [processed, processed+chunk_size) 对应原始步
         #   [processed, processed+chunk_size+1)（多读一步作为差分的"前值"）
-        raw_start    = processed
-        raw_end      = min(processed + time_chunk + 1, T_raw)
+        raw_start = processed
+        raw_end = min(processed + time_chunk + 1, T_raw)
         actual_chunk = raw_end - raw_start - 1  # 本块实际有效步数
 
         # ── 加载本块原始数据（ssrd 含前值，t2m 不含） ────────────────────────
         ssrd_raw = ssrd_da.isel(valid_time=slice(raw_start, raw_end)).values
         # shape: (actual_chunk+1, nlat, nlon)
-        t2m_raw  = t2m_da.isel(valid_time=slice(raw_start + 1, raw_end)).values
+        t2m_raw = t2m_da.isel(valid_time=slice(raw_start + 1, raw_end)).values
         # shape: (actual_chunk, nlat, nlon)
 
         # ── ssrd 差分 → GHI (kW/m²) ──────────────────────────────────────────
-        ghi_np = _ssrd_to_ghi_chunk(ssrd_raw)   # (actual_chunk, nlat, nlon)
+        ghi_np = _ssrd_to_ghi_chunk(ssrd_raw)  # (actual_chunk, nlat, nlon)
         del ssrd_raw
         gc.collect()
 
@@ -402,16 +397,16 @@ def compute_global_pv_cf(
 
         # ── 计算 CF，追加到 cf_all ────────────────────────────────────────────
         cf_chunk = compute_cf_for_chunk(
-            ghi_np = ghi_np,
-            t2m_np = t2m_np,
-            times  = times_chunk,
-            lats   = lats,
-            n_jobs = n_jobs,
+            ghi_np=ghi_np,
+            t2m_np=t2m_np,
+            times=times_chunk,
+            lats=lats,
+            n_jobs=n_jobs,
         )
         del ghi_np, t2m_np
         gc.collect()
 
-        cf_all.append(cf_chunk)   # 保留在内存，等待最终拼接
+        cf_all.append(cf_chunk)  # 保留在内存，等待最终拼接
         processed += actual_chunk
 
     ssrd_ds.close()
@@ -425,23 +420,23 @@ def compute_global_pv_cf(
 
     cf_da = xr.DataArray(
         cf_np,
-        dims   = ["valid_time", "latitude", "longitude"],
-        coords = {
+        dims=["valid_time", "latitude", "longitude"],
+        coords={
             "valid_time": all_times.tz_localize(None),  # 去掉 tz，xarray 不支持 tz-aware
-            "latitude":   lats,
-            "longitude":  lons,
+            "latitude": lats,
+            "longitude": lons,
         },
-        name   = "pv_cf",
-        attrs  = {
-            "long_name":   "PV capacity factor (hourly)",
-            "units":       "1",
+        name="pv_cf",
+        attrs={
+            "long_name": "PV capacity factor (hourly)",
+            "units": "1",
             "description": (
                 "Hourly PV capacity factor computed with GSEE (c-Si panel, "
                 "optimal tilt = |lat|, system_loss=0.10, Erbs diffuse model)"
             ),
             "source": "ERA5-Land",
-            "year":   year,
-            "month":  month,
+            "year": year,
+            "month": month,
         },
     )
 
@@ -449,7 +444,7 @@ def compute_global_pv_cf(
     logger.info("[4/4] 写出 NetCDF ...")
     out_path = Path(output_dir)
     out_path.mkdir(parents=True, exist_ok=True)
-    nc_file  = out_path / f"pv_cf_{year:04d}_{month:02d}.nc"
+    nc_file = out_path / f"pv_cf_{year:04d}_{month:02d}.nc"
 
     encoding = {"pv_cf": {"dtype": "float32", "zlib": True, "complevel": 4}}
     cf_da.to_dataset().to_netcdf(nc_file, encoding=encoding)
@@ -466,22 +461,19 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description="全球逐时 PV 容量因子计算（GSEE + ERA5-Land）")
-    parser.add_argument("--data_dir",   default="data",   help="ERA5 数据根目录")
-    parser.add_argument("--years",      default="2015-2024", help="年段 YYYY-YYYY，包含两端")
-    parser.add_argument("--months",     default="",       help="逗号分隔月份（默认全年 1-12）")
-    parser.add_argument("--output_dir", default="output", help="输出目录")
-    parser.add_argument("--time_chunk", type=int, default=24,
-                        help="每块时间步数（默认 24；内存 16 GB 建议 12，64 GB 建议 48）")
-    parser.add_argument("--n_jobs",     type=int, default=-1, help="并行核数（-1=全核）")
+    parser.add_argument("--data_dir", default="data", help="ERA5 数据根目录")
+    parser.add_argument("--years", default="2015-2024", help="年段 YYYY-YYYY，包含两端")
+    parser.add_argument("--months", default="", help="逗号分隔月份（默认全年 1-12）")
+    parser.add_argument("--output_dir", default="output/CFs_of_solar", help="输出目录")
+    parser.add_argument(
+        "--time_chunk", type=int, default=24, help="每块时间步数（默认 24；内存 16 GB 建议 12，64 GB 建议 48）"
+    )
+    parser.add_argument("--n_jobs", type=int, default=-1, help="并行核数（-1=全核）")
     args = parser.parse_args()
 
     # 解析年月范围
     y0, y1 = map(int, args.years.split("-"))
-    month_list = (
-        [int(m) for m in args.months.split(",")]
-        if args.months.strip()
-        else list(range(1, 13))
-    )
+    month_list = [int(m) for m in args.months.split(",")] if args.months.strip() else list(range(1, 13))
     year_months = [(y, m) for y in range(y0, y1 + 1) for m in month_list]
     logger.info(f"共 {len(year_months)} 个年月待处理：{y0}-{y1}，月份 {month_list}")
     logger.info(f"time_chunk={args.time_chunk}，每块峰值内存 ≈ {args.time_chunk * 0.078:.1f} GB\n")
@@ -499,12 +491,12 @@ if __name__ == "__main__":
             continue
 
         cf = compute_global_pv_cf(
-            data_dir   = args.data_dir,
-            year       = year,
-            month      = month,
-            output_dir = args.output_dir,
-            time_chunk = args.time_chunk,
-            n_jobs     = args.n_jobs,
+            data_dir=args.data_dir,
+            year=year,
+            month=month,
+            output_dir=args.output_dir,
+            time_chunk=args.time_chunk,
+            n_jobs=args.n_jobs,
         )
 
         # print(f"\n✓ 完成！统计信息：")
