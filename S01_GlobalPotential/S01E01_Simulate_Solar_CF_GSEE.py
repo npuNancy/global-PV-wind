@@ -15,6 +15,7 @@
 """
 
 import gc
+import logging
 import math
 import warnings
 from pathlib import Path
@@ -24,6 +25,14 @@ import pandas as pd
 import xarray as xr
 from joblib import Parallel, delayed
 from tqdm import tqdm
+
+# ── 日志配置 ──────────────────────────────────────────────────────────────────
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(message)s",
+    datefmt="%Y-%m-%d %H:%M:%S",
+)
+logger = logging.getLogger(__name__)
 
 # ── pandas 兼容补丁（gsee 0.2.x 使用了已弃用的 clip_lower/clip_upper） ──────
 if not hasattr(pd.Series, "clip_lower"):
@@ -337,7 +346,7 @@ def compute_global_pv_cf(
     root = Path(data_dir) / "ERA5_land" / "global"
     tag  = f"{year:04d}_{month:02d}"
 
-    print(f"[1/4] 打开 ERA5-Land 数据（lazy）：{year}-{month:02d} ...")
+    logger.info(f"[1/4] 打开 ERA5-Land 数据（lazy）：{year}-{month:02d} ...")
     ssrd_ds = xr.open_dataset(root / "ssrd" / f"ssrd_{tag}.nc")
     t2m_ds  = xr.open_dataset(root / "t2m"  / f"t2m_{tag}.nc")
 
@@ -354,12 +363,12 @@ def compute_global_pv_cf(
     T_raw         = len(all_times_raw)  # 原始时间步总数（含首步）
 
     n_chunks = math.ceil(T_total / time_chunk)
-    print(f"      原始时间步: {T_raw}，有效时间步: {T_total}")
-    print(f"      维度: lat={len(lats)}, lon={len(lons)}")
-    print(f"      分块大小: {time_chunk} 步/块，共 {n_chunks} 块")
+    logger.info(f"      原始时间步: {T_raw}，有效时间步: {T_total}")
+    logger.info(f"      维度: lat={len(lats)}, lon={len(lons)}")
+    logger.info(f"      分块大小: {time_chunk} 步/块，共 {n_chunks} 块")
 
     # ── 逐块计算，结果追加到 cf_all ──────────────────────────────────────────
-    print("[2/4] 逐块计算 CF ...")
+    logger.info("[2/4] 逐块计算 CF ...")
     cf_all   = []   # list of (T_chunk, nlat, nlon) float32 arrays
     processed = 0   # 已处理的有效时间步数
 
@@ -409,7 +418,7 @@ def compute_global_pv_cf(
     t2m_ds.close()
 
     # ── 拼接所有块 → (T_total, nlat, nlon) ───────────────────────────────────
-    print("[3/4] 拼接并封装为 xarray ...")
+    logger.info("[3/4] 拼接并封装为 xarray ...")
     cf_np = np.concatenate(cf_all, axis=0).astype(np.float32)  # (T_total, nlat, nlon)
     del cf_all
     gc.collect()
@@ -437,14 +446,14 @@ def compute_global_pv_cf(
     )
 
     # ── 写出 NetCDF ───────────────────────────────────────────────────────────
-    print("[4/4] 写出 NetCDF ...")
+    logger.info("[4/4] 写出 NetCDF ...")
     out_path = Path(output_dir)
     out_path.mkdir(parents=True, exist_ok=True)
     nc_file  = out_path / f"pv_cf_{year:04d}_{month:02d}.nc"
 
     encoding = {"pv_cf": {"dtype": "float32", "zlib": True, "complevel": 4}}
     cf_da.to_dataset().to_netcdf(nc_file, encoding=encoding)
-    print(f"      已保存：{nc_file}")
+    logger.info(f"      已保存：{nc_file}")
 
     return cf_da
 
@@ -474,19 +483,19 @@ if __name__ == "__main__":
         else list(range(1, 13))
     )
     year_months = [(y, m) for y in range(y0, y1 + 1) for m in month_list]
-    print(f"共 {len(year_months)} 个年月待处理：{y0}-{y1}，月份 {month_list}")
-    print(f"time_chunk={args.time_chunk}，每块峰值内存 ≈ {args.time_chunk * 0.078:.1f} GB\n")
+    logger.info(f"共 {len(year_months)} 个年月待处理：{y0}-{y1}，月份 {month_list}")
+    logger.info(f"time_chunk={args.time_chunk}，每块峰值内存 ≈ {args.time_chunk * 0.078:.1f} GB\n")
 
     for i, (year, month) in enumerate(year_months, 1):
-        print(f"\n{'='*60}")
-        print(f"[{i}/{len(year_months)}] 处理 {year}-{month:02d}")
-        print(f"{'='*60}")
+        logger.info(f"\n{'='*60}")
+        logger.info(f"[{i}/{len(year_months)}] 处理 {year}-{month:02d}")
+        logger.info(f"{'='*60}")
 
         """检查指定年月的 CF 文件是否已完成。"""
         # 「文件存在」不代表「文件完整」
         nc_file = Path(args.output_dir) / f"pv_cf_{year:04d}_{month:02d}.nc"
         if nc_file.exists():
-            print(f"✓ 已存在：{nc_file}，跳过计算。")
+            logger.info(f"✓ 已存在：{nc_file}，跳过计算。")
             continue
 
         cf = compute_global_pv_cf(

@@ -14,11 +14,20 @@
 """
 
 import argparse
+import logging
 import numpy as np
 import xarray as xr
 from pathlib import Path
 from tqdm import tqdm
 from windpowerlib import WindTurbine
+
+# ── 日志配置 ──────────────────────────────────────────────────────────────────
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(message)s",
+    datefmt="%Y-%m-%d %H:%M:%S",
+)
+logger = logging.getLogger(__name__)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -125,7 +134,7 @@ def apply_power_curve(
 
 def prepare_static(data_dir: str):
     """加载粗糙度 & 构建功率曲线（只需执行一次）。"""
-    print("[准备] 加载粗糙度 & 构建功率曲线 ...")
+    logger.info("[准备] 加载粗糙度 & 构建功率曲线 ...")
     z0_da = load_roughness(data_dir)
     z0_np = z0_da.values  # (lat, lon)
     log_ratio = compute_log_law_ratio(z0_np, HUB_HEIGHT, REF_HEIGHT)  # (lat, lon)
@@ -165,31 +174,31 @@ def compute_global_wind_cf(
     root = Path(data_dir) / "ERA5_land" / "global"
 
     # ── 1. 打开 u10 / v10 数据集（惰性加载） ────────────────────────────────
-    print(f"[1/4] 打开 ERA5-Land 风速数据：{tag} ...")
+    logger.info(f"[1/4] 打开 ERA5-Land 风速数据：{tag} ...")
     ds_u10 = xr.open_dataset(root / "u10" / f"u10_{tag}.nc")
     ds_v10 = xr.open_dataset(root / "v10" / f"v10_{tag}.nc")
 
     n_time = ds_u10.sizes["valid_time"]
     n_lat = ds_u10.sizes["latitude"]
     n_lon = ds_u10.sizes["longitude"]
-    print(f"      维度：T={n_time}, lat={n_lat}, lon={n_lon}")
+    logger.info(f"      维度：T={n_time}, lat={n_lat}, lon={n_lon}")
 
     ### 测试代码 ####
-    if TEST:=False:
-        print("⚠ 测试代码，仅保留前 50 个时间步以加快调试速度。正式运行时请注释掉这一部分！")
+    if TEST := False:
+        logger.warning("⚠ 测试代码，仅保留前 50 个时间步以加快调试速度。正式运行时请注释掉这一部分！")
         ds_u10 = ds_u10.isel(valid_time=slice(0, 50))
         ds_v10 = ds_v10.isel(valid_time=slice(0, 50))
         n_time = 50
     ### 测试代码 ####
 
     # ── 2. 获取坐标信息 ────────────────────────────────────────────────────
-    print("[2/4] 获取坐标信息 ...")
+    logger.info("[2/4] 获取坐标信息 ...")
     times = ds_u10.valid_time
     lats = ds_u10.latitude
     lons = ds_u10.longitude
 
     # ── 3. 按时间块计算 CF ──────────────────────────────────────────────────
-    print(f"[3/4] 按时间块（{chunk_hours}h/块）计算风电 CF ...")
+    logger.info(f"[3/4] 按时间块（{chunk_hours}h/块）计算风电 CF ...")
     cf_all = np.empty((n_time, n_lat, n_lon), dtype=np.float32)
 
     for start in tqdm(range(0, n_time, chunk_hours), desc="  时间块"):
@@ -219,7 +228,7 @@ def compute_global_wind_cf(
     ds_v10.close()
 
     # ── 4. 封装为 xarray 并写出 NetCDF ──────────────────────────────────────
-    print("[4/4] 封装为 xarray 并写出 NetCDF ...")
+    logger.info("[4/4] 封装为 xarray 并写出 NetCDF ...")
     cf_da = xr.DataArray(
         cf_all,
         dims=["valid_time", "latitude", "longitude"],
@@ -253,7 +262,7 @@ def compute_global_wind_cf(
     except Exception:
         encoding = {"wind_cf": {"dtype": "float32"}}
         cf_da.to_dataset().to_netcdf(nc_file, encoding=encoding)
-    print(f"      已保存：{nc_file}")
+    logger.info(f"      已保存：{nc_file}")
 
     return cf_da
 
@@ -269,7 +278,7 @@ if __name__ == "__main__":
     parser.add_argument("--years", default="2015-2024", help="年段 YYYY-YYYY，包含两端")
     parser.add_argument("--months", default="", help="可选：逗号分隔月份（默认全年 1-12）")
     parser.add_argument("--output_dir", default="output", help="输出目录")
-    parser.add_argument("--chunk_hours", type=int, default=120, help="每次处理的小时数（控制内存）")
+    parser.add_argument("--chunk_hours", type=int, default=72, help="每次处理的小时数（控制内存）")
     args = parser.parse_args()
 
     # ── 解析年月范围 ──────────────────────────────────────────────────────
@@ -280,23 +289,22 @@ if __name__ == "__main__":
         month_list = list(range(1, 13))
 
     year_months = [(y, m) for y in range(y0, y1 + 1) for m in month_list]
-    print(f"共 {len(year_months)} 个年月待处理：{y0}-{y1}，月份 {month_list}")
+    logger.info(f"共 {len(year_months)} 个年月待处理：{y0}-{y1}，月份 {month_list}")
 
     # ── 加载粗糙度 & 构建功率曲线（只需一次） ──────────────────────────────
     log_ratio, ws_curve, pw_curve, rated_kw = prepare_static(args.data_dir)
 
     # ── 逐年月计算 ────────────────────────────────────────────────────────
     for i, (year, month) in enumerate(year_months, 1):
-        print(f"\n{'='*60}")
-        print(f"[{i}/{len(year_months)}] 处理 {year}-{month:02d}")
-        print(f"{'='*60}")
+        logger.info(f"\n{'='*60}")
+        logger.info(f"[{i}/{len(year_months)}] 处理 {year}-{month:02d}")
+        logger.info(f"{'='*60}")
 
-        
         """检查指定年月的 CF 文件是否已完成。"""
         # 「文件存在」不代表「文件完整」
         nc_file = Path(args.output_dir) / f"wind_cf_{year:04d}_{month:02d}.nc"
         if nc_file.exists():
-            print(f"✓ 已存在：{nc_file}，跳过计算。")
+            logger.info(f"✓ 已存在：{nc_file}，跳过计算。")
             continue
 
         cf = compute_global_wind_cf(
@@ -313,12 +321,12 @@ if __name__ == "__main__":
 
         cf_land = cf.values[cf.values > 0]
         if len(cf_land) > 0:
-            print(f"  整体平均 CF : {float(cf.mean()):.4f}")
-            print(f"  有风时段平均 CF : {float(cf_land.mean()):.4f}")
-            print(f"  全局最大 CF     : {float(cf.max()):.4f}")
-            print(f"  有风时段占比     : {float((cf > 0).mean()):.2%}")
+            logger.info(f"  整体平均 CF : {float(cf.mean()):.4f}")
+            logger.info(f"  有风时段平均 CF : {float(cf_land.mean()):.4f}")
+            logger.info(f"  全局最大 CF     : {float(cf.max()):.4f}")
+            logger.info(f"  有风时段占比     : {float((cf > 0).mean()):.2%}")
 
-    print("\n✓ 全部完成！")
+    logger.info("\n✓ 全部完成！")
 
 """
 # 处理 2015-2024 全部月份
