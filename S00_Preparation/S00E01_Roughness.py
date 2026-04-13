@@ -110,6 +110,10 @@ def main():
     ds = xr.open_dataset(src)
     da_lccs = ds["lccs_class"].isel(time=0).drop_vars("time", errors="ignore")
 
+    # 经度 lon 范围 [-180, 180] 调整为 [0, 360]
+    if da_lccs.lon.min() < 0:
+        da_lccs = da_lccs.assign_coords(lon=((da_lccs.lon + 360) % 360)).sortby("lon")
+
     print("2. 映射 LCCS → z0 ...")
     da_z0 = map_lccs_to_z0(da_lccs)
     da_z0.attrs = {
