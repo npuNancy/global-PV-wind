@@ -18,15 +18,15 @@ clear gridarea120
 CP_Area_PV = CP_PV_all*1000./(gridarea*10^6); % W/m2
 % max(max(a))
 % min(min(a))
-CP_Area_PV_lat(:,1) = [90-1/240:-1/120:-90+1/240]'; 
-CP_Area_PV_lat(:,2) = CP_Area_PV(:,1); 
+CP_Area_PV_lat(:,1) = [90-1/240:-1/120:-90+1/240]';
+CP_Area_PV_lat(:,2) = CP_Area_PV(:,1);
 
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/P_CN_12to20_year.mat'); % Ph_12to18_day kWh/yr
 Ph_12to18_day = P_CN_12to20_year/10^6/365;  % GWh/grid/day
 % Electricity by PV as an average of 2012 and 2018 (GWh/grid/day)
 % Electricity = Area * Ratio_Panel_Grid * Solar Radiation * Factor_shield *
 % 16.19% * Factor_temperature * 80.56%
-% load('../data/wind_kineticenergy_100m_mean.mat'); % E_100m_mean(4800x1950)
+% load('..\data\wind_kineticenergy_100m_mean.mat'); % E_100m_mean(4800x1950)
 % Wind kinetic energy for 100-m eight after accounting for slope 1979-2018 (kWh/yr)
 % Density 4D*14D, D=126 meters
 % 59.3% of kinetic energy is convertable to electricity
@@ -40,12 +40,12 @@ load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/LC_CN_xz.mat'
 % 16 barren; 17 water bodies; 255 unknown
 
 % Transmission of electricity 5
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/powerunit_w_pv_county.dat','-mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind\Code\1_PV_and_wind_power_plant_optimization\PV_power_potential/ANS/powerunit_w_pv_county.dat','-mat');
 powerunit = powerunit_w;
 clear powerunit_w
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/unitid_w_pv_county.dat','-mat');
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/unitid_all_w_pv_county.dat','-mat'); % 电厂id，电厂范围内所有面积
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/tranmission_lines_all.dat','-mat'); % lines
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind\Code\1_PV_and_wind_power_plant_optimization\PV_power_potential/ANS/unitid_w_pv_county.dat','-mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind\Code\1_PV_and_wind_power_plant_optimization\PV_power_potential/ANS/unitid_all_w_pv_county.dat','-mat'); % 电厂id，电厂范围内所有面积
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind\Code\1_PV_and_wind_power_plant_optimization\PV_power_potential/ANS/tranmission_lines_all.dat','-mat'); % lines
 unitid = unitid_w;
 unitid_all = unitid_all_w;
 clear unitid_w
@@ -81,7 +81,7 @@ idx01=find(LC_CN==15);
 suitablity(idx01)=0.1; % excluding water land
 clear idx01
 % clear LC_CN
-% save('H:/world/code/数据处理/PV/final0325/suitablity_PV_sameC.dat','suitablity');
+% save('H:\world\code\数据处理\PV\final0325\suitablity_PV_sameC.dat','suitablity');
 
 Ph_12to18_day=Ph_12to18_day.* suitablity;
 CP_PV_all=CP_PV_all.* suitablity;
@@ -113,23 +113,23 @@ for coun = 1:1:34
     if ~isempty (mp)
         powerunit1 = powerunit(mp,:);
         [mm1,nn1]=find(GADM_country120==coun);
-        
+
         country=zeros(21600,10800);
         country(sub2ind(size(country), mm1, nn1))=coun;
         country2 = country(min(mm1):max(mm1),min(nn1):max(nn1));
-        
-        
+
+
         unitid_all2=zeros(21600,10800);
         unitid_all2(sub2ind(size(unitid_all2), mm1, nn1))=unitid_all(sub2ind(size(unitid_all), mm1, nn1));
         unitid_all22 = unitid_all2(min(mm1):max(mm1),min(nn1):max(nn1));
         clear unitid_all2
-        
+
         unitid2=zeros(21600,10800);
         unitid2(sub2ind(size(unitid2), mm1, nn1))=unitid(sub2ind(size(unitid), mm1, nn1));
         unitid22 = unitid2(min(mm1):max(mm1),min(nn1):max(nn1));
         clear unitid2
-        
-        
+
+
         for ii=1:size(powerunit1,1)
             %     i=i+1;
             nummmm=powerunit1(ii,4);
@@ -217,7 +217,7 @@ for coun = 1:1:34
                         % Carbon for vegetation only
                         % For wind energy, there is no land-use change emission or land carbon sink change
                         if LC_CN(x,y)<=10 || LC_CN(x,y)==12 || LC_CN(x,y)==14
-%                             costs(id,4)=costs(id,4)+Carbon_density12030(x,y)*gridarea(x,y)*1000/6.67*suitablity(x,y); % land-use change emission t C/ha -> ton C
+                            %                             costs(id,4)=costs(id,4)+Carbon_density12030(x,y)*gridarea(x,y)*1000/6.67*suitablity(x,y); % land-use change emission t C/ha -> ton C
                             costs(id,4)=costs(id,4)+Carbon_density12030(x,y)*gridarea(x,y)*100*suitablity(x,y); % land-use change emission t C/ha -> ton C
                             costs(id,5)=costs(id,5)+land_sink(x,y)*gridarea(x,y)*suitablity(x,y); % land carbon sink gC/m2/yr -> ton C/yr
                         end
@@ -243,21 +243,21 @@ for coun = 35 % 1:192
             gridarea2(i,j)=abs(Rearth^2*(sin(((55-(i-1)/120+1/240)+1/120)*pi/180)-sin((55-(i-1)/120+1/240)*pi/180))*1/30*pi/180); %km2
         end
     end
-    
+
     [mp,np]=find(powerunit(:,5)==coun);
     powerunit1 = powerunit(mp,:);
     [mm1,nn1]=find(GADM_country120==coun);
-    
+
     country=zeros(21600,10800);
     country(sub2ind(size(country), mm1, nn1))=coun;
     country2 = country(35*120+1:75*120,(180+73)*30+1:(180+138)*30);
-    
-    
+
+
     unitid_all2=zeros(21600,10800);
     unitid_all2(sub2ind(size(unitid_all2), mm1, nn1))=unitid_all(sub2ind(size(unitid_all), mm1, nn1));
     unitid_all22 = unitid_all2(35*120+1:75*120,(180+73)*30+1:(180+138)*30);
     clear unitid_all2
-    
+
     unitid2=zeros(21600,10800);
     unitid2(sub2ind(size(unitid2), mm1, nn1))=unitid(sub2ind(size(unitid), mm1, nn1));
     unitid22 = unitid2(35*120+1:75*120,(180+73)*30+1:(180+138)*30);
@@ -338,23 +338,23 @@ for coun = 36:1:192
     if ~isempty (mp)
         powerunit1 = powerunit(mp,:);
         [mm1,nn1]=find(GADM_country120==coun);
-        
+
         country=zeros(21600,10800);
         country(sub2ind(size(country), mm1, nn1))=coun;
         country2 = country(min(mm1):max(mm1),min(nn1):max(nn1));
-        
-        
+
+
         unitid_all2=zeros(21600,10800);
         unitid_all2(sub2ind(size(unitid_all2), mm1, nn1))=unitid_all(sub2ind(size(unitid_all), mm1, nn1));
         unitid_all22 = unitid_all2(min(mm1):max(mm1),min(nn1):max(nn1));
         clear unitid_all2
-        
+
         unitid2=zeros(21600,10800);
         unitid2(sub2ind(size(unitid2), mm1, nn1))=unitid(sub2ind(size(unitid), mm1, nn1));
         unitid22 = unitid2(min(mm1):max(mm1),min(nn1):max(nn1));
         clear unitid2
-        
-        
+
+
         for ii=1:size(powerunit1,1)
             %     i=i+1;
             nummmm=powerunit1(ii,4);
@@ -442,7 +442,7 @@ for coun = 36:1:192
                         % Carbon for vegetation only
                         % For wind energy, there is no land-use change emission or land carbon sink change
                         if LC_CN(x,y)<=10 || LC_CN(x,y)==12 || LC_CN(x,y)==14
-%                             costs(id,4)=costs(id,4)+Carbon_density12030(x,y)*gridarea(x,y)*1000/6.67*suitablity(x,y); % land-use change emission t C/ha -> ton C
+                            %                             costs(id,4)=costs(id,4)+Carbon_density12030(x,y)*gridarea(x,y)*1000/6.67*suitablity(x,y); % land-use change emission t C/ha -> ton C
                             costs(id,4)=costs(id,4)+Carbon_density12030(x,y)*gridarea(x,y)*100*suitablity(x,y); % land-use change emission t C/ha -> ton C
                             costs(id,5)=costs(id,5)+land_sink(x,y)*gridarea(x,y)*suitablity(x,y); % land carbon sink gC/m2/yr -> ton C/yr
                         end
@@ -458,10 +458,10 @@ end
 
 t=costs;
 costs=t(1:id,:); % delete unused data
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/costunits01_2_all2.dat','costs','-v7.3');
-% save('F:/wyj/SR_12to18_day_power.dat','SR2','-v7.3');
-% save('F:/wyj/2costunits01.dat','costs','-v7.3');
-% save('F:/wyj/2SR_12to18_day_power.dat','SR2','-v7.3');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind\Code\1_PV_and_wind_power_plant_optimization\PV_power_potential/ANS/costunits01_2_all2.dat','costs','-v7.3');
+% save('F:\wyj\SR_12to18_day_power.dat','SR2','-v7.3');
+% save('F:\wyj\2costunits01.dat','costs','-v7.3');
+% save('F:\wyj\2SR_12to18_day_power.dat','SR2','-v7.3');
 
 % clear
 % toc
