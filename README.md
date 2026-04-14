@@ -34,3 +34,8 @@ Contact: rongwang@fudan.edu.cn
 2024年11月11日
 
 联系人：rongwang@fudan.edu.cn
+
+```bash
+cd 1_PV_and_wind_power_plant_optimization/UHV_station/
+matlab -batch "0_UHV_station0722"
+```

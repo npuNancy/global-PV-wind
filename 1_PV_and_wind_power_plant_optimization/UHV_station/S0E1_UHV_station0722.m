@@ -1,6 +1,9 @@
 tic
 clear;
-load('H:\global-PV-wind\Data\powerdemand_monhour2070_ele288_1112_2_max.mat')  % 288*34 % TWh/h 
+
+disp('Hello, MATLAB!');
+
+load('H:\global-PV-wind\Data\powerdemand_monhour2070_ele288_1112_2_max.mat')  % 288*34 % TWh/h
 powerdemand_pro2060_ele = sum(powerdemand_monhour2070_ele288)';
 clear powerdemand_monhour2070_ele288
 load('H:\global-PV-wind\Data\pro_CN_reg.mat') % 1.pro ID;2.region ID in China (1-7)
@@ -36,7 +39,7 @@ load('H:\global-PV-wind\Data\Area_country.mat') % km2
 Q1 = prctile(Area_country,25);
 [mmm,n]=find(Area_country>Q1);
 UHV_station = zeros(192,1);
-UHV_station(mmm,1) = 1; 
+UHV_station(mmm,1) = 1;
 
 %%
 load('H:\global-PV-wind\Data\GADM_country120_xz.mat')
@@ -87,16 +90,16 @@ for i = 1:size(mmm,1)
         end
         i
     end
-    
+
     if mmm(i)==35
-            position_c(n11:n11+6,3) = mmm(i); % country ID
-            position_c(n11:n11+6,4) = region_ID(floor(position_c(n11,3)),1);% region
-            position_c(n11:n11+6,5) = -1; % 0-3638,pro ID
-            position_c(n11:n11+6,6) = powerdemand_CN2060;
-            position_c(n11:n11+6,7) = [1:1:7]';
-            n11 = n11+7;
+        position_c(n11:n11+6,3) = mmm(i); % country ID
+        position_c(n11:n11+6,4) = region_ID(floor(position_c(n11,3)),1);% region
+        position_c(n11:n11+6,5) = -1; % 0-3638,pro ID
+        position_c(n11:n11+6,6) = powerdemand_CN2060;
+        position_c(n11:n11+6,7) = [1:1:7]';
+        n11 = n11+7;
         i
-    end    
+    end
 end
 
 [mmm,n]=find(UHV_station==0);
@@ -126,7 +129,7 @@ UHV_Station_country = [[1:1:size(position_c,1)]' position_c];
 save('H:\global-PV-wind\ANS\UHV_Station_country_all.mat', 'UHV_Station_country', '-v7.3')  % SubstatIon; row；col；country ID; region ID; pro ID(0-3638); power demand (TWh/year); REG(1-4)
 
 %% 计算UHV station之间的距离：580*580
-load('H:\global-PV-wind\ANS\UHV_Station_country_all.mat')  
+load('H:\global-PV-wind\ANS\UHV_Station_country_all.mat')
 UHV_Station_country(:,1)=[];
 position_c = UHV_Station_country;
 position_c(:,1) = 90-position_c(:,1)/120+1/240; % conversion of 行 to lat
