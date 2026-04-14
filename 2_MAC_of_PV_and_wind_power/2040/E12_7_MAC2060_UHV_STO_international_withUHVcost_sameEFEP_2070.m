@@ -1,27 +1,27 @@
 tic
 clear;
-load('H:\global-PV-wind\Data\r_module_hardwarecost_pv.mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/r_module_hardwarecost_pv.mat');
 % Module占代码中Moduleprice2的比例
 % 硬件成本占代码中Moduleprice2的比例
 r_module_hardwarecost_ons = 0.704960836;
 r_fixednomodule_hardwarecost_ons = 0.7493-r_module_hardwarecost_ons;
 
-load('H:\global-PV-wind\ANS\cho_county_all_pro2_8_2070_xz_2040C.mat'); % % 0是无需储能，1是机械储能，-1是化学储能
-load('H:\global-PV-wind\ANS\countryy_IX_county_all_pro2_8_2070.mat')
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\tranmission_lines_all.dat','-mat');  % lines
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/cho_county_all_pro2_8_2070_xz_2040C.mat'); % % 0是无需储能，1是机械储能，-1是化学储能
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/countryy_IX_county_all_pro2_8_2070.mat')
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/tranmission_lines_all.dat','-mat');  % lines
 idxm=find(lines(:,6)==0); numlines=idxm(end); % id of lines
 lines(numlines+1:end,:)=[];
-load('H:\global-PV-wind\ANS\cost_trans_8_2040_xzxz.mat')% million $和optpowerunit_IX顺序一样
-load('H:\global-PV-wind\ANS\CP_trans_8_2040_xzxz.mat')% MW
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/cost_trans_8_2040_xzxz.mat')% million $和optpowerunit_IX顺序一样
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CP_trans_8_2040_xzxz.mat')% MW
 
-load('H:\global-PV-wind\ANS\utilize_ratio_8_2040_xzxz.mat')  % power use efficiency with global electric transport and storage
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/utilize_ratio_8_2040_xzxz.mat')  % power use efficiency with global electric transport and storage
 utilize_ratio2060 =utilize_ratio2060_UHV_storage_inter;
 utilize_ratio2060(find(isnan(utilize_ratio2060)==1))=0;
 clear utilize_ratio2060_UHV_storage_inter
 numpowerunit = size(utilize_ratio2060,1);
 
-load('H:\global-PV-wind\ANS\storage_max_plant_8_2040_xzxz.mat')   % Maximum charging power, TWh/h
-load('H:\global-PV-wind\ANS\storage_year_plant_8_2040_xzxz.mat')  % Average annual electricity storage, TWh/year
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/storage_max_plant_8_2040_xzxz.mat')   % Maximum charging power, TWh/h
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/storage_year_plant_8_2040_xzxz.mat')  % Average annual electricity storage, TWh/year
 storage_max_plant = storage_max_plant_UHV_storage_inter;
 storage_year_plant = storage_inter_year_plant_UHV_storage;
 clear storage_max_plant_UHV_storage_inter
@@ -43,7 +43,7 @@ Co = 1.5/1000; % $/kWh
 Cp=1200; % $/kW
 Ce = 100; % 2018$/kWh
 
-load('H:\global-PV-wind\Data\discount_country.mat')
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/discount_country.mat')
 discount = discount/100;
 discount(35)=0.05;
 discount1yr_1 = zeros(192,1);
@@ -97,21 +97,21 @@ CP_trans(mmm,1) = CP_trans_IX(mmm,1);
 % clear Ip_mechanical
 % clear utilize_ratio2060
 
-save('H:\global-PV-wind\ANS\Cost_mechanical1_centralcase_county_all_pro2_8_2040_8_2040_2s_2070_test6xz.mat','Cost_mechanical1')
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/Cost_mechanical1_centralcase_county_all_pro2_8_2040_8_2040_2s_2070_test6xz.mat','Cost_mechanical1')
 
 %%
-% load('H:\global-PV-wind\ANS\utilize_ratio2060_UHV_storage_inter_county_all.mat')  % power use efficiency with global electric transport and storage
+% load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/utilize_ratio2060_UHV_storage_inter_county_all.mat')  % power use efficiency with global electric transport and storage
 % utilize_ratio2060 =utilize_ratio2060_UHV_storage_inter;
 % clear utilize_ratio2060_UHV_storage_inter
 %
-% load('H:\global-PV-wind\ANS\storage_max_plant_UHV_storage_inter_county_all.mat')   % Maximum charging power, TWh/h
-% load('H:\global-PV-wind\ANS\storage_year_plant_UHV_storage_inter_county_all.mat')  % Average annual electricity storage, TWh/year
+% load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/storage_max_plant_UHV_storage_inter_county_all.mat')   % Maximum charging power, TWh/h
+% load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/storage_year_plant_UHV_storage_inter_county_all.mat')  % Average annual electricity storage, TWh/year
 % storage_max_plant = storage_max_plant_UHV_storage_inter;
 % storage_year_plant = storage_inter_year_plant_UHV_storage;
 % clear storage_max_plant_UHV_storage_inter
 % clear storage_year_plant_UHV_storage_inter
-% load('H:\global-PV-wind\ANS\cost_trans_IX_all_battery_mechanical_all.mat')% million $和optpowerunit_IX顺序一样
-% load('H:\global-PV-wind\ANS\CP_trans_IX_all_battery_mechanical_all.mat')% MW
+% load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/cost_trans_IX_all_battery_mechanical_all.mat')% million $和optpowerunit_IX顺序一样
+% load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CP_trans_IX_all_battery_mechanical_all.mat')% MW
 
 lifetime_s = 15; % year
 lifetime_power = 25; % year
@@ -154,7 +154,7 @@ clear discount2yr_1
 
 r_y = (lifetime_power-lifetime_s)/lifetime_s;
 %
-load('H:\global-PV-wind\ANS\unitmin2040_8_2sxz.mat'); %% rIp=[595.73, 374.45, 327.22,280.78]./595.73;
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/unitmin2040_8_2sxz.mat'); %% rIp=[595.73, 374.45, 327.22,280.78]./595.73;
 unitmin_CHA = unitmin;
 unitmin(unitmin==1) = 11;
 unitmin(unitmin==2) = 7;
@@ -194,8 +194,8 @@ clear Cost_storage
 clear Ip_storage
 Cost_storage=Cost_storage1;
 clear Cost_storage1
-save('H:\global-PV-wind\ANS\Cost_storage_centralcase_county_all_pro2_8_2040_2s_2070_test6xz.mat','Cost_storage')
-save('H:\global-PV-wind\ANS\Ip_storageall_8_2040_2s_2070_test6xz.mat','Ip_storageall')  % kw
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/Cost_storage_centralcase_county_all_pro2_8_2040_2s_2070_test6xz.mat','Cost_storage')
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/Ip_storageall_8_2040_2s_2070_test6xz.mat','Ip_storageall')  % kw
 
 
 Cost_sto_ini = Cost_m_ini1;
@@ -203,9 +203,9 @@ Cost_sto_OM = Cost_m_OM1;
 [m,nnn]=find(cho==-1);
 Cost_sto_ini(m) = Cost_storage1_ini(m); % million $/y
 Cost_sto_OM(m) = Cost_storage1_OM1(m); % million $/y
-save('H:\global-PV-wind\ANS\Cost_sto_ini_centralcase_county_all_pro2_8_2040_2s_2070_test6xz.mat','Cost_sto_ini')
-save('H:\global-PV-wind\ANS\Cost_sto_OM_centralcase_county_all_pro2_8_2040_2s_2070_test6xz.mat','Cost_sto_OM')
-save('H:\global-PV-wind\ANS\discount1yr_centralcase_county_all_pro2_8_2040_2s_2070_test6xz.mat','discount1yr')
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/Cost_sto_ini_centralcase_county_all_pro2_8_2040_2s_2070_test6xz.mat','Cost_sto_ini')
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/Cost_sto_OM_centralcase_county_all_pro2_8_2040_2s_2070_test6xz.mat','Cost_sto_OM')
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/discount1yr_centralcase_county_all_pro2_8_2040_2s_2070_test6xz.mat','discount1yr')
 clear discount1yr
 
 %%
@@ -223,9 +223,9 @@ clear cost_trans_IX
 % utilize_ratio2060_trans_storage_plant_alone = utilize_ratio2060_2;
 utilize_ratio2060 = utilize_ratio2060_2;
 clear utilize_ratio2060_2
-save('H:\global-PV-wind\ANS\CP_trans_8_2040.mat','CP_trans') %  MW
-save('H:\global-PV-wind\ANS\Ip_storageall_8_2040.mat','Ip_storageall') % kW
-save('H:\global-PV-wind\ANS\Ie_storageall_8_2040.mat','Ie_storageall') % kWh
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CP_trans_8_2040.mat','CP_trans') %  MW
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/Ip_storageall_8_2040.mat','Ip_storageall') % kW
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/Ie_storageall_8_2040.mat','Ie_storageall') % kWh
 
 %%
 LR_PV2 = 0.18; %0.18; % 0.37; %  0.37 PV module
@@ -243,7 +243,7 @@ for nnna = 1:11
     cost_trans22(mm,1) = cost_trans(mm).*learnprice_trans(nnna);
 end
 
-save('H:\global-PV-wind\ANS\cost_trans22_8_2040.mat','cost_trans22') % million $和optpowerunit_IX顺序一样
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/cost_trans22_8_2040.mat','cost_trans22') % million $和optpowerunit_IX顺序一样
 
 
 %%
@@ -254,31 +254,31 @@ OMratio_PV = 0.01;
 OMratio_wind = 0.03;
 discountinverter=zeros(192,1);
 
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\optpowerunit_PV_100GW_3_2_all2_5%_inilow.mat'); %
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\powerunit_IX_PV_100GW_3_2_all2_5%_inilow.mat'); %
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\tranmission_lines_IX_100GW_3_2_all2_5%_inilow.mat');  % lines_IX
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/optpowerunit_PV_100GW_3_2_all2_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/powerunit_IX_PV_100GW_3_2_all2_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/tranmission_lines_IX_100GW_3_2_all2_5%_inilow.mat');  % lines_IX
 lines_IX(size(optpowerunit_PV,1)+1:end,:)=[];
 lines_IX_PV = lines_IX;
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\powerunit_num_IX_PV_100GW_3_2_all2_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/powerunit_num_IX_PV_100GW_3_2_all2_5%_inilow.mat'); %
 optpowerunit_PV(:,35) = 1;
 optpowerunit_PV(:,40) = powerunit_IX_PV; % 电厂编号
 clear powerunit_IX_PV
 
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\optpowerunit_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\powerunit_IX_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\tranmission_lines_IX_100GW_3_2_all_5%_inilow.mat');  % lines_IX
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Onshore wind_power potential/ANS/optpowerunit_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Onshore wind_power potential/ANS/powerunit_IX_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Onshore wind_power potential/ANS/tranmission_lines_IX_100GW_3_2_all_5%_inilow.mat');  % lines_IX
 lines_IX(size(optpowerunit_onshorewind,1)+1:end,:)=[];
 lines_IX_onshorewind = lines_IX;
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\powerunit_num_IX_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Onshore wind_power potential/ANS/powerunit_num_IX_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
 optpowerunit_onshorewind(:,35) = 2;
 optpowerunit_onshorewind(:,40) = powerunit_IX_onshorewind;
 
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Offshore wind_power potential\ANS\optpowerunit_offshorewind_100GW_county_5%.mat'); %
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Offshore wind_power potential\ANS\powerunit_IX_offshorewind_100GW_county_5%.mat'); %
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Offshore wind_power potential\ANS\tranmission_lines_IX_100GW_county_5%.mat');  % lines_IX
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Offshore wind_power potential/ANS/optpowerunit_offshorewind_100GW_county_5%.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Offshore wind_power potential/ANS/powerunit_IX_offshorewind_100GW_county_5%.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Offshore wind_power potential/ANS/tranmission_lines_IX_100GW_county_5%.mat');  % lines_IX
 lines_IX(size(optpowerunit_offshorewind,1)+1:end,:)=[];
 lines_IX_offshorewind = lines_IX;
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Offshore wind_power potential\ANS\off_pro_IX_100GW_county_5%.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Offshore wind_power potential/ANS/off_pro_IX_100GW_county_5%.mat'); %
 
 optpowerunit_offshorewind(:,20)=optpowerunit_offshorewind(:,8);
 optpowerunit_offshorewind(:,30)=optpowerunit_offshorewind(:,3)/1000; %MW
@@ -286,7 +286,7 @@ optpowerunit_offshorewind(:,35) = 3;
 optpowerunit_offshorewind(:,40) = powerunit_IX_offshorewind;
 
 % %
-% load('H:\global-PV-wind\ANS\ID_pro3.mat') % FID 	FIRST_ID_0  ID_country120_0214	FIRST_ID_1
+% load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/ID_pro3.mat') % FID 	FIRST_ID_0  ID_country120_0214	FIRST_ID_1
 % for i = 1:size(off_pro_IX,1)
 %     a = off_pro_IX(i,1);
 %     [m1,n1]=find(ID_pro(:,1)==a);
@@ -300,7 +300,7 @@ powerunit_num_IX_PV_ori = powerunit_num_IX_PV(:,5);
 powerunit_num_IX_onshorewind_ori = powerunit_num_IX_onshorewind(:,5);
 off_pro_IX_ori = off_pro_IX(:,2);
 
-load('H:\global-PV-wind\Data\region_ID_new0811.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/region_ID_new0811.mat'); %
 a = zeros(size(powerunit_num_IX_PV,1),1);
 b = zeros(size(powerunit_num_IX_onshorewind,1),1);
 c = zeros(size(off_pro_IX,1),1);
@@ -321,9 +321,9 @@ clear c
 clear m
 
 %% 根据mineral计算的太阳能和风能在40年内最多建厂数目
-load('H:\global-PV-wind\ANS\index_mineral_pv_time2_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070.mat') % 按照成本排序&考虑建厂时间后保留的PV电厂原始序号
-load('H:\global-PV-wind\ANS\index_mineral_ons_time2_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070.mat') % 按照成本排序&考虑建厂时间后保留的onshorewind电厂原始序号
-load('H:\global-PV-wind\ANS\index_mineral_off_time2_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070.mat') % 按照成本排序&考虑建厂时间后保留的offshorewind电厂原始序号
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/index_mineral_pv_time2_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070.mat') % 按照成本排序&考虑建厂时间后保留的PV电厂原始序号
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/index_mineral_ons_time2_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070.mat') % 按照成本排序&考虑建厂时间后保留的onshorewind电厂原始序号
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/index_mineral_off_time2_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070.mat') % 按照成本排序&考虑建厂时间后保留的offshorewind电厂原始序号
 
 [is,pos]=ismember(index_mineral_pv_time2,optpowerunit_PV(:,40));
 % is是与B大小一致的向量，如果在A中为1，不在为0
@@ -500,7 +500,7 @@ CP_cumsum_all = cumsum(optpowerunit_IX(:,30))/10^6;
 CF=sum(optpowerunit_IX(:,1))./sum(optpowerunit_IX(:,30))/8760*10^6;
 [B,IX]=sort(optpowerunit_IX(:,20),1);
 
-load('H:\global-PV-wind\Data\fossilfuel_emissionfactor.mat')  % kg CO2/kWh
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/fossilfuel_emissionfactor.mat')  % kg CO2/kWh
 EF_country = zeros(numpowerunit,1);
 for i = 1:1:192
     [m,n]=find(powerunit_country_IX_IX==i);
@@ -509,50 +509,50 @@ end
 clear fossilfuel_emissionfactor
 %%
 learnprice_region2_2 = ones(192,6,11);
-load('H:\global-PV-wind\ANS\learnprice_region_county0811_all_2_pro22_8_2040xz.mat'); % 10 regions * 6
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/learnprice_region_county0811_all_2_pro22_8_2040xz.mat'); % 10 regions * 6
 learnprice_region2_2(:,:,2) = learnprice_region;
-load('H:\global-PV-wind\ANS\learnprice_region_county0811_all_2_pro32_8_2040xz.mat'); % 10 regions * 6
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/learnprice_region_county0811_all_2_pro32_8_2040xz.mat'); % 10 regions * 6
 learnprice_region2_2(:,:,3) = learnprice_region;
-load('H:\global-PV-wind\ANS\learnprice_region_county0811_all_2_pro42_8_2040xz.mat'); % 10 regions * 6
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/learnprice_region_county0811_all_2_pro42_8_2040xz.mat'); % 10 regions * 6
 learnprice_region2_2(:,:,4) = learnprice_region;
-load('H:\global-PV-wind\ANS\learnprice_region_county0811_all_2_pro52_8_2040xz.mat'); % 10 regions * 6
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/learnprice_region_county0811_all_2_pro52_8_2040xz.mat'); % 10 regions * 6
 learnprice_region2_2(:,:,5) = learnprice_region;
-load('H:\global-PV-wind\ANS\learnprice_region_county0811_all_2_pro62_8_2040xz.mat'); % 10 regions * 6
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/learnprice_region_county0811_all_2_pro62_8_2040xz.mat'); % 10 regions * 6
 learnprice_region2_2(:,:,6) = learnprice_region;
-load('H:\global-PV-wind\ANS\learnprice_region_county0811_all_2_pro72_8_2040xz.mat'); % 10 regions * 6
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/learnprice_region_county0811_all_2_pro72_8_2040xz.mat'); % 10 regions * 6
 learnprice_region2_2(:,:,7) = learnprice_region;
-load('H:\global-PV-wind\ANS\learnprice_region_county0811_all_2_pro82_8_2040xz.mat'); % 10 regions * 6
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/learnprice_region_county0811_all_2_pro82_8_2040xz.mat'); % 10 regions * 6
 learnprice_region2_2(:,:,8) = learnprice_region;
-load('H:\global-PV-wind\ANS\learnprice_region_county0811_all_2_pro92_8_2040xz.mat'); % 10 regions * 6
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/learnprice_region_county0811_all_2_pro92_8_2040xz.mat'); % 10 regions * 6
 learnprice_region2_2(:,:,9) = learnprice_region;
-load('H:\global-PV-wind\ANS\learnprice_region_county0811_all_2_pro102_8_2040xz.mat'); % 10 regions * 6
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/learnprice_region_county0811_all_2_pro102_8_2040xz.mat'); % 10 regions * 6
 learnprice_region2_2(:,:,10) = learnprice_region;
-load('H:\global-PV-wind\ANS\learnprice_region_county0811_all_2_pro112_8_2040xz.mat'); % 10 regions * 6
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/learnprice_region_county0811_all_2_pro112_8_2040xz.mat'); % 10 regions * 6
 learnprice_region2_2(:,:,11) = learnprice_region;
 clear learnprice_region
 learnprice_region_nodiffuse = learnprice_region2_2;
 clear learnprice_region2_2
 
 learnprice_region2_2 = ones(192,6,11);
-load('H:\global-PV-wind\ANS\learnprice_region_county0811_all_2_diffuse_pro22_8_2040xz.mat'); % 10 regions * 6
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/learnprice_region_county0811_all_2_diffuse_pro22_8_2040xz.mat'); % 10 regions * 6
 learnprice_region2_2(:,:,2) = learnprice_region;
-load('H:\global-PV-wind\ANS\learnprice_region_county0811_all_2_diffuse_pro32_8_2040xz.mat'); % 10 regions * 6
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/learnprice_region_county0811_all_2_diffuse_pro32_8_2040xz.mat'); % 10 regions * 6
 learnprice_region2_2(:,:,3) = learnprice_region;
-load('H:\global-PV-wind\ANS\learnprice_region_county0811_all_2_diffuse_pro42_8_2040xz.mat'); % 10 regions * 6
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/learnprice_region_county0811_all_2_diffuse_pro42_8_2040xz.mat'); % 10 regions * 6
 learnprice_region2_2(:,:,4) = learnprice_region;
-load('H:\global-PV-wind\ANS\learnprice_region_county0811_all_2_diffuse_pro52_8_2040xz.mat'); % 10 regions * 6
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/learnprice_region_county0811_all_2_diffuse_pro52_8_2040xz.mat'); % 10 regions * 6
 learnprice_region2_2(:,:,5) = learnprice_region;
-load('H:\global-PV-wind\ANS\learnprice_region_county0811_all_2_diffuse_pro62_8_2040xz.mat'); % 10 regions * 6
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/learnprice_region_county0811_all_2_diffuse_pro62_8_2040xz.mat'); % 10 regions * 6
 learnprice_region2_2(:,:,6) = learnprice_region;
-load('H:\global-PV-wind\ANS\learnprice_region_county0811_all_2_diffuse_pro72_8_2040xz.mat'); % 10 regions * 6
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/learnprice_region_county0811_all_2_diffuse_pro72_8_2040xz.mat'); % 10 regions * 6
 learnprice_region2_2(:,:,7) = learnprice_region;
-load('H:\global-PV-wind\ANS\learnprice_region_county0811_all_2_diffuse_pro82_8_2040xz.mat'); % 10 regions * 6
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/learnprice_region_county0811_all_2_diffuse_pro82_8_2040xz.mat'); % 10 regions * 6
 learnprice_region2_2(:,:,8) = learnprice_region;
-load('H:\global-PV-wind\ANS\learnprice_region_county0811_all_2_diffuse_pro92_8_2040xz.mat'); % 10 regions * 6
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/learnprice_region_county0811_all_2_diffuse_pro92_8_2040xz.mat'); % 10 regions * 6
 learnprice_region2_2(:,:,9) = learnprice_region;
-load('H:\global-PV-wind\ANS\learnprice_region_county0811_all_2_diffuse_pro102_8_2040xz.mat'); % 10 regions * 6
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/learnprice_region_county0811_all_2_diffuse_pro102_8_2040xz.mat'); % 10 regions * 6
 learnprice_region2_2(:,:,10) = learnprice_region;
-load('H:\global-PV-wind\ANS\learnprice_region_county0811_all_2_diffuse_pro112_8_2040xz.mat'); % 10 regions * 6
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/learnprice_region_county0811_all_2_diffuse_pro112_8_2040xz.mat'); % 10 regions * 6
 learnprice_region2_2(:,:,11) = learnprice_region;
 clear learnprice_region
 learnprice_region = learnprice_region2_2;
@@ -776,7 +776,7 @@ phh_offshorewind(:,1) = cost_offshorewind_alone(:,1).*degrat40yr_offshorewind(4,
 % power generation
 phh_onshorewind_utilize_trans_storage(:,1) = cost_onshorewind_alone(:,1).*degrat40yr_onshorewind(4,:)'.*utilize_ratio2060;
 
-load('H:\global-PV-wind\Data\initialcost_ratio_country_0111low_off.mat')  % offshorewind的成本与China的对比
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/initialcost_ratio_country_0111low_off.mat')  % offshorewind的成本与China的对比
 for region = 1:1:192
     module_price_offshore = initialcost_ratio_country(region).*1.008; % USD/W
     for nnna = 1:11
@@ -791,7 +791,7 @@ for region = 1:1:192
         lcoee_PV(mm,3) = cost_PV_alone(mm,13)./disrate_PV(4,mm)'.*learnprice_region(region,2,nnna); % cost million USD
         % 5  connection to national grid
         lcoee_PV(mm,5) = cost_PV_alone(mm,11)./disrate_PV(4,mm)'.*learnprice_region(region,2,nnna); % cost million USD
-        
+
         % onshorewind
         % 1  fixed system cost
         lcoee_onshorewind(mm,1) = cost_onshorewind_alone(mm,14)./disrate_wind(4,mm)'.*r_module_hardwarecost_ons.*learnprice_region(region,3,nnna)+cost_onshorewind_alone(mm,14)./disrate_wind(4,mm)'.*r_fixednomodule_hardwarecost_ons.*learnprice_region(region,4,nnna)+cost_onshorewind_alone(mm,14)./disrate_wind(4,mm)'.*(1-r_module_hardwarecost_ons-r_fixednomodule_hardwarecost_ons).*learnprice_region_nodiffuse(region,4,nnna); % cost million USD
@@ -802,7 +802,7 @@ for region = 1:1:192
         lcoee_onshorewind(mm,3) = cost_onshorewind_alone(mm,13)./disrate_wind(4,mm)'.*learnprice_region(region,4,nnna); % cost million USD
         % 5  connection to national grid
         lcoee_onshorewind(mm,5) = cost_onshorewind_alone(mm,11)./disrate_wind(4,mm)'.*learnprice_region(region,4,nnna); % cost million USD
-        
+
         % offshorewind
         % 1  module cost
         lcoee_offshorewind(mm,1) = module_price_offshore.*CP_offshorewind_alone(mm,1).*learnprice_region(region,5,nnna); % cost million USD
@@ -877,13 +877,13 @@ lcoeeall_utilize_trans_storage_type = lcoeeall_utilize_trans_storage(:,1:9);
 lcoeeall_utilize_trans_storage_type(:,10) = Cost_storage;
 lcoeeall_utilize_trans_storage_type(:,11) = Cost_mechanical1;
 lcoeeall_utilize_trans_storage_type(:,12) = lcoeeall_utilize_trans_storage(:,11);
-save('H:\global-PV-wind\ANS\lcoeeall_utilize_trans_storage_type2_8_2040_2s_2070_test6xz.mat','lcoeeall_utilize_trans_storage_type', '-v7.3')  % billion kWh / year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/lcoeeall_utilize_trans_storage_type2_8_2040_2s_2070_test6xz.mat','lcoeeall_utilize_trans_storage_type', '-v7.3')  % billion kWh / year
 % 10是battery storage，11是mechanical storage, 12是UHV cost
 
 %%
-load('H:\global-PV-wind\Data\Powerdmeand_country_coal.mat'); % TWh,行：1-192号国家，193行是全球 % 列：2000-2020
-load('H:\global-PV-wind\Data\Powerdmeand_country_gas.mat'); % TWh,行：1-192号国家，193行是全球
-load('H:\global-PV-wind\Data\Powerdmeand_country_oil.mat'); % TWh,行：1-192号国家，193行是全球
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/Powerdmeand_country_coal.mat'); % TWh,行：1-192号国家，193行是全球 % 列：2000-2020
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/Powerdmeand_country_gas.mat'); % TWh,行：1-192号国家，193行是全球
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/Powerdmeand_country_oil.mat'); % TWh,行：1-192号国家，193行是全球
 a = Powerdmeand_country_coal+Powerdmeand_country_gas+Powerdmeand_country_oil;
 [m,n]=find(a(:,21)==0);
 clear a
@@ -917,12 +917,12 @@ clear r3
 optpowerunit_IX_ix = optpowerunit_IX(ixx,1); % LCOE从低到高的电厂
 powerunit_country_IX_IX_ix = powerunit_country_IX_IX(ixx,1); % LCOE从低到高的电厂
 
-load('H:\global-PV-wind\Data\EF_coal.mat'); % kg CO2/kWh
-load('H:\global-PV-wind\Data\EF_gas.mat'); % kg CO2/kWh
-load('H:\global-PV-wind\Data\EF_oil.mat'); % kg CO2/kWh
-load('H:\global-PV-wind\Data\Price_coal.mat'); % USD/kWh, 第一列是均值，第二列std
-load('H:\global-PV-wind\Data\Price_gas.mat'); % USD/kWh, 第一列是均值，第二列std
-load('H:\global-PV-wind\Data\Price_oil.mat'); % USD/kWh, 第一列是均值，第二列std
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/EF_coal.mat'); % kg CO2/kWh
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/EF_gas.mat'); % kg CO2/kWh
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/EF_oil.mat'); % kg CO2/kWh
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/Price_coal.mat'); % USD/kWh, 第一列是均值，第二列std
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/Price_gas.mat'); % USD/kWh, 第一列是均值，第二列std
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/Price_oil.mat'); % USD/kWh, 第一列是均值，第二列std
 for i = 1:192
     [m,n]=find(powerunit_country_IX_IX_ix==i);
     rp = cumsum(optpowerunit_IX_ix(m,1))./sum(optpowerunit_IX_ix(m,1));
@@ -950,7 +950,7 @@ for i = 1:size(ixx,1)
     emissionfactor(ixx(i),1) = emissionfactor_1(i,1);
     EP(ixx(i),1) = Price_1(i,1);
 end
-save('H:\global-PV-wind\ANS\emissionfactor_8_2040_2s_2070_test6xz.mat','emissionfactor', '-v7.3')
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/emissionfactor_8_2040_2s_2070_test6xz.mat','emissionfactor', '-v7.3')
 clear ixx_2_1
 clear emissionfactor_1
 clear Price_1
@@ -986,30 +986,30 @@ CO2_all_utilize_trans_storage(sub2ind(size(CO2_all_utilize_trans_storage), m, n)
 CO2_all_utilize_trans_storage(sub2ind(size(CO2_all_utilize_trans_storage), m, n))= CO2_offshorewind_all_utilize_trans_storage(sub2ind(size(CO2_offshorewind_all_utilize_trans_storage), m, n));
 
 %%
-% load('H:\global-PV-wind\ANS\EP_country.mat'); % electricity price, $/kWh
+% load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/EP_country.mat'); % electricity price, $/kWh
 CO2_all_utilize_trans_storage(CO2_all_utilize_trans_storage>0)=0;
 B_utilize_trans_storage = (sum(lcoeeall_utilize_trans_storage(:,1:11),2)-phhall_utilize_trans_storage(:,1).*EP*10^3)./(-CO2_all_utilize_trans_storage); %USD/t CO2
 B_m = lcoeeall_utilize_trans_storage_m./(-CO2_all_utilize_trans_storage);
 [m,n] = find(CO2_all_utilize_trans_storage==0);
 B_utilize_trans_storage(m,1) = Inf;
 B_m(m,1) = Inf;
-save('H:\global-PV-wind\ANS\B_m_8_2040_2s_2070_test6xz.mat','B_m', '-v7.3')  % billion kWh / year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/B_m_8_2040_2s_2070_test6xz.mat','B_m', '-v7.3')  % billion kWh / year
 
 LCOEE_utilize_trans_storage = (sum(lcoeeall_utilize_trans_storage(:,1:11),2))./phhall_utilize_trans_storage(:,1)/1000; % LCoE million USD2019/TWh->USD2019/kWh   ;
-save('H:\global-PV-wind\ANS\LCOE_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','LCOEE_all_utilize_trans_storage', '-v7.3')  % billion kWh / year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/LCOE_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','LCOEE_all_utilize_trans_storage', '-v7.3')  % billion kWh / year
 cost_all_withUHVcost =  (sum(lcoeeall_utilize_trans_storage(:,1:11),2)); % million USD2019
-save('H:\global-PV-wind\ANS\cost_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','cost_all_withUHVcost', '-v7.3')  % billion kWh / year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/cost_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','cost_all_withUHVcost', '-v7.3')  % billion kWh / year
 inicost_all_withUHVcost =  (sum(lcoeeall_utilize_trans_storage(:,1:8),2)); % million USD2019
-save('H:\global-PV-wind\ANS\inicost_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','inicost_all_withUHVcost', '-v7.3')  % billion kWh / year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/inicost_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','inicost_all_withUHVcost', '-v7.3')  % billion kWh / year
 phhall_utilize_trans_storage111 = phhall_utilize_trans_storage(:,1);
-% save('H:\global-PV-wind\ANS\Ph_UHV_STO_reg2_8_2040_2s_2070_test6xz.mat','phhall_utilize_trans_storage111', '-v7.3')  % billion kWh / year
-save('H:\global-PV-wind\ANS\Ph_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','phhall_utilize_trans_storage111', '-v7.3')  % billion kWh / year
+% save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/Ph_UHV_STO_reg2_8_2040_2s_2070_test6xz.mat','phhall_utilize_trans_storage111', '-v7.3')  % billion kWh / year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/Ph_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','phhall_utilize_trans_storage111', '-v7.3')  % billion kWh / year
 phhall_utilize_trans_storage111_year = phhall_utilize_trans_storage111./degrat40yr_onshorewind(4,:)';
-save('H:\global-PV-wind\ANS\Ph_UHV_STO_INT_year_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','phhall_utilize_trans_storage111_year', '-v7.3')  % billion kWh / year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/Ph_UHV_STO_INT_year_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','phhall_utilize_trans_storage111_year', '-v7.3')  % billion kWh / year
 
 cost = sum(lcoeeall_utilize_trans_storage(:,1:11),2); % million 2019 USD
-% save('H:\global-PV-wind\ANS\costtt_UHV_STO_reg2_8_2040_2s_2070_test6xz.mat','cost', '-v7.3')  %
-save('H:\global-PV-wind\ANS\costtt_UHV_STO_INT_county_all_withUHVcost2_8_2040_2s_2070_test6xz.mat','cost', '-v7.3')  % million 2019 USD
+% save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/costtt_UHV_STO_reg2_8_2040_2s_2070_test6xz.mat','cost', '-v7.3')  %
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/costtt_UHV_STO_INT_county_all_withUHVcost2_8_2040_2s_2070_test6xz.mat','cost', '-v7.3')  % million 2019 USD
 
 [B,IX_utilize_trans_storage]=sort(LCOEE_all_utilize_trans_storage);
 CP = optpowerunit_IX(:,30)/10^6; %TW
@@ -1026,7 +1026,7 @@ B_utilize_trans_storage_offshorewind= B_utilize_trans_storage(sub2ind(size(B_uti
 %% 成本分解
 cost_all = lcoeeall_utilize_trans_storage(:,1:11)/10^6; % trillion 2019 USD
 cost_all(:,12:13)  = lcoeeall_storage(:,1:2)/10^6; % trillion 2019 USD
-save('H:\global-PV-wind\ANS\cost_all_withUHVcost1004_pro2_8_2040_2s_2070_test6xz.mat','cost_all', '-v7.3')  % trillion 2019 USD
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/cost_all_withUHVcost1004_pro2_8_2040_2s_2070_test6xz.mat','cost_all', '-v7.3')  % trillion 2019 USD
 
 for cou = 1:192
     [m,n]=find(powerunit_country_IX_IX==cou);
@@ -1089,34 +1089,34 @@ CO2all_c_utilize_trans_storage_onshorewind= CO2all_c_utilize_trans_storage(sub2i
 CO2all_c_utilize_trans_storage_offshorewind= CO2all_c_utilize_trans_storage(sub2ind(size(CO2all_c_utilize_trans_storage), m, n));
 
 
-save('H:\global-PV-wind\ANS\CP_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','CP', '-v7.3')  % billion kWh / year
-save('H:\global-PV-wind\ANS\CO2_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','CO2all_c_utilize_trans_storage', '-v7.3')  % billion kWh / year
-save('H:\global-PV-wind\ANS\B_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','B_utilize_trans_storage', '-v7.3')  % billion kWh / year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CP_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','CP', '-v7.3')  % billion kWh / year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CO2_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','CO2all_c_utilize_trans_storage', '-v7.3')  % billion kWh / year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/B_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','B_utilize_trans_storage', '-v7.3')  % billion kWh / year
 
 
-save('H:\global-PV-wind\ANS\CO2_PV_year_STO_INT_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','CO2_PV_year', '-v7.3')  % billion kWh / year
-save('H:\global-PV-wind\ANS\CO2_onshorewind_year_STO_INT_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','CO2_onshorewind_year', '-v7.3')  % billion kWh / year
-save('H:\global-PV-wind\ANS\CO2_offshorewind_year_STO_INT_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','CO2_offshorewind_year', '-v7.3')  % billion kWh / year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CO2_PV_year_STO_INT_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','CO2_PV_year', '-v7.3')  % billion kWh / year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CO2_onshorewind_year_STO_INT_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','CO2_onshorewind_year', '-v7.3')  % billion kWh / year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CO2_offshorewind_year_STO_INT_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','CO2_offshorewind_year', '-v7.3')  % billion kWh / year
 
-% save('H:\global-PV-wind\ANS\CP_UHV_STO_reg2_8_2040_2s_2070_test6xz.mat','CP', '-v7.3')  % billion kWh / year
-% save('H:\global-PV-wind\ANS\CO2_UHV_STO_reg2_8_2040_2s_2070_test6xz.mat','CO2all_c_utilize_trans_storage', '-v7.3')  % billion kWh / year
-% save('H:\global-PV-wind\ANS\B_UHV_STO_reg2_8_2040_2s_2070_test6xz.mat','B_utilize_trans_storage', '-v7.3')  % billion kWh / year
-% save('H:\global-PV-wind\ANS\CP_UHV_STO2_8_2040_2s_2070_test6xz.mat','CP', '-v7.3')  % billion kWh / year
-% save('H:\global-PV-wind\ANS\CO2_UHV_STO2_8_2040_2s_2070_test6xz.mat','CO2all_c_utilize_trans_storage', '-v7.3')  % billion kWh / year
-% save('H:\global-PV-wind\ANS\B_UHV_STO2_8_2040_2s_2070_test6xz.mat','B_utilize_trans_storage', '-v7.3')  % billion kWh / year
+% save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CP_UHV_STO_reg2_8_2040_2s_2070_test6xz.mat','CP', '-v7.3')  % billion kWh / year
+% save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CO2_UHV_STO_reg2_8_2040_2s_2070_test6xz.mat','CO2all_c_utilize_trans_storage', '-v7.3')  % billion kWh / year
+% save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/B_UHV_STO_reg2_8_2040_2s_2070_test6xz.mat','B_utilize_trans_storage', '-v7.3')  % billion kWh / year
+% save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CP_UHV_STO2_8_2040_2s_2070_test6xz.mat','CP', '-v7.3')  % billion kWh / year
+% save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CO2_UHV_STO2_8_2040_2s_2070_test6xz.mat','CO2all_c_utilize_trans_storage', '-v7.3')  % billion kWh / year
+% save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/B_UHV_STO2_8_2040_2s_2070_test6xz.mat','B_utilize_trans_storage', '-v7.3')  % billion kWh / year
 
-save('H:\global-PV-wind\ANS\CO2_UHV_STO_INT_pv_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','CO2all_c_utilize_trans_storage_pv', '-v7.3')  % billion kWh / year
-save('H:\global-PV-wind\ANS\B_UHV_STO_INT_pv_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','B_utilize_trans_storage_pv', '-v7.3')  % billion kWh / year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CO2_UHV_STO_INT_pv_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','CO2all_c_utilize_trans_storage_pv', '-v7.3')  % billion kWh / year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/B_UHV_STO_INT_pv_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','B_utilize_trans_storage_pv', '-v7.3')  % billion kWh / year
 
-save('H:\global-PV-wind\ANS\CO2_UHV_STO_INT_ons_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','CO2all_c_utilize_trans_storage_onshorewind', '-v7.3')  % billion kWh / year
-save('H:\global-PV-wind\ANS\B_UHV_STO_INT_ons_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','B_utilize_trans_storage_onshorewind', '-v7.3')  % billion kWh / year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CO2_UHV_STO_INT_ons_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','CO2all_c_utilize_trans_storage_onshorewind', '-v7.3')  % billion kWh / year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/B_UHV_STO_INT_ons_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','B_utilize_trans_storage_onshorewind', '-v7.3')  % billion kWh / year
 
-save('H:\global-PV-wind\ANS\CO2_UHV_STO_INT_off_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','CO2all_c_utilize_trans_storage_offshorewind', '-v7.3')  % billion kWh / year
-save('H:\global-PV-wind\ANS\B_UHV_STO_INT_off_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','B_utilize_trans_storage_offshorewind', '-v7.3')  % billion kWh / year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CO2_UHV_STO_INT_off_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','CO2all_c_utilize_trans_storage_offshorewind', '-v7.3')  % billion kWh / year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/B_UHV_STO_INT_off_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','B_utilize_trans_storage_offshorewind', '-v7.3')  % billion kWh / year
 
 B_utilize_trans_storage(B_utilize_trans_storage==-inf)=inf;
 [B_utilize_trans_storage_IX,IX]=sort(B_utilize_trans_storage);
-save('H:\global-PV-wind\ANS\IX_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','IX', '-v7.3')  %
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/IX_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_2s_2070_test6xz.mat','IX', '-v7.3')  %
 
 lcoeeall_utilize_trans_storage_IX2=lcoeeall_utilize_trans_storage(IX,1:11);
 phhall_utilize_trans_storage_IX2=phhall_utilize_trans_storage(IX,1);
@@ -1310,8 +1310,8 @@ CP_cumsum_all(Index1,1)
 
 % carbon neutralityetrans_cou1_num2_1023_pro
 %%
-save('H:\global-PV-wind\ANS\B22_utilize_trans_storage_IX22_8_2040_2s_2070_test6xz.mat','B22_utilize_trans_storage_IX2', '-v7.3')  % billion kWh / year
-save('H:\global-PV-wind\ANS\CO2all2_c22_utilize_trans_storage_IX22_8_2040_2s_2070_test6xz.mat','CO2all2_c22_utilize_trans_storage_IX2', '-v7.3')  % billion kWh / year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/B22_utilize_trans_storage_IX22_8_2040_2s_2070_test6xz.mat','B22_utilize_trans_storage_IX2', '-v7.3')  % billion kWh / year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CO2all2_c22_utilize_trans_storage_IX22_8_2040_2s_2070_test6xz.mat','CO2all2_c22_utilize_trans_storage_IX2', '-v7.3')  % billion kWh / year
 figure
 plot(B22_utilize_trans_storage_IX2,-CO2all2_c22_utilize_trans_storage_IX2./10^3)
 hold on
@@ -1327,26 +1327,26 @@ axis([ -200 300 0 60]);
 CO2_cum = -CO2all_c2_utilize_trans_storage_IX2/10^3;
 MAC = B_utilize_trans_storage_IX2;
 CO2 = -CO2all_c_utilize_trans_storage_IX2/10^3;
-save('H:\global-PV-wind\ANS\CO2_8_2040_2s_2070_test6xz.mat','CO2'); %
-save('H:\global-PV-wind\ANS\MAC_8_2040_2s_2070_test6xz.mat','MAC'); %
-save('H:\global-PV-wind\ANS\CO2_cum_8_2040_2s_2070_test6xz.mat','CO2_cum'); %
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CO2_8_2040_2s_2070_test6xz.mat','CO2'); %
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/MAC_8_2040_2s_2070_test6xz.mat','MAC'); %
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CO2_cum_8_2040_2s_2070_test6xz.mat','CO2_cum'); %
 
-save('H:\global-PV-wind\ANS\optpowerunit_IX_8_2040_2s_2070_test6xz.mat','optpowerunit_IX'); %
-save('H:\global-PV-wind\ANS\powerunit_country_IX_IX_8_2040_2s_2070_test6xz.mat','powerunit_country_IX_IX'); %
-save('H:\global-PV-wind\ANS\lines_IX_IX_8_2040_2s_2070_test6xz.mat','lines_IX_IX'); %
-save('H:\global-PV-wind\ANS\emissionfactor_8_2040_2s_2070_test6xz.mat','emissionfactor'); %
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/optpowerunit_IX_8_2040_2s_2070_test6xz.mat','optpowerunit_IX'); %
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/powerunit_country_IX_IX_8_2040_2s_2070_test6xz.mat','powerunit_country_IX_IX'); %
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/lines_IX_IX_8_2040_2s_2070_test6xz.mat','lines_IX_IX'); %
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/emissionfactor_8_2040_2s_2070_test6xz.mat','emissionfactor'); %
 
 phhall_all2 = phhall_utilize_trans_storage./degrat40yr_PV(4,:)';
 % B_utilize_trans_storage = (sum(lcoeeall_utilize_trans_storage(:,1:11),2)-phhall_utilize_trans_storage(:,1).*EP*10^3)./(-CO2_all_utilize_trans_storage); %USD/t CO2
-save('H:\global-PV-wind\ANS\phhall_all2_8_2040_2s_2070_test6xz.mat','phhall_all2', '-v7.3')  % TWh / year
-save('H:\global-PV-wind\ANS\EP_8_2040_2s_2070_test6xz.mat','EP', '-v7.3')  % billion kWh / year
-save('H:\global-PV-wind\ANS\CO2_year_utilize_trans_storage_8_2040_2s_2070_test6xz.mat','CO2_year_utilize_trans_storage', '-v7.3')  % Mt CO2/year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/phhall_all2_8_2040_2s_2070_test6xz.mat','phhall_all2', '-v7.3')  % TWh / year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/EP_8_2040_2s_2070_test6xz.mat','EP', '-v7.3')  % billion kWh / year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CO2_year_utilize_trans_storage_8_2040_2s_2070_test6xz.mat','CO2_year_utilize_trans_storage', '-v7.3')  % Mt CO2/year
 
 [sum(lcoeeall_utilize_trans_storage_type) sum(-phhall_utilize_trans_storage(:,1).*EP*10^3)]
 
 lcoeeall_component = [lcoeeall_utilize_trans_storage_type, -phhall_utilize_trans_storage(:,1).*EP*10^3];
-save('H:\global-PV-wind\ANS\lcoeeall_component_8_2040_2s_2070_test6xz.mat','lcoeeall_component', '-v7.3')  %
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/lcoeeall_component_8_2040_2s_2070_test6xz.mat','lcoeeall_component', '-v7.3')  %
 
 
 degrat = degrat40yr_PV(4,:)';
-save('H:\global-PV-wind\ANS\degrat_8_2040_2s_2070_test6xz.mat','degrat', '-v7.3')  %
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/degrat_8_2040_2s_2070_test6xz.mat','degrat', '-v7.3')  %

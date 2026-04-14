@@ -1,18 +1,18 @@
 %%
 tic
 clear;
-load('H:\global-PV-wind\Data\S_offshorewind_1227_xzz_county.mat');
-load('H:\global-PV-wind\Data\SRTM_World2_xz.mat'); % m
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/S_offshorewind_1227_xzz_county.mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/SRTM_World2_xz.mat'); % m
 [m,n]=find(SRTM30_sea>-1);
 S_offshorewind(sub2ind(size(S_offshorewind), m, n))= 0;
-save('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Offshore wind_power potential\ANS\S_offshorewind_1227_xzz_county2.mat','S_offshorewind','-v7.3');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/S_offshorewind_1227_xzz_county2.mat','S_offshorewind','-v7.3');
 
 
 
 %%
 tic
 clear;
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Offshore wind_power potential\ANS\S_offshorewind_1227_xzz_county2.mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/S_offshorewind_1227_xzz_county2.mat');
 D = 164; %m
 Pwp = 8*10^6;%W
 CP_unit = Pwp/(7*D*7*D); %W/m2
@@ -25,7 +25,7 @@ grid_area = gridarea120 *ones(1,360*120)*10^6; % m2
 S_offshorewind=grid_area.*S_offshorewind;% m2
 
 CP = CP_unit.*S_offshorewind/1000; % kW
-save('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Offshore wind_power potential\ANS\CP1227_xzz_county.mat','CP','-v7.3'); % kW
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/CP1227_xzz_county.mat','CP','-v7.3'); % kW
 
 %%
 tic
@@ -34,16 +34,16 @@ clear;
 UTI_coef=0.95;
 ARR_coef=0.90;
 Other_coef=0.98;
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Offshore wind_power potential\ANS\S_offshorewind_1227_xzz_county2.mat');
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Offshore wind_power potential\ANS\CP1227_xzz_county.mat'); % kW
-load('H:\global-PV-wind\Data\dist_s120_1227_2_xz_county.mat'); % km
-load('H:\global-PV-wind\Data\SRTM_World2_xz.mat'); % m
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/S_offshorewind_1227_xzz_county2.mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/CP1227_xzz_county.mat'); % kW
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/dist_s120_1227_2_xz_county.mat'); % km
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/SRTM_World2_xz.mat'); % m
 clear m
 clear n
 SRTM30_sea2 = zeros(21600,43200);
 % [m,n]=find(S_offshorewind~=0 & SRTM30_sea>-1);
 % S_offshorewind(sub2ind(size(S_offshorewind), m, n))= 0;
-% save('H:\world1\code\数据处理\S_offshorewind12030.mat','S_offshorewind','-v7.3'); % kwh/h
+% save('H:/world1/code/数据处理/S_offshorewind12030.mat','S_offshorewind','-v7.3'); % kwh/h
 
 [m,n]=find(S_offshorewind~=0 & SRTM30_sea<=-1);
 SRTM30_sea2(sub2ind(size(SRTM30_sea2), m, n))= SRTM30_sea(sub2ind(size(SRTM30_sea), m, n));
@@ -65,8 +65,8 @@ clear m
 clear n
 clear SRTM30_sea
 
-load('H:\global-PV-wind\Data\CF_offshore_mean1224.mat'); % CF_offshore_mean1224
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/CF_offshore_mean1224.mat'); % CF_offshore_mean1224
 Ph = CP.*CF.*UTI_coef.*ARR_coef.*Ele_coef120.*Other_coef.*8760; % kwh/year
 P_noCF = CP.*UTI_coef.*ARR_coef.*Ele_coef120.*Other_coef; % kwh/h
-save('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Offshore wind_power potential\ANS\offshorewind_power_all1227_xzz_county.mat','Ph','-v7.3'); % kwh/year
-save('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Offshore wind_power potential\ANS\P_noCF_offshorewind_county.mat','P_noCF','-v7.3'); % kwh/h
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/offshorewind_power_all1227_xzz_county.mat','Ph','-v7.3'); % kwh/year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/P_noCF_offshorewind_county.mat','P_noCF','-v7.3'); % kwh/h

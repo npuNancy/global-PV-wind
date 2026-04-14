@@ -1,13 +1,13 @@
 %% 2070 C neutrality year, optimal path
 tic
 clear;
-load('H:\global-PV-wind\ANS\B_UHV_STO_INT_county_all_withUHVcost_pro2_8_2070_2s_2070_test6xz.mat')  % B_utilize_trans_storage
-load('H:\global-PV-wind\ANS\unitmin_global_IX_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070xz.mat');
-load('H:\global-PV-wind\ANS\optpowerunit_IX_8_2070_2s_2070_test6xz.mat'); %optpowerunit_IX
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/B_UHV_STO_INT_county_all_withUHVcost_pro2_8_2070_2s_2070_test6xz.mat')  % B_utilize_trans_storage
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/unitmin_global_IX_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070xz.mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/optpowerunit_IX_8_2070_2s_2070_test6xz.mat'); %optpowerunit_IX
 
-load('H:\global-PV-wind\Data\mineral_production2021.mat');  %  thousand metric tons/year
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/mineral_production2021.mat');  %  thousand metric tons/year
 mineral_production_all = sum(mineral_production2021*1000*5)/10^6; % Mt/10years
-load('H:\global-PV-wind\Data\mineral_CP.mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/mineral_CP.mat');
 % 9*5
 % 9行 为各类矿物：1 Copper, 2 Zinc, 3 Nickel, 4 Silicon,
 % 5 Manganese, 6 Chromium, 7 Molybdenum, 8 Rare earths, 9 Others

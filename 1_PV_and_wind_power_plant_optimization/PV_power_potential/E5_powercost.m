@@ -2,12 +2,12 @@
 % SOCIAL-ECONOMY 1
 tic
 clear;
-load('H:\global-PV-wind\Data\GADM_country120_xz2.mat')
-load('H:\global-PV-wind\Data\costland_PV120.mat');  % yuan/grid
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GADM_country120_xz2.mat')
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/costland_PV120.mat');  % yuan/grid
 
 
 % ENERGY Production 2
-load('H:\global-PV-wind\Data\CP_PV_all.mat'); % 21600x10800
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/CP_PV_all.mat'); % 21600x10800
 % Capacity power of PV KW
 Rearth =6371; % km
 for i = 180*120:-1:(0*120+1)
@@ -21,31 +21,31 @@ CP_Area_PV = CP_PV_all*1000./(gridarea*10^6); % W/m2
 CP_Area_PV_lat(:,1) = [90-1/240:-1/120:-90+1/240]'; 
 CP_Area_PV_lat(:,2) = CP_Area_PV(:,1); 
 
-load('H:\global-PV-wind\Data\P_CN_12to20_year.mat'); % Ph_12to18_day kWh/yr
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/P_CN_12to20_year.mat'); % Ph_12to18_day kWh/yr
 Ph_12to18_day = P_CN_12to20_year/10^6/365;  % GWh/grid/day
 % Electricity by PV as an average of 2012 and 2018 (GWh/grid/day)
 % Electricity = Area * Ratio_Panel_Grid * Solar Radiation * Factor_shield *
 % 16.19% * Factor_temperature * 80.56%
-% load('..\data\wind_kineticenergy_100m_mean.mat'); % E_100m_mean(4800x1950)
+% load('../data/wind_kineticenergy_100m_mean.mat'); % E_100m_mean(4800x1950)
 % Wind kinetic energy for 100-m eight after accounting for slope 1979-2018 (kWh/yr)
 % Density 4D*14D, D=126 meters
 % 59.3% of kinetic energy is convertable to electricity
 % t=(Ph_12to18_day./CP_PV_120_all); image(t,'cdatamapping','scaled'); % kWh/year/m2
 
 % GEOGRAPHIC DATA 5
-load('H:\global-PV-wind\Data\LC_CN_xz.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/LC_CN_xz.mat'); %
 % land use (%) 1-5 forests ENF/EBF/DNF/DBF/MF; 6 Closed Shrubland
 % 7 open Shrubland; 8 woody savanna; 9 savanna; 10 grassland; 11 wetland
 % 12 cropland; 13 urban; 14 cropland / vegetation mosaics; 15 snow / ice
 % 16 barren; 17 water bodies; 255 unknown
 
 % Transmission of electricity 5
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\powerunit_w_pv_county.dat','-mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/powerunit_w_pv_county.dat','-mat');
 powerunit = powerunit_w;
 clear powerunit_w
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\unitid_w_pv_county.dat','-mat');
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\unitid_all_w_pv_county.dat','-mat'); % 电厂id，电厂范围内所有面积
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\tranmission_lines_all.dat','-mat'); % lines
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/unitid_w_pv_county.dat','-mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/unitid_all_w_pv_county.dat','-mat'); % 电厂id，电厂范围内所有面积
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/tranmission_lines_all.dat','-mat'); % lines
 unitid = unitid_w;
 unitid_all = unitid_all_w;
 clear unitid_w
@@ -61,14 +61,14 @@ end
 gridarea = gridarea1200 * 4 *ones(1,360*30);% 1/120*1/30 单位：km2
 clear gridarea1200
 
-load('H:\global-PV-wind\Data\E_120cy_ori.mat')  % GWh/day/county各国家的各县分配的power demand
-load('H:\global-PV-wind\Data\Gasoline_120cy_ori.mat')  % GWh/day/county各国家的各县分配的power demand
-load('H:\global-PV-wind\Data\Diesel_120cy_ori.mat')  % GWh/day/county 各国家的各县分配的power demand
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/E_120cy_ori.mat')  % GWh/day/county各国家的各县分配的power demand
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/Gasoline_120cy_ori.mat')  % GWh/day/county各国家的各县分配的power demand
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/Diesel_120cy_ori.mat')  % GWh/day/county 各国家的各县分配的power demand
 E_120=E_120cy+Gasoline_120cy+Diesel_120cy;
 clear E_120cy
 clear Gasoline_120cy
 clear Diesel_120cy
-load('H:\global-PV-wind\Data\E_120cy.dat','-mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/E_120cy.dat','-mat');
 % E_120(1:2373,35) = E_120cy;
 E_120(1:2373,35) = E_120cy(1:2373,1);
 
@@ -81,14 +81,14 @@ idx01=find(LC_CN==15);
 suitablity(idx01)=0.1; % excluding water land
 clear idx01
 % clear LC_CN
-% save('H:\world\code\数据处理\PV\final0325\suitablity_PV_sameC.dat','suitablity');
+% save('H:/world/code/数据处理/PV/final0325/suitablity_PV_sameC.dat','suitablity');
 
 Ph_12to18_day=Ph_12to18_day.* suitablity;
 CP_PV_all=CP_PV_all.* suitablity;
-load('H:\global-PV-wind\Data\Carbon_density12030_xz.mat');  % g C m-2 yr-1
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/Carbon_density12030_xz.mat');  % g C m-2 yr-1
 % Spawn, S.A., Sullivan, C.C., Lark, T.J. et al. Harmonized global maps of above and belowground biomass carbon density in the year 2010. Sci Data 7, 112 (2020). https://doi.org/10.1038/s41597-020-0444-4
 
-load('H:\global-PV-wind\Data\carbonsink12030_xz.mat');  % g C m-2 yr-1
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/carbonsink12030_xz.mat');  % g C m-2 yr-1
 land_sink = carbonsink12030;
 clear carbonsink12030
 % Hengmao Wang-2022-Global Terrestrial Ecosystem Carbon Flux Inferred from TanSat XCO2 Retrievals
@@ -458,10 +458,10 @@ end
 
 t=costs;
 costs=t(1:id,:); % delete unused data
-save('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\costunits01_2_all2.dat','costs','-v7.3');
-% save('F:\wyj\SR_12to18_day_power.dat','SR2','-v7.3');
-% save('F:\wyj\2costunits01.dat','costs','-v7.3');
-% save('F:\wyj\2SR_12to18_day_power.dat','SR2','-v7.3');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/costunits01_2_all2.dat','costs','-v7.3');
+% save('F:/wyj/SR_12to18_day_power.dat','SR2','-v7.3');
+% save('F:/wyj/2costunits01.dat','costs','-v7.3');
+% save('F:/wyj/2SR_12to18_day_power.dat','SR2','-v7.3');
 
 % clear
 % toc

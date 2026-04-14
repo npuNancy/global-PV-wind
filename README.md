@@ -6,7 +6,7 @@ Data, code or files here may be modified.
 
 A notification will be released when there is update of the data.
 
-Please note that run '1_PV and wind power plant optimization' first to optimize spatial distribution and size of PV，onshorewind and offshore wind power plants, then run '2_MAC of PV and wind power' to obtain temporal distribution and matginal abatement cost of PV and wind power plants, lastly run '3_C neutrality' to obtain power composition in various year under C neutrality target year in 2040.
+Please note that run '1_PV_and_wind_power_plant_optimization' first to optimize spatial distribution and size of PV，onshorewind and offshore wind power plants, then run '2_MAC of PV and wind power' to obtain temporal distribution and matginal abatement cost of PV and wind power plants, lastly run '3_C neutrality' to obtain power composition in various year under C neutrality target year in 2040.
 
 Rong Wang
 
@@ -38,4 +38,5 @@ Contact: rongwang@fudan.edu.cn
 ```bash
 cd 1_PV_and_wind_power_plant_optimization/UHV_station/
 matlab -batch "0_UHV_station0722"
+matlab -batch "eval(fileread('test_5-1.m'))"
 ```

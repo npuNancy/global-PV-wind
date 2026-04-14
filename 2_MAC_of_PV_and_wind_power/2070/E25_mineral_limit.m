@@ -1,13 +1,13 @@
 %% 2070 C neutrality year, optimal path
 tic
 clear;
-load('H:\global-PV-wind\ANS\B_UHV_STO_INT_county_all_withUHVcost_pro2_8_2070_2s_2060s_test6.mat')  % B_utilize_trans_storage
-load('H:\global-PV-wind\ANS\unitmin_global_IX_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070.mat');
-load('H:\global-PV-wind\ANS\optpowerunit_IX_8_2070_2s_2060s_test6.mat'); %optpowerunit_IX
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/B_UHV_STO_INT_county_all_withUHVcost_pro2_8_2070_2s_2060s_test6.mat')  % B_utilize_trans_storage
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/unitmin_global_IX_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070.mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/optpowerunit_IX_8_2070_2s_2060s_test6.mat'); %optpowerunit_IX
 
-load('H:\global-PV-wind\Data\mineral_production2021.mat');  %  thousand metric tons/year
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/mineral_production2021.mat');  %  thousand metric tons/year
 mineral_production_all = sum(mineral_production2021*1000*5)/10^6; % Mt/10years
-load('H:\global-PV-wind\Data\mineral_CP.mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/mineral_CP.mat');
 % 9*5
 % 9行 为各类矿物：1 Copper, 2 Zinc, 3 Nickel, 4 Silicon,
 % 5 Manganese, 6 Chromium, 7 Molybdenum, 8 Rare earths, 9 Others
@@ -36,7 +36,7 @@ r_mineral_8 = mineral_8./repmat(mineral_production_all,10,1);
 % clear mineral_pv
 % clear mineral_ons
 % clear mineral_off
-% 
+%
 % for j = 1:10
 %     [m,n]=find(optpowerunit_IX(:,35)==1 & unitmin==j & B_utilize_trans_storage<=130.85);
 %     mineral_pv(j,:) = sum(optpowerunit_IX(m,30))*mineral_CP(:,1)'/1000; % MW*(kg MW-1)/1000→ton, 消耗的量
@@ -52,5 +52,5 @@ r_mineral_8 = mineral_8./repmat(mineral_production_all,10,1);
 
 
 
-save('H:\global-PV-wind\ANS\unitmin_global_IX_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070xz.mat','unitmin');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/unitmin_global_IX_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070xz.mat','unitmin');
 

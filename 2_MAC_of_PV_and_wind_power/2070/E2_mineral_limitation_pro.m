@@ -1,29 +1,29 @@
 tic
 clear;
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\optpowerunit_PV_100GW_3_2_all2_5%_inilow.mat'); %
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\powerunit_IX_PV_100GW_3_2_all2_5%_inilow.mat'); %
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\tranmission_lines_IX_100GW_3_2_all2_5%_inilow.mat');  % lines_IX
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/optpowerunit_PV_100GW_3_2_all2_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/powerunit_IX_PV_100GW_3_2_all2_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/tranmission_lines_IX_100GW_3_2_all2_5%_inilow.mat');  % lines_IX
 lines_IX(size(optpowerunit_PV,1)+1:end,:)=[];
 lines_IX_PV = lines_IX;
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\powerunit_num_IX_PV_100GW_3_2_all2_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/powerunit_num_IX_PV_100GW_3_2_all2_5%_inilow.mat'); %
 optpowerunit_PV(:,35) = 1;
 optpowerunit_PV(:,40) = powerunit_IX_PV;
 
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\optpowerunit_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\powerunit_IX_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\tranmission_lines_IX_100GW_3_2_all_5%_inilow.mat');  % lines_IX
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Onshore wind_power potential/ANS/optpowerunit_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Onshore wind_power potential/ANS/powerunit_IX_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Onshore wind_power potential/ANS/tranmission_lines_IX_100GW_3_2_all_5%_inilow.mat');  % lines_IX
 lines_IX(size(optpowerunit_onshorewind,1)+1:end,:)=[];
 lines_IX_onshorewind = lines_IX;
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\powerunit_num_IX_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Onshore wind_power potential/ANS/powerunit_num_IX_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
 optpowerunit_onshorewind(:,35) = 2;
 optpowerunit_onshorewind(:,40) = powerunit_IX_onshorewind;
 
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Offshore wind_power potential\ANS\optpowerunit_offshorewind_100GW_county_5%.mat'); %
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Offshore wind_power potential\ANS\powerunit_IX_offshorewind_100GW_county_5%.mat'); %
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Offshore wind_power potential\ANS\tranmission_lines_IX_100GW_county_5%.mat');  % lines_IX
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Offshore wind_power potential/ANS/optpowerunit_offshorewind_100GW_county_5%.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Offshore wind_power potential/ANS/powerunit_IX_offshorewind_100GW_county_5%.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Offshore wind_power potential/ANS/tranmission_lines_IX_100GW_county_5%.mat');  % lines_IX
 lines_IX(size(optpowerunit_offshorewind,1)+1:end,:)=[];
 lines_IX_offshorewind = lines_IX;
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Offshore wind_power potential\ANS\off_pro_IX_100GW_county_5%.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Offshore wind_power potential/ANS/off_pro_IX_100GW_county_5%.mat'); %
 % 1.power plant ID;2 country;3 pro;4 county
 optpowerunit_offshorewind(:,20)=optpowerunit_offshorewind(:,8);
 optpowerunit_offshorewind(:,30)=optpowerunit_offshorewind(:,3)/1000; %MW
@@ -31,7 +31,7 @@ optpowerunit_offshorewind(:,35) = 3;
 optpowerunit_offshorewind(:,40) = powerunit_IX_offshorewind;
 
 %
-% load('H:\world\code\ID_pro3.mat') % FID 	FIRST_ID_0  ID_country120_0214	FIRST_ID_1
+% load('H:/world/code/ID_pro3.mat') % FID 	FIRST_ID_0  ID_country120_0214	FIRST_ID_1
 % for i = 1:size(off_pro_IX,1)
 %     a = off_pro_IX(i,1);
 %     [m1,n1]=find(ID_pro(:,1)==a);
@@ -45,7 +45,7 @@ powerunit_num_IX_PV_ori = powerunit_num_IX_PV(:,5);
 powerunit_num_IX_onshorewind_ori = powerunit_num_IX_onshorewind(:,5);
 off_pro_IX_ori = off_pro_IX(:,2);
 
-load('H:\global-PV-wind\Data\region_ID_new0811.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/region_ID_new0811.mat'); %
 a = zeros(size(powerunit_num_IX_PV,1),1);
 b = zeros(size(powerunit_num_IX_onshorewind,1),1);
 c = zeros(size(off_pro_IX,1),1);
@@ -93,30 +93,30 @@ powerunit_num_IX1 = powerunit_num_IX;
 powerunit_pro_IX1=powerunit_pro_IX;
 
 %%
-load('H:\global-PV-wind\ANS\mineral_production_pro.mat');  %  thousand metric tons/year
-load('H:\global-PV-wind\ANS\mineral_reserve_pro.mat');  %  thousand metric tons
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/mineral_production_pro.mat');  %  thousand metric tons/year
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/mineral_reserve_pro.mat');  %  thousand metric tons
 % 8列 为各类矿物：1 Copper, 2 Zinc, 3 Nickel, 4 Silicon,
 % 5 Manganese, 6 Chromium, 7 Molybdenum, 8 Rare earths
 % mineral_production2021的 Molybdenum 年产量（第7列）假设是足够的
 % mineral_reserve2021 Molybdenum 和 silicon 储量（第4、7列）假设是足够的
 mineral_production_pro_all = mineral_production_pro*1000*50; % t/50years
 mineral_reserve_pro_all = mineral_reserve_pro*1000; % t/50years
-load('H:\global-PV-wind\Data\mineral_production2021.mat');  %  thousand metric tons/year
-load('H:\global-PV-wind\Data\mineral_reserve2021.mat');  %  thousand metric tons
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/mineral_production2021.mat');  %  thousand metric tons/year
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/mineral_reserve2021.mat');  %  thousand metric tons
 mineral_production_cou_all = mineral_production2021*1000*50; % t/50years
 mineral_reserve_cou_all = mineral_reserve2021*1000; % t/50years
-load('H:\global-PV-wind\Data\mineral_CP.mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/mineral_CP.mat');
 % 9*5
 % 9行 为各类矿物：1 Copper, 2 Zinc, 3 Nickel, 4 Silicon,
 % 5 Manganese, 6 Chromium, 7 Molybdenum, 8 Rare earths, 9 Others
 % 1:3列为PV, onshorewind和offshore wind的Minerals consumption (kg MW-1)
 % 4列：Production (ton/year)
 % 5列：Global reserves (ton) 全球储量，其中silicon的储量未知，假设是充足的
-load('H:\global-PV-wind\Data\mineral_type.mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/mineral_type.mat');
 % 8列 为各类矿物：1 Copper, 2 Zinc, 3 Nickel, 4 Silicon,
 % 5 Manganese, 6 Chromium, 7 Molybdenum, 8 Rare earths
 % 数值：1是仅PV用，2是仅wind用，3是PV和wind都用得到
-load('H:\global-PV-wind\Data\ID_pro3.mat') % FID 	FIRST_ID_0  ID_country120_0214	FIRST_ID_1
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/ID_pro3.mat') % FID 	FIRST_ID_0  ID_country120_0214	FIRST_ID_1
 optpowerunit_country_final = [];
 powerunit_pro_IX_final = [];
 powerunit_country_IX_final = [];
@@ -212,7 +212,7 @@ for i = 1:1:192
     [m,n]=find(powerunit_country_IX_final==i & optpowerunit_country_final(:,35)==1);
     P_cou_pv(i,1) = sum(optpowerunit_country_final(m,1));
     CP_cou_pv(i,1) = sum(optpowerunit_country_final(m,30))/1000; % GW
-    
+
     [m,n]=find(powerunit_country_IX_final==i & optpowerunit_country_final(:,35)~=1);
     P_cou_wind(i,2) = sum(optpowerunit_country_final(m,1));
     CP_cou_wind(i,2) = sum(optpowerunit_country_final(m,30))/1000; % GW
@@ -271,7 +271,7 @@ end
 [B,IX]=sort(optpowerunit1(:,20),1);
 optpowerunit_IX(:,:)=optpowerunit1(IX,:); % lat lon
 [is,m_mineral]=ismember(optpowerunit_country_final(:,41),optpowerunit_IX(:,41));
-save('H:\global-PV-wind\ANS\m_mineral_county0811_2_all_CNfirst_5%_inilow_pro.mat','m_mineral')
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/m_mineral_county0811_2_all_CNfirst_5%_inilow_pro.mat','m_mineral')
 
 [m,n] = find(optpowerunit_country_final(:,35)==1); % PV
 index_mineral_pv = optpowerunit_country_final(m,40);
@@ -279,6 +279,6 @@ index_mineral_pv = optpowerunit_country_final(m,40);
 index_mineral_ons = optpowerunit_country_final(m,40);
 [m,n] = find(optpowerunit_country_final(:,35)==3); % off
 index_mineral_off = optpowerunit_country_final(m,40);
-save('H:\global-PV-wind\ANS\index_mineral_pv_county0811_2_all_CNfirst_5%_inilow_pro.mat','index_mineral_pv') % 按照成本排序后保留的PV电厂原始序号
-save('H:\global-PV-wind\ANS\index_mineral_ons_county0811_2_all_CNfirst_5%_inilow_pro.mat','index_mineral_ons') % 按照成本排序后保留的onshorewind电厂原始序号
-save('H:\global-PV-wind\ANS\index_mineral_off_county0811_2_all_CNfirst_5%_inilow_pro.mat','index_mineral_off') % 按照成本排序后保留的offshorewind电厂原始序号
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/index_mineral_pv_county0811_2_all_CNfirst_5%_inilow_pro.mat','index_mineral_pv') % 按照成本排序后保留的PV电厂原始序号
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/index_mineral_ons_county0811_2_all_CNfirst_5%_inilow_pro.mat','index_mineral_ons') % 按照成本排序后保留的onshorewind电厂原始序号
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/index_mineral_off_county0811_2_all_CNfirst_5%_inilow_pro.mat','index_mineral_off') % 按照成本排序后保留的offshorewind电厂原始序号

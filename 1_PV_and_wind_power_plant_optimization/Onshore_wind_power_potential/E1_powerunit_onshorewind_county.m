@@ -6,9 +6,9 @@ clear;
 clear global;
 global np0 npfraction
 
-load('H:\global-PV-wind\Data\GADM_county120_xz2.mat')
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GADM_county120_xz2.mat')
 clear GADM_county120_dev
-load('H:\global-PV-wind\Data\GADM_country120_xz2.mat')
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GADM_country120_xz2.mat')
 Rearth =6371; % km
 for i = 180*120:-1:(0*120+1)
     gridarea120(180*120+1-i,1)=abs(Rearth^2*(sin(((i/120-90)+1/120)*pi/180)-sin((i/120-90)*pi/180))*1/120*pi/180); %km2
@@ -17,7 +17,7 @@ gridarea=gridarea120 * 4 *ones(1,360*30);% 1/120*1/30 单位：Km2
 clear gridarea120
 
 % ENERGY 1
-load('H:\global-PV-wind\Data\windpower_100m_12to18_day_2.mat'); % wind_kineticenergy(4800x1950) (GWh/grid/day) for 100-m height
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/windpower_100m_12to18_day_2.mat'); % wind_kineticenergy(4800x1950) (GWh/grid/day) for 100-m height
 % P_h=S×ρ×CF×UTI_coef×ARR_coef÷1000
 % S: Available land area（m2）
 % ρ=P_Wp/(7D*5D): power density for the current turbine model, W/m2；P_Wp=2500kW；D=103m: Rotor diameter；
@@ -26,24 +26,24 @@ load('H:\global-PV-wind\Data\windpower_100m_12to18_day_2.mat'); % wind_kineticen
 % ARR_coef= 0.90: the array efficiency factor, due to wake effects in the wind turbine arrays. (literature values range from 0.7 to 0.925).
 
 % GEOGRAPHIC DATA 2
-load('H:\global-PV-wind\Data\LC_CN_xz.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/LC_CN_xz.mat'); %
 % land use (%) 1-5 forests ENF/EBF/DNF/DBF/MF; 6 Closed Shrubland
 % 7 closed Shrubland; 8 woody savanna; 9 savanna; 10 grassland; 11 wetland
 % 12 cropland; 13 urban; 14 cropland / vegetation mosaics; 15 snow / ice
 % 16 barren; 17 water bodies; 255 unknown
-load('H:\global-PV-wind\Data\Slope_world.mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/Slope_world.mat');
 % Ground slope (%)
-load('H:\global-PV-wind\Data\CF_mean.mat') %单位 km2
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/CF_mean.mat') %单位 km2
 CF_mean = CF;
-load('H:\global-PV-wind\Data\CF_mean_max.mat') %单位 km2
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/CF_mean_max.mat') %单位 km2
 
 % suitable land
 % land use (%) 1-5 forests ENF/EBF/DNF/DBF/MF; 6 Closed Shrubland
 % 7 closed Shrubland; 8 woody savanna; 9 savanna; 10 grassland; 11 wetland
 % 12 cropland; 13 urban; 14 cropland / vegetation mosaics; 15 snow / ice
 % 16 barren; 17 water bodies; 255 unknown
-load('H:\global-PV-wind\Data\nature_reserve_wildlife120_xz.mat'); %
-load('H:\global-PV-wind\Data\DEM_world_xz.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/nature_reserve_wildlife120_xz.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/DEM_world_xz.mat'); %
 
 suitableland=zeros(21600,10800);
 idx1=find(LC_CN==6 | LC_CN==7 | LC_CN==8 | LC_CN==9 | LC_CN==10 | LC_CN==12 | LC_CN==14 | LC_CN==16);
@@ -67,7 +67,7 @@ clear gridarea
 clear windpower_100m_12to18_day
 
 suitableland_onshorewind = suitableland;
-save('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\suitableland_onshorewind.mat','suitableland_onshorewind','-V7.3');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/suitableland_onshorewind.mat','suitableland_onshorewind','-V7.3');
 clear suitableland_onshorewind
 
 GADM_country120_2(:,1:5400) = GADM_country120(:,5401:10800);
@@ -102,14 +102,14 @@ for coun = 1:34 %max(max(GADM_country120)) %1:43% 45:59 %61:
             position_county(coun,3)=min(n);
             position_county(coun,4)=max(n);
             suitableland11 = suitableland(min(m):max(m),min(n):max(n));
-            
+
             powerunit=zeros(200000,6);
             id=0;
             unitid=zeros(max(m)-min(m)+1,max(n)-min(n)+1); % suitable grid id of power unit in space
             unitid_cy=zeros(max(m)-min(m)+1,max(n)-min(n)+1); % suitable grid id of power unit in space
             unitid_all=zeros(max(m)-min(m)+1,max(n)-min(n)+1);% all the grid id of power unit in space
             npfraction=0.6;
-            
+
             aa=unique(county_CN2);
             if max(max(county_CN2))~=0
                 % for cy=1:max(max(county_CN))
@@ -128,10 +128,10 @@ for coun = 1:34 %max(max(GADM_country120)) %1:43% 45:59 %61:
                     %     a=xnet(idx);
                     %     b=ynet(idx);
                     %     np0 = npoint( a , b );
-                    
+
                     county_CN= county_CN2(min(mcy):max(mcy),min(ncy):max(ncy));
                     suitableland1= suitableland11(min(mcy):max(mcy),min(ncy):max(ncy));
-                    
+
                     % TYPE 1
                     idx=find(county_CN==cy & suitableland1==1); %
                     idx2=find(county_CN==cy); %
@@ -151,8 +151,8 @@ for coun = 1:34 %max(max(GADM_country120)) %1:43% 45:59 %61:
                     xy_all=zeros(num,13*2);
                     xy_all(1:size(xy12,1),1)=xy12(:,1)+min(mcy)-1;  % All the grids id of the PV plant
                     xy_all(1:size(xy12,1),2)=xy12(:,2)+min(ncy)-1; % All the grids id of the PV plant
-                    
-                    
+
+
                     % TYPE 2
                     for dom=1:2
                         if dom==1
@@ -177,7 +177,7 @@ for coun = 1:34 %max(max(GADM_country120)) %1:43% 45:59 %61:
                         xy_all(1:size(xy12,1),(dom*2+1))=xy12(:,1)+min(mcy)-1;  % All the grids id of the PV plant
                         xy_all(1:size(xy12,1),(dom*2+2))=xy12(:,2)+min(ncy)-1; % All the grids id of the PV plant
                     end
-                    
+
                     % TYPE 3
                     for dom=1:2
                         if dom==1
@@ -202,7 +202,7 @@ for coun = 1:34 %max(max(GADM_country120)) %1:43% 45:59 %61:
                         xy_all(1:size(xy12,1),(dom*2+5))=xy12(:,1)+min(mcy)-1;  % All the grids id of the PV plant
                         xy_all(1:size(xy12,1),(dom*2+6))=xy12(:,2)+min(ncy)-1; % All the grids id of the PV plant
                     end
-                    
+
                     % TYPE 4
                     for dom=1:4
                         if dom==1
@@ -233,7 +233,7 @@ for coun = 1:34 %max(max(GADM_country120)) %1:43% 45:59 %61:
                         xy_all(1:size(xy12,1),(dom*2+9))=xy12(:,1)+min(mcy)-1;  % All the grids id of the PV plant
                         xy_all(1:size(xy12,1),(dom*2+10))=xy12(:,2)+min(ncy)-1; % All the grids id of the PV plant
                     end
-                    
+
                     % TYPE 5
                     for dom=1:4
                         if dom==1
@@ -264,7 +264,7 @@ for coun = 1:34 %max(max(GADM_country120)) %1:43% 45:59 %61:
                         xy_all(1:size(xy12,1),(dom*2+17))=xy12(:,1)+min(mcy)-1;  % All the grids id of the PV plant
                         xy_all(1:size(xy12,1),(dom*2+18))=xy12(:,2)+min(ncy)-1; % All the grids id of the PV plant
                     end
-                    
+
                     % Find the best topography for power plants
                     zmin=max(numgrid(:,1),[],1); idx1=find(numgrid(:,1)==zmin);
                     if idx1(1)==1
@@ -366,17 +366,17 @@ for coun = 1:34 %max(max(GADM_country120)) %1:43% 45:59 %61:
             end
             t=powerunit;
             powerunit=t(1:id,:); % delete unused data
-            
-            filename = strcat('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\powerunit_',num2str(coun),'_sameC.mat');
+
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_',num2str(coun),'_sameC.mat');
             save(filename, 'powerunit','-v7.3');
-            
-            filename = strcat('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\unitid_',num2str(coun),'_sameC.mat');
+
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_',num2str(coun),'_sameC.mat');
             save(filename, 'unitid','-v7.3');
-            
-            filename = strcat('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\unitid_all_',num2str(coun),'_sameC.mat');
+
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_',num2str(coun),'_sameC.mat');
             save(filename, 'unitid_all','-v7.3');
-            
-            filename = strcat('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\unitid_cy_',num2str(coun),'_sameC.mat');
+
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_cy_',num2str(coun),'_sameC.mat');
             save(filename, 'unitid_cy','-v7.3');
         end
     end
@@ -391,14 +391,14 @@ for coun = 1:34 %max(max(GADM_country120)) %1:43% 45:59 %61:
             position_county(coun,4)=max(n);
             position_county(coun,5)=2; %是左右位置调换之后的结果
             suitableland11 = suitableland_2(min(m):max(m),min(n):max(n));
-            
+
             powerunit=zeros(200000,6);
             id=0;
             unitid=zeros(max(m)-min(m)+1,max(n)-min(n)+1); % suitable grid id of power unit in space
             unitid_cy=zeros(max(m)-min(m)+1,max(n)-min(n)+1); % suitable grid id of power unit in space
             unitid_all=zeros(max(m)-min(m)+1,max(n)-min(n)+1);% all the grid id of power unit in space
             npfraction=0.6;
-            
+
             aa=unique(county_CN2);
             if max(max(county_CN2))~=0
                 % for cy=1:max(max(county_CN))
@@ -417,7 +417,7 @@ for coun = 1:34 %max(max(GADM_country120)) %1:43% 45:59 %61:
                     %     a=xnet(idx);
                     %     b=ynet(idx);
                     %     np0 = npoint( a , b );
-                    
+
                     county_CN= county_CN2(min(mcy):max(mcy),min(ncy):max(ncy));
                     suitableland1= suitableland11(min(mcy):max(mcy),min(ncy):max(ncy));
                     % TYPE 1
@@ -439,7 +439,7 @@ for coun = 1:34 %max(max(GADM_country120)) %1:43% 45:59 %61:
                     xy_all=zeros(num,13*2);
                     xy_all(1:size(xy12,1),1)=xy12(:,1)+min(mcy)-1;  % All the grids id of the PV plant
                     xy_all(1:size(xy12,1),2)=xy12(:,2)+min(ncy)-1; % All the grids id of the PV plant
-                    
+
                     % TYPE 2
                     for dom=1:2
                         if dom==1
@@ -464,7 +464,7 @@ for coun = 1:34 %max(max(GADM_country120)) %1:43% 45:59 %61:
                         xy_all(1:size(xy12,1),(dom*2+1))=xy12(:,1)+min(mcy)-1;  % All the grids id of the PV plant
                         xy_all(1:size(xy12,1),(dom*2+2))=xy12(:,2)+min(ncy)-1; % All the grids id of the PV plant
                     end
-                    
+
                     % TYPE 3
                     for dom=1:2
                         if dom==1
@@ -489,7 +489,7 @@ for coun = 1:34 %max(max(GADM_country120)) %1:43% 45:59 %61:
                         xy_all(1:size(xy12,1),(dom*2+5))=xy12(:,1)+min(mcy)-1;  % All the grids id of the PV plant
                         xy_all(1:size(xy12,1),(dom*2+6))=xy12(:,2)+min(ncy)-1; % All the grids id of the PV plant
                     end
-                    
+
                     % TYPE 4
                     for dom=1:4
                         if dom==1
@@ -520,7 +520,7 @@ for coun = 1:34 %max(max(GADM_country120)) %1:43% 45:59 %61:
                         xy_all(1:size(xy12,1),(dom*2+9))=xy12(:,1)+min(mcy)-1;  % All the grids id of the PV plant
                         xy_all(1:size(xy12,1),(dom*2+10))=xy12(:,2)+min(ncy)-1; % All the grids id of the PV plant
                     end
-                    
+
                     % TYPE 5
                     for dom=1:4
                         if dom==1
@@ -551,7 +551,7 @@ for coun = 1:34 %max(max(GADM_country120)) %1:43% 45:59 %61:
                         xy_all(1:size(xy12,1),(dom*2+17))=xy12(:,1)+min(mcy)-1;  % All the grids id of the PV plant
                         xy_all(1:size(xy12,1),(dom*2+18))=xy12(:,2)+min(ncy)-1; % All the grids id of the PV plant
                     end
-                    
+
                     % Find the best topography for power plants
                     zmin=max(numgrid(:,1),[],1); idx1=find(numgrid(:,1)==zmin);
                     if idx1(1)==1
@@ -653,23 +653,23 @@ for coun = 1:34 %max(max(GADM_country120)) %1:43% 45:59 %61:
             end
             t=powerunit;
             powerunit=t(1:id,:); % delete unused data
-            
 
-            filename = strcat('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\powerunit_',num2str(coun),'_sameC.mat');
+
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_',num2str(coun),'_sameC.mat');
             save(filename, 'powerunit','-v7.3');
-            
-            filename = strcat('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\unitid_',num2str(coun),'_sameC.mat');
+
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_',num2str(coun),'_sameC.mat');
             save(filename, 'unitid','-v7.3');
-            
-            filename = strcat('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\unitid_all_',num2str(coun),'_sameC.mat');
+
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_',num2str(coun),'_sameC.mat');
             save(filename, 'unitid_all','-v7.3');
-            
-            filename = strcat('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\unitid_cy_',num2str(coun),'_sameC.mat');
+
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_cy_',num2str(coun),'_sameC.mat');
             save(filename, 'unitid_cy','-v7.3');
         end
     end
-    
-    
+
+
     coun
     clear powerunit
 end
@@ -691,8 +691,8 @@ for coun = 35
     a=xnet(idx);
     b=ynet(idx);
     np0  =  npoint( a , b );
-    
-    
+
+
     county_CN1=zeros(21600,10800);
     suitableland11=zeros(21600,10800);
     [m,n] = find(GADM_country120==35);
@@ -702,7 +702,7 @@ for coun = 35
     suitableland22 = suitableland11(35*120+1:75*120,(180+73)*30+1:(180+138)*30);
     clear county_CN1
     clear suitableland11
-    
+
     powerunit=zeros(10000,4);
     id=0;
     unitid=zeros(4800,1950); % suitable grid id of power unit in space
@@ -730,7 +730,7 @@ for coun = 35
         xy_suitabe(1:num,1:2)=xy; % suitable grids id of the PV plant
         xy_all=zeros(num,13*2);
         xy_all(1:size(xy12,1),1:2)=xy12; % All the grids id of the PV plant
-        
+
         % TYPE 2
         for dom=1:2
             if dom==1
@@ -753,7 +753,7 @@ for coun = 35
             xy_suitabe(1:num,(dom*2+1):(dom*2+2))=xy;
             xy_all(1:size(xy12,1),(dom*2+1):(dom*2+2))=xy12;
         end
-        
+
         % TYPE 3
         for dom=1:2
             if dom==1
@@ -776,7 +776,7 @@ for coun = 35
             xy_suitabe(1:num,(dom*2+5):(dom*2+6))=xy;
             xy_all(1:size(xy12,1),(dom*2+5):(dom*2+6))=xy12;
         end
-        
+
         % TYPE 4
         for dom=1:4
             if dom==1
@@ -805,7 +805,7 @@ for coun = 35
             xy_suitabe(1:num,(dom*2+9):(dom*2+10))=xy;
             xy_all(1:size(xy12,1),(dom*2+9):(dom*2+10))=xy12;
         end
-        
+
         % TYPE 5
         for dom=1:4
             if dom==1
@@ -834,7 +834,7 @@ for coun = 35
             xy_suitabe(1:num,(dom*2+17):(dom*2+18))=xy;
             xy_all(1:size(xy12,1),(dom*2+17):(dom*2+18))=xy12;
         end
-        
+
         % Find the best topography for power plants
         zmin=max(numgrid(:,1),[],1); idx1=find(numgrid(:,1)==zmin);
         if idx1(1)==1
@@ -935,17 +935,17 @@ for coun = 35
     end
     t=powerunit;
     powerunit=t(1:id,:); % delete unused data
-    
-    filename = strcat('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\powerunit_',num2str(coun),'_sameC.mat');
+
+    filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_',num2str(coun),'_sameC.mat');
     save(filename, 'powerunit','-v7.3');
-    
-    filename = strcat('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\unitid_',num2str(coun),'_sameC.mat');
+
+    filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_',num2str(coun),'_sameC.mat');
     save(filename, 'unitid','-v7.3');
-    
-    filename = strcat('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\unitid_all_',num2str(coun),'_sameC.mat');
+
+    filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_',num2str(coun),'_sameC.mat');
     save(filename, 'unitid_all','-v7.3');
-    
-    filename = strcat('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\unitid_cy_',num2str(coun),'_sameC.mat');
+
+    filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_cy_',num2str(coun),'_sameC.mat');
     save(filename, 'unitid_cy','-v7.3');
 end
 
@@ -961,14 +961,14 @@ for coun = 36:1:max(max(GADM_country120)) %1:43% 45:59 %61:
             position_county(coun,3)=min(n);
             position_county(coun,4)=max(n);
             suitableland11 = suitableland(min(m):max(m),min(n):max(n));
-            
+
             powerunit=zeros(200000,6);
             id=0;
             unitid=zeros(max(m)-min(m)+1,max(n)-min(n)+1); % suitable grid id of power unit in space
             unitid_cy=zeros(max(m)-min(m)+1,max(n)-min(n)+1); % suitable grid id of power unit in space
             unitid_all=zeros(max(m)-min(m)+1,max(n)-min(n)+1);% all the grid id of power unit in space
             npfraction=0.6;
-            
+
             aa=unique(county_CN2);
             if max(max(county_CN2))~=0
                 % for cy=1:max(max(county_CN))
@@ -987,10 +987,10 @@ for coun = 36:1:max(max(GADM_country120)) %1:43% 45:59 %61:
                     %     a=xnet(idx);
                     %     b=ynet(idx);
                     %     np0 = npoint( a , b );
-                    
+
                     county_CN= county_CN2(min(mcy):max(mcy),min(ncy):max(ncy));
                     suitableland1= suitableland11(min(mcy):max(mcy),min(ncy):max(ncy));
-                    
+
                     % TYPE 1
                     idx=find(county_CN==cy & suitableland1==1); %
                     idx2=find(county_CN==cy); %
@@ -1010,8 +1010,8 @@ for coun = 36:1:max(max(GADM_country120)) %1:43% 45:59 %61:
                     xy_all=zeros(num,13*2);
                     xy_all(1:size(xy12,1),1)=xy12(:,1)+min(mcy)-1;  % All the grids id of the PV plant
                     xy_all(1:size(xy12,1),2)=xy12(:,2)+min(ncy)-1; % All the grids id of the PV plant
-                    
-                    
+
+
                     % TYPE 2
                     for dom=1:2
                         if dom==1
@@ -1036,7 +1036,7 @@ for coun = 36:1:max(max(GADM_country120)) %1:43% 45:59 %61:
                         xy_all(1:size(xy12,1),(dom*2+1))=xy12(:,1)+min(mcy)-1;  % All the grids id of the PV plant
                         xy_all(1:size(xy12,1),(dom*2+2))=xy12(:,2)+min(ncy)-1; % All the grids id of the PV plant
                     end
-                    
+
                     % TYPE 3
                     for dom=1:2
                         if dom==1
@@ -1061,7 +1061,7 @@ for coun = 36:1:max(max(GADM_country120)) %1:43% 45:59 %61:
                         xy_all(1:size(xy12,1),(dom*2+5))=xy12(:,1)+min(mcy)-1;  % All the grids id of the PV plant
                         xy_all(1:size(xy12,1),(dom*2+6))=xy12(:,2)+min(ncy)-1; % All the grids id of the PV plant
                     end
-                    
+
                     % TYPE 4
                     for dom=1:4
                         if dom==1
@@ -1092,7 +1092,7 @@ for coun = 36:1:max(max(GADM_country120)) %1:43% 45:59 %61:
                         xy_all(1:size(xy12,1),(dom*2+9))=xy12(:,1)+min(mcy)-1;  % All the grids id of the PV plant
                         xy_all(1:size(xy12,1),(dom*2+10))=xy12(:,2)+min(ncy)-1; % All the grids id of the PV plant
                     end
-                    
+
                     % TYPE 5
                     for dom=1:4
                         if dom==1
@@ -1123,7 +1123,7 @@ for coun = 36:1:max(max(GADM_country120)) %1:43% 45:59 %61:
                         xy_all(1:size(xy12,1),(dom*2+17))=xy12(:,1)+min(mcy)-1;  % All the grids id of the PV plant
                         xy_all(1:size(xy12,1),(dom*2+18))=xy12(:,2)+min(ncy)-1; % All the grids id of the PV plant
                     end
-                    
+
                     % Find the best topography for power plants
                     zmin=max(numgrid(:,1),[],1); idx1=find(numgrid(:,1)==zmin);
                     if idx1(1)==1
@@ -1226,16 +1226,16 @@ for coun = 36:1:max(max(GADM_country120)) %1:43% 45:59 %61:
             t=powerunit;
             powerunit=t(1:id,:); % delete unused data
 
-            filename = strcat('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\powerunit_',num2str(coun),'_sameC.mat');
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_',num2str(coun),'_sameC.mat');
             save(filename, 'powerunit','-v7.3');
-            
-            filename = strcat('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\unitid_',num2str(coun),'_sameC.mat');
+
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_',num2str(coun),'_sameC.mat');
             save(filename, 'unitid','-v7.3');
-            
-            filename = strcat('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\unitid_all_',num2str(coun),'_sameC.mat');
+
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_',num2str(coun),'_sameC.mat');
             save(filename, 'unitid_all','-v7.3');
-            
-            filename = strcat('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\unitid_cy_',num2str(coun),'_sameC.mat');
+
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_cy_',num2str(coun),'_sameC.mat');
             save(filename, 'unitid_cy','-v7.3');
         end
     end
@@ -1250,14 +1250,14 @@ for coun = 36:1:max(max(GADM_country120)) %1:43% 45:59 %61:
             position_county(coun,4)=max(n);
             position_county(coun,5)=2; %是左右位置调换之后的结果
             suitableland11 = suitableland_2(min(m):max(m),min(n):max(n));
-            
+
             powerunit=zeros(200000,6);
             id=0;
             unitid=zeros(max(m)-min(m)+1,max(n)-min(n)+1); % suitable grid id of power unit in space
             unitid_cy=zeros(max(m)-min(m)+1,max(n)-min(n)+1); % suitable grid id of power unit in space
             unitid_all=zeros(max(m)-min(m)+1,max(n)-min(n)+1);% all the grid id of power unit in space
             npfraction=0.6;
-            
+
             aa=unique(county_CN2);
             if max(max(county_CN2))~=0
                 % for cy=1:max(max(county_CN))
@@ -1276,7 +1276,7 @@ for coun = 36:1:max(max(GADM_country120)) %1:43% 45:59 %61:
                     %     a=xnet(idx);
                     %     b=ynet(idx);
                     %     np0 = npoint( a , b );
-                    
+
                     county_CN= county_CN2(min(mcy):max(mcy),min(ncy):max(ncy));
                     suitableland1= suitableland11(min(mcy):max(mcy),min(ncy):max(ncy));
                     % TYPE 1
@@ -1298,7 +1298,7 @@ for coun = 36:1:max(max(GADM_country120)) %1:43% 45:59 %61:
                     xy_all=zeros(num,13*2);
                     xy_all(1:size(xy12,1),1)=xy12(:,1)+min(mcy)-1;  % All the grids id of the PV plant
                     xy_all(1:size(xy12,1),2)=xy12(:,2)+min(ncy)-1; % All the grids id of the PV plant
-                    
+
                     % TYPE 2
                     for dom=1:2
                         if dom==1
@@ -1323,7 +1323,7 @@ for coun = 36:1:max(max(GADM_country120)) %1:43% 45:59 %61:
                         xy_all(1:size(xy12,1),(dom*2+1))=xy12(:,1)+min(mcy)-1;  % All the grids id of the PV plant
                         xy_all(1:size(xy12,1),(dom*2+2))=xy12(:,2)+min(ncy)-1; % All the grids id of the PV plant
                     end
-                    
+
                     % TYPE 3
                     for dom=1:2
                         if dom==1
@@ -1348,7 +1348,7 @@ for coun = 36:1:max(max(GADM_country120)) %1:43% 45:59 %61:
                         xy_all(1:size(xy12,1),(dom*2+5))=xy12(:,1)+min(mcy)-1;  % All the grids id of the PV plant
                         xy_all(1:size(xy12,1),(dom*2+6))=xy12(:,2)+min(ncy)-1; % All the grids id of the PV plant
                     end
-                    
+
                     % TYPE 4
                     for dom=1:4
                         if dom==1
@@ -1379,7 +1379,7 @@ for coun = 36:1:max(max(GADM_country120)) %1:43% 45:59 %61:
                         xy_all(1:size(xy12,1),(dom*2+9))=xy12(:,1)+min(mcy)-1;  % All the grids id of the PV plant
                         xy_all(1:size(xy12,1),(dom*2+10))=xy12(:,2)+min(ncy)-1; % All the grids id of the PV plant
                     end
-                    
+
                     % TYPE 5
                     for dom=1:4
                         if dom==1
@@ -1410,7 +1410,7 @@ for coun = 36:1:max(max(GADM_country120)) %1:43% 45:59 %61:
                         xy_all(1:size(xy12,1),(dom*2+17))=xy12(:,1)+min(mcy)-1;  % All the grids id of the PV plant
                         xy_all(1:size(xy12,1),(dom*2+18))=xy12(:,2)+min(ncy)-1; % All the grids id of the PV plant
                     end
-                    
+
                     % Find the best topography for power plants
                     zmin=max(numgrid(:,1),[],1); idx1=find(numgrid(:,1)==zmin);
                     if idx1(1)==1
@@ -1512,26 +1512,26 @@ for coun = 36:1:max(max(GADM_country120)) %1:43% 45:59 %61:
             end
             t=powerunit;
             powerunit=t(1:id,:); % delete unused data
-            
-            filename = strcat('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\powerunit_',num2str(coun),'_sameC.mat');
+
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_',num2str(coun),'_sameC.mat');
             save(filename, 'powerunit','-v7.3');
-            
-            filename = strcat('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\unitid_',num2str(coun),'_sameC.mat');
+
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_',num2str(coun),'_sameC.mat');
             save(filename, 'unitid','-v7.3');
-            
-            filename = strcat('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\unitid_all_',num2str(coun),'_sameC.mat');
+
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_',num2str(coun),'_sameC.mat');
             save(filename, 'unitid_all','-v7.3');
-            
-            filename = strcat('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\unitid_cy_',num2str(coun),'_sameC.mat');
+
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_cy_',num2str(coun),'_sameC.mat');
             save(filename, 'unitid_cy','-v7.3');
         end
     end
-    
-    
+
+
     coun
     clear powerunit
 end
 
-save('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\position_county_onshorewind_500MW_sameC.dat','position_county');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/position_county_onshorewind_500MW_sameC.dat','position_county');
 
 

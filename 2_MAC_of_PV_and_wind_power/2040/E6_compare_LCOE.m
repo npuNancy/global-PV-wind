@@ -1,20 +1,20 @@
 tic
 clear;
-load('H:\global-PV-wind\ANS\LCOE_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_testt_UHV_sto_interUHV.mat')  % 
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/LCOE_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_testt_UHV_sto_interUHV.mat')  %
 LCOEE(:,8) = LCOEE_all_utilize_trans_storage;
-load('H:\global-PV-wind\ANS\LCOE_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_testt_UHV_sto.mat')  % 
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/LCOE_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_testt_UHV_sto.mat')  %
 LCOEE(:,7) = LCOEE_all_utilize_trans_storage;
-load('H:\global-PV-wind\ANS\LCOE_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_testt_sto_interUHV.mat')  % 
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/LCOE_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_testt_sto_interUHV.mat')  %
 LCOEE(:,6) = LCOEE_all_utilize_trans_storage;
-load('H:\global-PV-wind\ANS\LCOE_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_testt_UHV_interUHV.mat')  % 
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/LCOE_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_testt_UHV_interUHV.mat')  %
 LCOEE(:,5) = LCOEE_all_utilize_trans_storage;
-load('H:\global-PV-wind\ANS\LCOE_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_testt_UHV.mat')  % 
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/LCOE_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_testt_UHV.mat')  %
 LCOEE(:,4) = LCOEE_all_utilize_trans_storage;
-load('H:\global-PV-wind\ANS\LCOE_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_testt_sto.mat')  % 
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/LCOE_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_testt_sto.mat')  %
 LCOEE(:,3) = LCOEE_all_utilize_trans_storage;
-load('H:\global-PV-wind\ANS\LCOE_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_testt_interUHV.mat')  % 
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/LCOE_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_testt_interUHV.mat')  %
 LCOEE(:,2) = LCOEE_all_utilize_trans_storage;
-load('H:\global-PV-wind\ANS\LCOE_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_testt.mat')  % 
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/LCOE_UHV_STO_INT_county_all_withUHVcost_pro2_8_2040_testt.mat')  %
 LCOEE(:,1) = LCOEE_all_utilize_trans_storage;
 
 LCOEEmin = min(LCOEE')';
@@ -23,7 +23,7 @@ for i = 1:8
     [m,n]=find(LCOEE(:,i)-LCOEEmin==0);
     choo(m)=i;
 end
-save('H:\global-PV-wind\ANS\choo_type_8_2040.mat','choo'); 
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/choo_type_8_2040.mat','choo');
 % 1.no UHV,sto and international UHV
 % 2.no sto and international UHV
 % 3.no international UHV
@@ -32,11 +32,11 @@ save('H:\global-PV-wind\ANS\choo_type_8_2040.mat','choo');
 %%
 tic
 clear;
-load('H:\global-PV-wind\ANS\cost_trans_IX_battery_mechanical_all_pro2_8_2070.mat')% million $和optpowerunit_IX顺序一样
-load('H:\global-PV-wind\ANS\CP_trans_IX_battery_mechanical_all_pro2_8_2070.mat')% MW
-load('H:\global-PV-wind\ANS\utilize_ratio2060_UHV_storage_inter_county_battery_mechanical_all_pro2_8_2070.mat')  % power use efficiency with global electric transport and storage
-load('H:\global-PV-wind\ANS\storage_max_plant_UHV_storage_inter_county_battery_mechanical_all_pro2_8_2070.mat')   % Maximum charging power, TWh/h  
-load('H:\global-PV-wind\ANS\storage_year_plant_UHV_storage_inter_county_battery_mechanical_all_pro2_8_2070.mat')  % Average annual electricity storage, TWh/year
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/cost_trans_IX_battery_mechanical_all_pro2_8_2070.mat')% million $和optpowerunit_IX顺序一样
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CP_trans_IX_battery_mechanical_all_pro2_8_2070.mat')% MW
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/utilize_ratio2060_UHV_storage_inter_county_battery_mechanical_all_pro2_8_2070.mat')  % power use efficiency with global electric transport and storage
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/storage_max_plant_UHV_storage_inter_county_battery_mechanical_all_pro2_8_2070.mat')   % Maximum charging power, TWh/h
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/storage_year_plant_UHV_storage_inter_county_battery_mechanical_all_pro2_8_2070.mat')  % Average annual electricity storage, TWh/year
 numpowerunit = size(cost_trans_IX,1);
 cost_trans(:,8) = cost_trans_IX;
 CP_trans(:,8) = CP_trans_IX;
@@ -49,11 +49,11 @@ clear CP_trans_IX
 clear storage_max_plant_UHV_storage_inter
 clear storage_inter_year_plant_UHV_storage
 
-load('H:\global-PV-wind\ANS\cost_trans_IX_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')% million $和optpowerunit_IX顺序一样
-load('H:\global-PV-wind\ANS\CP_trans_IX_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')% MW
-load('H:\global-PV-wind\ANS\utilize_ratio2060_UHV_storage_inter_county_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')  % power use efficiency with global electric transport and storage
-load('H:\global-PV-wind\ANS\storage_max_plant_UHV_storage_inter_county_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')   % Maximum charging power, TWh/h  
-load('H:\global-PV-wind\ANS\storage_year_plant_UHV_storage_inter_county_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')  % Average annual electricity storage, TWh/year
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/cost_trans_IX_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')% million $和optpowerunit_IX顺序一样
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CP_trans_IX_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')% MW
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/utilize_ratio2060_UHV_storage_inter_county_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')  % power use efficiency with global electric transport and storage
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/storage_max_plant_UHV_storage_inter_county_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')   % Maximum charging power, TWh/h
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/storage_year_plant_UHV_storage_inter_county_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')  % Average annual electricity storage, TWh/year
 cost_trans(:,7) = cost_trans_IX;
 CP_trans(:,7) = CP_trans_IX;
 utilize_ratio(:,7) =utilize_ratio2060_UHV_storage_inter;
@@ -65,19 +65,19 @@ clear CP_trans_IX
 clear storage_max_plant_UHV_storage_inter
 clear storage_inter_year_plant_UHV_storage
 
-load('H:\global-PV-wind\ANS\cost_trans_IX_battery_mechanical_all_pro2_8_2070.mat')% million $和optpowerunit_IX顺序一样
-load('H:\global-PV-wind\ANS\CP_trans_IX_battery_mechanical_all_pro2_8_2070.mat')% MW
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/cost_trans_IX_battery_mechanical_all_pro2_8_2070.mat')% million $和optpowerunit_IX顺序一样
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CP_trans_IX_battery_mechanical_all_pro2_8_2070.mat')% MW
 cost_trans_IX2 = cost_trans_IX;
 CP_trans_IX2 = CP_trans_IX;
-load('H:\global-PV-wind\ANS\cost_trans_IX_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')% million $和optpowerunit_IX顺序一样
-load('H:\global-PV-wind\ANS\CP_trans_IX_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')% MW
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/cost_trans_IX_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')% million $和optpowerunit_IX顺序一样
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CP_trans_IX_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')% MW
 cost_trans_IX = cost_trans_IX2 - cost_trans_IX;
 CP_trans_IX = CP_trans_IX2 - CP_trans_IX;
 clear cost_trans_IX2
 clear CP_trans_IX2
-load('H:\global-PV-wind\ANS\utilize_ratio2060_UHV_storage_inter_county_all_battery_mechanical_pro2_8_2070_nodomUHV2.mat')  % power use efficiency with global electric transport and storage
-load('H:\global-PV-wind\ANS\storage_max_plant_UHV_storage_inter_county_battery_mechanical_all_pro2_8_2070.mat')   % Maximum charging power, TWh/h  
-load('H:\global-PV-wind\ANS\storage_year_plant_UHV_storage_inter_county_battery_mechanical_all_pro2_8_2070.mat')  % Average annual electricity storage, TWh/year
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/utilize_ratio2060_UHV_storage_inter_county_all_battery_mechanical_pro2_8_2070_nodomUHV2.mat')  % power use efficiency with global electric transport and storage
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/storage_max_plant_UHV_storage_inter_county_battery_mechanical_all_pro2_8_2070.mat')   % Maximum charging power, TWh/h
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/storage_year_plant_UHV_storage_inter_county_battery_mechanical_all_pro2_8_2070.mat')  % Average annual electricity storage, TWh/year
 cost_trans(:,6) = cost_trans_IX;
 CP_trans(:,6) = CP_trans_IX;
 utilize_ratio(:,6) =utilize_ratio2060_UHV_storage_inter;
@@ -89,9 +89,9 @@ clear CP_trans_IX
 clear storage_max_plant_UHV_storage_inter
 clear storage_inter_year_plant_UHV_storage
 
-load('H:\global-PV-wind\ANS\cost_trans_IX_battery_mechanical_all_pro2_8_2070.mat')% million $和optpowerunit_IX顺序一样
-load('H:\global-PV-wind\ANS\CP_trans_IX_battery_mechanical_all_pro2_8_2070.mat')% MW
-load('H:\global-PV-wind\ANS\utilize_ratio2060_UHV_storage_inter_county_all_battery_mechanical_pro2_8_2070_nosto2.mat')  % power use efficiency with global electric transport and storage
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/cost_trans_IX_battery_mechanical_all_pro2_8_2070.mat')% million $和optpowerunit_IX顺序一样
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CP_trans_IX_battery_mechanical_all_pro2_8_2070.mat')% MW
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/utilize_ratio2060_UHV_storage_inter_county_all_battery_mechanical_pro2_8_2070_nosto2.mat')  % power use efficiency with global electric transport and storage
 cost_trans(:,5) = cost_trans_IX;
 CP_trans(:,5) = CP_trans_IX;
 utilize_ratio(:,5) =utilize_ratio2060_UHV_storage_inter;
@@ -99,9 +99,9 @@ clear utilize_ratio2060_UHV_storage_inter
 clear cost_trans_IX
 clear CP_trans_IX
 
-load('H:\global-PV-wind\ANS\cost_trans_IX_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')% million $和optpowerunit_IX顺序一样
-load('H:\global-PV-wind\ANS\CP_trans_IX_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')% MW
-load('H:\global-PV-wind\ANS\utilize_ratio2060_UHV_storage_inter_county_all_battery_mechanical_pro2_8_2070_nointerUHVsto2.mat','utilize_ratio2060_UHV_storage_inter')
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/cost_trans_IX_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')% million $和optpowerunit_IX顺序一样
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CP_trans_IX_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')% MW
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/utilize_ratio2060_UHV_storage_inter_county_all_battery_mechanical_pro2_8_2070_nointerUHVsto2.mat','utilize_ratio2060_UHV_storage_inter')
 storage_max_plant_UHV_storage_inter = zeros(numpowerunit,1);
 storage_inter_year_plant_UHV_storage = zeros(numpowerunit,1);
 cost_trans(:,4) = cost_trans_IX;
@@ -117,9 +117,9 @@ clear storage_inter_year_plant_UHV_storage
 
 cost_trans_IX = zeros(numpowerunit,1);
 CP_trans_IX = zeros(numpowerunit,1);
-load('H:\global-PV-wind\ANS\utilize_ratio2060_UHV_storage_inter_county_all_battery_mechanical_pro2_8_2070_noUHV2.mat')  % power use efficiency with global electric transport and storage
-load('H:\global-PV-wind\ANS\storage_max_plant_UHV_storage_inter_county_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')   % Maximum charging power, TWh/h  
-load('H:\global-PV-wind\ANS\storage_year_plant_UHV_storage_inter_county_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')  % Average annual electricity storage, TWh/year
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/utilize_ratio2060_UHV_storage_inter_county_all_battery_mechanical_pro2_8_2070_noUHV2.mat')  % power use efficiency with global electric transport and storage
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/storage_max_plant_UHV_storage_inter_county_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')   % Maximum charging power, TWh/h
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/storage_year_plant_UHV_storage_inter_county_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')  % Average annual electricity storage, TWh/year
 cost_trans(:,3) = cost_trans_IX;
 CP_trans(:,3) = CP_trans_IX;
 utilize_ratio(:,3) =utilize_ratio2060_UHV_storage_inter;
@@ -131,17 +131,17 @@ clear CP_trans_IX
 clear storage_max_plant_UHV_storage_inter
 clear storage_inter_year_plant_UHV_storage
 
-load('H:\global-PV-wind\ANS\cost_trans_IX_battery_mechanical_all_pro2_8_2070.mat')% million $和optpowerunit_IX顺序一样
-load('H:\global-PV-wind\ANS\CP_trans_IX_battery_mechanical_all_pro2_8_2070.mat')% MW
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/cost_trans_IX_battery_mechanical_all_pro2_8_2070.mat')% million $和optpowerunit_IX顺序一样
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CP_trans_IX_battery_mechanical_all_pro2_8_2070.mat')% MW
 cost_trans_IX2 = cost_trans_IX;
 CP_trans_IX2 = CP_trans_IX;
-load('H:\global-PV-wind\ANS\cost_trans_IX_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')% million $和optpowerunit_IX顺序一样
-load('H:\global-PV-wind\ANS\CP_trans_IX_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')% MW
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/cost_trans_IX_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')% million $和optpowerunit_IX顺序一样
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CP_trans_IX_battery_mechanical_all_pro2_8_2070_nointerUHV.mat')% MW
 cost_trans_IX = cost_trans_IX2 - cost_trans_IX;
 CP_trans_IX = CP_trans_IX2 - CP_trans_IX;
 clear cost_trans_IX2
 clear CP_trans_IX2
-load('H:\global-PV-wind\ANS\utilize_ratio2060_UHV_storage_inter_county_all_battery_mechanical_pro2_8_2070_nodomUHVsto2.mat')  % power use efficiency with global electric transport and storage
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/utilize_ratio2060_UHV_storage_inter_county_all_battery_mechanical_pro2_8_2070_nodomUHVsto2.mat')  % power use efficiency with global electric transport and storage
 storage_max_plant_UHV_storage_inter = zeros(numpowerunit,1);
 storage_inter_year_plant_UHV_storage = zeros(numpowerunit,1);
 cost_trans(:,2) = cost_trans_IX;
@@ -155,11 +155,11 @@ clear CP_trans_IX
 clear storage_max_plant_UHV_storage_inter
 clear storage_inter_year_plant_UHV_storage
 
-load('H:\global-PV-wind\ANS\utilize_ratio2060_UHV_storage_inter_county_all_battery_mechanical_pro2_8_2070_noUHVsto2.mat','utilize_ratio2060_UHV_storage_inter')
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/utilize_ratio2060_UHV_storage_inter_county_all_battery_mechanical_pro2_8_2070_noUHVsto2.mat','utilize_ratio2060_UHV_storage_inter')
 utilize_ratio(:,1) =utilize_ratio2060_UHV_storage_inter;
 clear utilize_ratio2060_UHV_storage_inter
 
-load('H:\global-PV-wind\ANS\choo_type_8_2040.mat'); % choo
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/choo_type_8_2040.mat'); % choo
 for i = 1:8
     [m,n]=find(choo==i);
     cost_trans_IX(m,1) = cost_trans(m,i);
@@ -174,10 +174,10 @@ clear CP_trans
 clear storage_max_plant
 clear storage_year_plant
 
-save('H:\global-PV-wind\ANS\utilize_ratio_8_2040_xz.mat','utilize_ratio2060_UHV_storage_inter'); 
-save('H:\global-PV-wind\ANS\cost_trans_8_2040_xz.mat','cost_trans_IX'); 
-save('H:\global-PV-wind\ANS\CP_trans_8_2040_xz.mat','CP_trans_IX'); 
-save('H:\global-PV-wind\ANS\storage_max_plant_8_2040_xz.mat','storage_max_plant_UHV_storage_inter'); 
-save('H:\global-PV-wind\ANS\storage_year_plant_8_2040_xz.mat','storage_inter_year_plant_UHV_storage'); 
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/utilize_ratio_8_2040_xz.mat','utilize_ratio2060_UHV_storage_inter');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/cost_trans_8_2040_xz.mat','cost_trans_IX');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/CP_trans_8_2040_xz.mat','CP_trans_IX');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/storage_max_plant_8_2040_xz.mat','storage_max_plant_UHV_storage_inter');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/storage_year_plant_8_2040_xz.mat','storage_inter_year_plant_UHV_storage');
 
 

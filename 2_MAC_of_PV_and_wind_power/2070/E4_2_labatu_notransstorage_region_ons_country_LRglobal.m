@@ -3,10 +3,10 @@ tic
 clear;
 r_module_hardwarecost_ons = 0.704960836;
 zerotracker_year_country = ones(192,1)*2070;
-load('H:\global-PV-wind\Data\Country_classify.mat')
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/Country_classify.mat')
 % 1:developed country; 2: developing country; 3: Least Developed Countries
 Country_classify(Country_classify>=2)=2;
-load('H:\global-PV-wind\Data\CP_PV_ons_off2020.mat'); % MW 2020
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/CP_PV_ons_off2020.mat'); % MW 2020
 % 1 Solar photovoltaic, 2 Onshore wind energy, 3 Offshore wind energy
 CP_PV_ons_off2020_2 = CP_PV_ons_off2020;
 CP_PV_ons_off2020 (CP_PV_ons_off2020==0)=NaN;
@@ -14,11 +14,11 @@ CP_mean = mean (CP_PV_ons_off2020,'omitnan');  % MW 2020
 clear CP_PV_ons_off2020
 CP_PV_ons_off2020 = CP_PV_ons_off2020_2;
 
-load('H:\global-PV-wind\Data\powerdemand_monhour2060_ele_1112_2.mat')  %  TWh/h
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/powerdemand_monhour2060_ele_1112_2.mat')  %  TWh/h
 p_all2060=sum(powerdemand_monhour2060_ele)'; % 	TWh/year
 clear powerdemand_monhour2060_ele
 
-load('H:\global-PV-wind\Data\ID_pro3.mat') % FID 	FIRST_ID_0  ID_country120_0214	FIRST_ID_1
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/ID_pro3.mat') % FID 	FIRST_ID_0  ID_country120_0214	FIRST_ID_1
 for i = 1:1:192
     [m,n]=find(ID_pro(:,3)==i);
     FID_pro = unique(ID_pro(m,1));
@@ -29,26 +29,26 @@ end
 clear p_all2060
 clear ID_pro
 
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\optpowerunit_PV_100GW_3_2_all2_5%_inilow.mat'); %
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\powerunit_IX_PV_100GW_3_2_all2_5%_inilow.mat'); %
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\powerunit_num_IX_PV_100GW_3_2_all2_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/optpowerunit_PV_100GW_3_2_all2_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/powerunit_IX_PV_100GW_3_2_all2_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/powerunit_num_IX_PV_100GW_3_2_all2_5%_inilow.mat'); %
 optpowerunit_PV(:,35) = 1;
 optpowerunit_PV(:,40) = powerunit_IX_PV; % 电厂编号
 
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\optpowerunit_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\powerunit_IX_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\powerunit_num_IX_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Onshore wind_power potential/ANS/optpowerunit_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Onshore wind_power potential/ANS/powerunit_IX_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Onshore wind_power potential/ANS/powerunit_num_IX_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
 optpowerunit_onshorewind(:,35) = 2;
 optpowerunit_onshorewind(:,40) = powerunit_IX_onshorewind; % 电厂编号
 
 
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Offshore wind_power potential\ANS\optpowerunit_offshorewind_100GW_county_5%.mat'); %
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Offshore wind_power potential\ANS\powerunit_IX_offshorewind_100GW_county_5%.mat'); %
-% load('H:\world\code\数据处理\unitid_lcoe_offshorewind1227_2_xz_100GW_county_5%.mat');
-% % load('H:\world\code\数据处理\unitid_lcoe_offshorewind1227_2_xz_100GW_county_5%.mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Offshore wind_power potential/ANS/optpowerunit_offshorewind_100GW_county_5%.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Offshore wind_power potential/ANS/powerunit_IX_offshorewind_100GW_county_5%.mat'); %
+% load('H:/world/code/数据处理/unitid_lcoe_offshorewind1227_2_xz_100GW_county_5%.mat');
+% % load('H:/world/code/数据处理/unitid_lcoe_offshorewind1227_2_xz_100GW_county_5%.mat');
 % unitid_lcoe_offshorewind = unitid_lcoe;
 % clear unitid_lcoe
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Offshore wind_power potential\ANS\off_pro_IX_100GW_county_5%.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Offshore wind_power potential/ANS/off_pro_IX_100GW_county_5%.mat'); %
 % 1.power plant ID;2 country;3 pro;4 county
 
 % clear off_pro_IX
@@ -72,14 +72,14 @@ for country =  1:1:192
     country
 end
 Ph_country = sum(a,2);
-% save('H:\world\code\optimized_Time\Ph_country.mat','Ph_country'); % TWh/year
+% save('H:/world/code/optimized_Time/Ph_country.mat','Ph_country'); % TWh/year
 
 powerunit_num_IX_PV_ori = powerunit_num_IX_PV(:,5);
 powerunit_num_IX_onshorewind_ori = powerunit_num_IX_onshorewind(:,5);
 off_pro_IX_ori = off_pro_IX(:,2);
 
 %
-load('H:\global-PV-wind\Data\region_ID_new0811.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/region_ID_new0811.mat'); %
 
 a = zeros(size(powerunit_num_IX_PV,1),1);
 b = zeros(size(powerunit_num_IX_onshorewind,1),1);
@@ -118,9 +118,9 @@ unit_onshorewind_global = zeros(size(optpowerunit_onshorewind,1),1);
 unit_offshorewind_global = zeros(size(optpowerunit_offshorewind,1),1);
 
 %% 根据mineral计算的太阳能和风能在40年内最多建厂数目
-load('H:\global-PV-wind\ANS\index_mineral_pv_county0811_2_all_CNfirst_5%_inilow_pro.mat') % 按照成本排序后保留的PV电厂原始序号
-load('H:\global-PV-wind\ANS\index_mineral_ons_county0811_2_all_CNfirst_5%_inilow_pro.mat') % 按照成本排序后保留的onshorewind电厂原始序号
-load('H:\global-PV-wind\ANS\index_mineral_off_county0811_2_all_CNfirst_5%_inilow_pro.mat') % 按照成本排序后保留的offshorewind电厂原始序号
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/index_mineral_pv_county0811_2_all_CNfirst_5%_inilow_pro.mat') % 按照成本排序后保留的PV电厂原始序号
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/index_mineral_ons_county0811_2_all_CNfirst_5%_inilow_pro.mat') % 按照成本排序后保留的onshorewind电厂原始序号
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/index_mineral_off_county0811_2_all_CNfirst_5%_inilow_pro.mat') % 按照成本排序后保留的offshorewind电厂原始序号
 
 [is,pos]=ismember(index_mineral_pv,optpowerunit_PV(:,40));
 % is是与B大小一致的向量，如果在A中为1，不在为0
@@ -181,7 +181,7 @@ costmin_cou = zeros(192,1);
 % unitid_s1_offshorewind=zeros(21600,43200);
 for country = 1:1:192
     [id_m_ons,n]=find(powerunit_num_IX_onshorewind_ori(:,1)==country);
-    
+
     optpowerunit = [optpowerunit_onshorewind(id_m_ons,:)];
     numpowerunit_ons(country,1) = size(optpowerunit,1);
     if ~isempty(optpowerunit)
@@ -192,9 +192,9 @@ for country = 1:1:192
             powerunit_IX(i,1)=i2;
             optpowerunit_IX(i,1:40)=optpowerunit(i2,1:40); % lat lon
         end
-        
+
         power_country(country,1) = sum(optpowerunit_IX(:,1));
-        
+
         % onshorewind
         if Country_classify(country)==1 % developed country 发达国家
             LR_onshorewind1 = 0.073; %0.18; % 0.37; %  0.37 PV module
@@ -219,7 +219,7 @@ for country = 1:1:192
         end
         r_onshorewind = CP_onshorewind./CP0_onshorewind;
         r_onshorewind(r_onshorewind<1)=1;
-        
+
         for i = 1:size(r_onshorewind,1)
             LR_onshorewind(i,1) = LR_onshorewind1;
             learnprice_onshorewind(i,1) = (r_onshorewind(i,1)).^(log(1- LR_onshorewind(i,1))/log(2));
@@ -258,10 +258,10 @@ for country = 1:1:192
                 P_PV111(i,1) =  optpowerunit_IX(i,1);
             else if optpowerunit_IX(i,35)==2
                     P_onshorewind111(i,1) =  optpowerunit_IX(i,1);
-                else if optpowerunit_IX(i,35)==3
-                        P_offshorewind111(i,1) =  optpowerunit_IX(i,1);
-                    end
-                end
+            else if optpowerunit_IX(i,35)==3
+                    P_offshorewind111(i,1) =  optpowerunit_IX(i,1);
+            end
+            end
             end
         end
         P_ratio_3type(:,1) = cumsum(P_PV111)./p_all2060_country(country,1);
@@ -271,18 +271,18 @@ for country = 1:1:192
         optpowerunit1= zeros(numpowerunit,30);
         optpowerunit1(1,30)=optpowerunit_IX(1,30);
         optpowerunit1(1,1)=optpowerunit_IX(1,1);
-        
+
         for i=2:numpowerunit
             optpowerunit1(i,30)=optpowerunit1(i-1,30)+optpowerunit_IX(i,30); % cumulative capacity
             optpowerunit1(i,1)=optpowerunit1(i-1,1)+optpowerunit_IX(i,1); % electricity generation, TWh/year
         end
         optpowerunit_IX(:,36)=optpowerunit1(:,30)/optpowerunit1(end,30);
         pe_ratio = optpowerunit1(:,1)/p_all2060_country(country,1);
-        
+
         costmin=1e18;
         % costmax = 0;
         module_price_offshore = 1.008; % USD/W
-        
+
         if size(optpowerunit_IX,1)>1
             for p1=0:1:100
                 costmin1=1e18;
@@ -324,14 +324,14 @@ for country = 1:1:192
                                     unit1=unit2(yy,1)+1;
                                 end
                             end
-                            
+
                             for aaa= 1:1:4
                                 asdf = pene(aaa+1,2); % peneratration ratio CP
                                 if asdf==0
                                     pene(aaa+1,2)= pene(aaa,2);
                                 end
                             end
-                            
+
                             costall = costall_PV + costall_onshorewind + costall_offshorewind;
                             if costall<costmin
                                 costmin=costall;
@@ -413,14 +413,14 @@ for country = 1:1:192
                                                         unit1=unit2(yy,1)+1;
                                                     end
                                                 end
-                                                
+
                                                 for aaa= 1:1:9
                                                     asdf = pene(aaa+1,2); % peneratration ratio CP
                                                     if asdf==0
                                                         pene(aaa+1,2)= pene(aaa,2);
                                                     end
                                                 end
-                                                
+
                                                 costall = costall_PV + costall_onshorewind + costall_offshorewind;
                                                 if costall<costmin
                                                     costmin=costall;
@@ -429,7 +429,7 @@ for country = 1:1:192
                                                     unitmin=unit2;
                                                     asdf=[penemin;costmin*ones(1,2)];
                                                 end
-                                                
+
                                             end
                                         end
                                     end
@@ -440,11 +440,11 @@ for country = 1:1:192
                 end
             end
         end
-        
+
         if size(optpowerunit_IX,1)==1
             unitmin=ones((zerotracker_year_country(country)-2020)/5,1);
         end
-        
+
         %%
         unit_PV=[];
         unit_onshorewind=[];
@@ -464,7 +464,7 @@ for country = 1:1:192
             end
             %     i
         end
-        
+
         if ~isempty(unit_PV)
             unit_PV(unit_PV<=unitmin(1,1)& unit_PV>0)=1;
             unit_PV(unit_PV<=unitmin(2,1)& unit_PV>unitmin(1,1))=2;
@@ -501,7 +501,7 @@ for country = 1:1:192
             unit_offshorewind(unit_offshorewind<=unitmin(9,1)& unit_offshorewind>unitmin(8,1))=9;
             unit_offshorewind(unit_offshorewind<=unitmin(10,1)& unit_offshorewind>unitmin(9,1))=10;
         end
-        
+
         [m,n]=find(unit_PV~=0);
         if ~isempty(m)
             unit_PV_global(m,1)=unit_PV(m,1);
@@ -514,7 +514,7 @@ for country = 1:1:192
         if ~isempty(m)
             unit_offshorewind_global(m,1)=unit_offshorewind(m,1);
         end
-        
+
         clear powerunit_IX;
         clear optpowerunit_IX;
         clear learnprice_PV;
@@ -536,7 +536,7 @@ for country = 1:1:192
         clear penex_real;
         clear penemin_real;
         clear P_ratio_3type;clear pe_ratio
-        
+
         clear pene_reg;
         clear costmax1;
         clear costmin1
@@ -544,11 +544,11 @@ for country = 1:1:192
         clear penemin1
         country
     end
-    
+
 end
-save('H:\global-PV-wind\ANS\3power_country_region_county0811_all_country_5%_LRglobal_inilow_ons_pro2070.mat','power_country'); % TWh/year
-save('H:\global-PV-wind\ANS\3unit_onshorewind_region_county0811_all_country_5%_LRglobal_inilow_ons_pro2070.mat','unit_onshorewind_global');
-save('H:\global-PV-wind\ANS\learnprice_region_county0811_all_country_5%_LRglobal_inilow_ons_pro2070.mat','learnprice_region'); % 10 regions * 6
-save('H:\global-PV-wind\ANS\cost_all2020_cou_ons_pro2070.mat','cost_all2020_cou');
-save('H:\global-PV-wind\ANS\cost_ave_cou_ons_pro2070.mat','cost_ave_cou'); % 10 regions * 6
-save('H:\global-PV-wind\ANS\costmin_cou_ons_pro2070.mat','costmin_cou'); %
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/3power_country_region_county0811_all_country_5%_LRglobal_inilow_ons_pro2070.mat','power_country'); % TWh/year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/3unit_onshorewind_region_county0811_all_country_5%_LRglobal_inilow_ons_pro2070.mat','unit_onshorewind_global');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/learnprice_region_county0811_all_country_5%_LRglobal_inilow_ons_pro2070.mat','learnprice_region'); % 10 regions * 6
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/cost_all2020_cou_ons_pro2070.mat','cost_all2020_cou');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/cost_ave_cou_ons_pro2070.mat','cost_ave_cou'); % 10 regions * 6
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/costmin_cou_ons_pro2070.mat','costmin_cou'); %

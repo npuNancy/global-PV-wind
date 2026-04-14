@@ -2,10 +2,10 @@ tic
 clear;
 rmb2us=1/6.8967; % RMB to USD2019
 lifetime_power=25;
-load('H:\global-PV-wind\Data\discount_country.mat')
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/discount_country.mat')
 discount = discount/100;
 discount(35) = 0.05;
-load('H:\global-PV-wind\Data\fossilfuel_emissionfactor.mat')  %kg CO2/kWh
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/fossilfuel_emissionfactor.mat')  %kg CO2/kWh
 discount1yr=zeros(192,1);
 for i = 1:192
     for t=1:lifetime_power
@@ -19,42 +19,42 @@ OMratio_substation_PV=0.01;
 OMratio_majorline_wind=0.03;
 OMratio_substation_wind=0.03;
 
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\tranmission_lines_all.dat','-mat');  % lines_IX
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/tranmission_lines_all.dat','-mat');  % lines_IX
 % Column 15: Distance between two stations
 % assumed ±800kV direct  current power station
 idxm=find(lines(:,6)==0); numlines=idxm(end); % id of lines
 lines(numlines+1:end,:)=[];
 
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\optpowerunit_PV_100GW_3_2_all2_5%_inilow.mat'); %
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\powerunit_IX_PV_100GW_3_2_all2_5%_inilow.mat'); %
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\tranmission_lines_IX_100GW_3_2_all2_5%_inilow.mat');  % lines_IX
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/optpowerunit_PV_100GW_3_2_all2_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/powerunit_IX_PV_100GW_3_2_all2_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/tranmission_lines_IX_100GW_3_2_all2_5%_inilow.mat');  % lines_IX
 lines_IX(size(optpowerunit_PV,1)+1:end,:)=[];
 lines_IX_PV = lines_IX;
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\powerunit_num_IX_PV_100GW_3_2_all2_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/powerunit_num_IX_PV_100GW_3_2_all2_5%_inilow.mat'); %
 optpowerunit_PV(:,35) = 1;
 optpowerunit_PV(:,40) = powerunit_IX_PV; % 电厂编号
 clear powerunit_IX_PV
 
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\optpowerunit_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\powerunit_IX_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\tranmission_lines_IX_100GW_3_2_all_5%_inilow.mat');  % lines_IX
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Onshore wind_power potential/ANS/optpowerunit_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Onshore wind_power potential/ANS/powerunit_IX_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Onshore wind_power potential/ANS/tranmission_lines_IX_100GW_3_2_all_5%_inilow.mat');  % lines_IX
 lines_IX(size(optpowerunit_onshorewind,1)+1:end,:)=[];
 lines_IX_onshorewind = lines_IX;
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\powerunit_num_IX_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Onshore wind_power potential/ANS/powerunit_num_IX_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
 optpowerunit_onshorewind(:,35) = 2;
 optpowerunit_onshorewind(:,40) = powerunit_IX_onshorewind;
 
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Offshore wind_power potential\ANS\optpowerunit_offshorewind_100GW_county_5%.mat'); %
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Offshore wind_power potential\ANS\powerunit_IX_offshorewind_100GW_county_5%.mat'); %
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Offshore wind_power potential\ANS\tranmission_lines_IX_100GW_county_5%.mat');  % lines_IX
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Offshore wind_power potential/ANS/optpowerunit_offshorewind_100GW_county_5%.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Offshore wind_power potential/ANS/powerunit_IX_offshorewind_100GW_county_5%.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Offshore wind_power potential/ANS/tranmission_lines_IX_100GW_county_5%.mat');  % lines_IX
 lines_IX(size(optpowerunit_offshorewind,1)+1:end,:)=[];
 lines_IX_offshorewind = lines_IX;
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Offshore wind_power potential\ANS\powerunit_num_IX_offshorewind_100GW_county_5%.mat');  %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Offshore wind_power potential/ANS/powerunit_num_IX_offshorewind_100GW_county_5%.mat');  %
 powerunit_num_IX_offshorewind(:,4) = 1;
-% load('H:\global-PV-wind\ANS\数据处理\unitid_lcoe_offshorewind1227_2_xz_100GW.mat');
+% load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/数据处理/unitid_lcoe_offshorewind1227_2_xz_100GW.mat');
 % unitid_lcoe_offshorewind = unitid_lcoe;
 clear unitid_lcoe
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Offshore wind_power potential\ANS\off_pro_IX_100GW_county_5%.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Offshore wind_power potential/ANS/off_pro_IX_100GW_county_5%.mat'); %
 
 
 % unitid_lcoe_offshorewind = unitid_lcoe;
@@ -65,9 +65,9 @@ optpowerunit_offshorewind(:,40) = powerunit_IX_offshorewind; % 电厂编号
 clear powerunit_IX_offshorewind
 
 %%
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\REG_plant_pv_all.mat')  % 各电厂所在的国家，REG的ID(1-4)，UHV Station的ID
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Onshore wind_power potential\ANS\REG_plant_ons_all.mat')  % 各电厂所在的国家，REG的ID，UHV Station的ID
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\Offshore wind_power potential\ANS\REG_plant_off_all.mat')  % 各电厂所在的国家，REG的ID，UHV Station的ID
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/REG_plant_pv_all.mat')  % 各电厂所在的国家，REG的ID(1-4)，UHV Station的ID
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Onshore wind_power potential/ANS/REG_plant_ons_all.mat')  % 各电厂所在的国家，REG的ID，UHV Station的ID
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/Offshore wind_power potential/ANS/REG_plant_off_all.mat')  % 各电厂所在的国家，REG的ID，UHV Station的ID
 for i = 1:size(optpowerunit_PV,1)
     optpowerunit_PV(i,41:43) = REG_plant_pv(optpowerunit_PV(i,40),1:3);
 end
@@ -79,18 +79,18 @@ for i = 1:size(optpowerunit_offshorewind,1)
 end
 % 各电厂所在的国家，REG的ID(1-4)，如果该国家没有UHV staton，则赋值为-1
 
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\Country_ID_withUHV.mat')  % 有UHV Sation所在的国家ID
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/Country_ID_withUHV.mat')  % 有UHV Sation所在的国家ID
 Country_ID_withUHV2 = zeros(192,1);
 Country_ID_withUHV2(floor(Country_ID_withUHV),1)=1;
 clear Country_ID_withUHV
-load('H:\global-PV-wind\ANS\UHV_Station_country_all.mat')
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/UHV_Station_country_all.mat')
 % 1Substation; 2行；3列；4国家ID;
 % 5region ID; 6pro ID(0-3638); 7该序号所分配的power demand (2060年电气化后全部需电量，TWh/year); 8REG(1-4)
 
 %% 根据mineral计算的太阳能和风能在40年内最多建厂数目
-load('H:\global-PV-wind\ANS\index_mineral_pv_time2_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070.mat') % 按照成本排序&考虑建厂时间后保留的PV电厂原始序号
-load('H:\global-PV-wind\ANS\index_mineral_ons_time2_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070.mat') % 按照成本排序&考虑建厂时间后保留的onshorewind电厂原始序号
-load('H:\global-PV-wind\ANS\index_mineral_off_time2_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070.mat') % 按照成本排序&考虑建厂时间后保留的offshorewind电厂原始序号
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/index_mineral_pv_time2_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070.mat') % 按照成本排序&考虑建厂时间后保留的PV电厂原始序号
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/index_mineral_ons_time2_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070.mat') % 按照成本排序&考虑建厂时间后保留的onshorewind电厂原始序号
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/index_mineral_off_time2_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070.mat') % 按照成本排序&考虑建厂时间后保留的offshorewind电厂原始序号
 
 [is,pos]=ismember(index_mineral_pv_time2,optpowerunit_PV(:,40));
 % is是与B大小一致的向量，如果在A中为1，不在为0
@@ -181,13 +181,13 @@ num_lines = size(lines,1);
 clear lines
 clear lines_IX_IX
 
-load('H:\global-PV-wind\Data\GADM_pro120_xz.mat')
-load('H:\global-PV-wind\Data\pro_CN_reg.mat') % 第一列是pro ID，第二列是对应中国国内的region ID (1-7)
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GADM_pro120_xz.mat')
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/pro_CN_reg.mat') % 第一列是pro ID，第二列是对应中国国内的region ID (1-7)
 % [m,n]=find(line_IX_all(num_lines+1:end,11)==35);
 % line_IX_all_cn = line_IX_all(num_lines+m,:);
-% 
+%
 % for j=1:size(line_IX_all_cn,1)
-%     if line_IX_all_cn(j,11)==35 
+%     if line_IX_all_cn(j,11)==35
 %         line_IX_all_cn(j,12)=GADM_pro120(line_IX_all_cn(j,3),line_IX_all_cn(j,4)); % 终点pro
 %         [mm1,nn1]=find(pro_CN_reg(:,1)==line_IX_all_cn(j,10));
 %         if ~isempty(mm1)
@@ -237,13 +237,13 @@ end
 clear position_c
 
 %%
-% load('H:\global-PV-wind\ANS\P2070_others.mat'); % Power_other-renewable_xz.xlsx, TWh/year
+% load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/P2070_others.mat'); % Power_other-renewable_xz.xlsx, TWh/year
 % P2019_others = sum(P2070_others,2);
 % 1.Biomass; 2.Geothermal; 3.Hydro; 4.Nuclear; 5.Ocean; 6.CSP
 P2019_others = zeros(192,6);
-load('H:\global-PV-wind\Data\powerdemand_monhour2070_ele288_1112_2_max.mat')  % 288*34 % TWh/h 电气化后
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/powerdemand_monhour2070_ele288_1112_2_max.mat')  % 288*34 % TWh/h 电气化后
 powerdemand_monhour2070_ele288 = powerdemand_monhour2070_ele288;
-load('H:\global-PV-wind\Data\ID_pro3.mat') % FID 	FIRST_ID_0  ID_country120_0214	FIRST_ID_1
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/ID_pro3.mat') % FID 	FIRST_ID_0  ID_country120_0214	FIRST_ID_1
 powerdemand_monhour2070_ele288_country = zeros(288,192);
 % ind1 = [];
 for i = 1:192
@@ -268,17 +268,17 @@ end
 powerdemand_monhour(powerdemand_monhour<0)=0;
 
 %
-load('H:\global-PV-wind\Data\powerdemand_monhour2070_REG0811_2_1112_others0_max.mat')  % 288*size(distance_UHV_Station,1), TWh/h，去除其他清洁能源需电量（2020年实际发电量）
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/powerdemand_monhour2070_REG0811_2_1112_others0_max.mat')  % 288*size(distance_UHV_Station,1), TWh/h，去除其他清洁能源需电量（2020年实际发电量）
 powerdemand_monhour2070_REG = powerdemand_monhour2070_REG;
 
 %
-load('H:\global-PV-wind\Data\region_ID_new0811.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/region_ID_new0811.mat'); %
 powerdemand_monhour_region = zeros(288,11);
 for i = 1:11
     [m,n]=find(region_ID==i & Country_ID_withUHV2~=0);
     powerdemand_monhour_region(:,i) = sum(powerdemand_monhour(:,m),2);
     asfg(:,i) = sum(powerdemand_monhour2070_ele288_country(:,m),2);
-    end
+end
 sum(powerdemand_monhour_region)'/288*8760
 sum(asfg)'/288*8760
 
@@ -286,9 +286,9 @@ sum(asfg)'/288*8760
 powerdemand_monhour_world = sum(powerdemand_monhour(:,m),2); % TWh/h
 %% 以UTC时间计算
 % 单位需要验证
-load('H:\global-PV-wind\Data\powergenerat_monhour_pv_100GW_2_all2.mat')  % 288*3639 % TWh/h
-load('H:\global-PV-wind\Data\powergenerat_monhour_onshorewind_100GW_2_all2.mat')  % 288*3639 % TWh/h
-load('H:\global-PV-wind\Data\powergenerat_monhour_offshorewind_county2.mat')  % 288*3639 %  TWh/h
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/powergenerat_monhour_pv_100GW_2_all2.mat')  % 288*3639 % TWh/h
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/powergenerat_monhour_onshorewind_100GW_2_all2.mat')  % 288*3639 % TWh/h
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/powergenerat_monhour_offshorewind_county2.mat')  % 288*3639 %  TWh/h
 
 powergenerat_monhour_pv(find(isnan(powergenerat_monhour_pv)==1)) = 0;
 powergenerat_monhour_onshorewind(find(isnan(powergenerat_monhour_onshorewind)==1)) = 0;
@@ -349,7 +349,7 @@ clear optpowerunit_IX
 CP_cumsum_all = cumsum(optpowerunit_IX_IX(:,30))/10^6;
 AA(:,1)=CP_cumsum_all;%TW
 %
-% load('H:\global-PV-wind\ANS\ID_pro3.mat') % pro FID 	FIRST_ID_0  ID_country120_0214	FIRST_ID_1
+% load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/ID_pro3.mat') % pro FID 	FIRST_ID_0  ID_country120_0214	FIRST_ID_1
 % a = unique(line_IX_all(:,10));
 % for i = 1:size(ID_pro,1)
 %     [m,n]=find(line_IX_all(:,10)==ID_pro(i,1));
@@ -369,12 +369,12 @@ ef3 = 0.99*0.85; % power loss rate during charge, discharge and storage period
 ef4 = 1; % power loss rate during UHV transportation between countries
 
 tic
-load('H:\global-PV-wind\Data\region_connect0811.mat')  % 1 起点；2 终点。
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/region_connect0811.mat')  % 1 起点；2 终点。
 region_connect = region_connect0811;
 clear region_connect0811
-% load('H:\global-PV-wind\ANS\utilize_ratio2060_UHV_storage_inter_county_all.mat')
+% load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/utilize_ratio2060_UHV_storage_inter_county_all.mat')
 % optpowerunit_IX_IX(:,1)=optpowerunit_IX_IX(:,1).*utilize_ratio2060_UHV_storage_inter;
-load('H:\global-PV-wind\ANS\distance_UHV_Station_all.mat')  % 千米
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/distance_UHV_Station_all.mat')  % 千米
 reg=11;
 linescapacity=zeros(numlines,1); % capacity of electricity transmissions
 linescapacity_plant=zeros(numlines,size(distance_UHV_Station,1));
@@ -434,10 +434,10 @@ for i = 1: 1:numpowerunit
         powergenerat_monhour(:,i) = powergenerat_monhour_pv(:,i3);
     else if type(i,1)==2
             powergenerat_monhour(:,i) = powergenerat_monhour_onshorewind(:,i3);
-        else if type(i,1)==3
-                powergenerat_monhour(:,i) = powergenerat_monhour_offshorewind(:,i3);
-            end
-        end
+    else if type(i,1)==3
+            powergenerat_monhour(:,i) = powergenerat_monhour_offshorewind(:,i3);
+    end
+    end
     end
     powergenerat_monhour(:,i) = powergenerat_monhour(:,i).*optpowerunit_IX_IX(i2,1)/(sum(powergenerat_monhour(:,i))/288*8760);
     ASD = powergenerat_monhour(:,i);
@@ -445,7 +445,7 @@ for i = 1: 1:numpowerunit
     powergenerat_monhour(:,i) = ASD;
     powergenerat_monhour_plant(:,i) = ASD;
     clear ASD
-    
+
     if country2~=-1 && country2~=35
         for zz = 1:288
             if id_REG(REG,zz)==0 && id_REG(REG,289)==0 && id_cou(country,zz)==0  && id_cou(country,289)==0&& sum(sum(P_region(:,region))) < sum(sum(powerdemand_monhour_region(:,region)))% zz时pro省有效电量<zz时pro省需电量
@@ -489,14 +489,14 @@ for i = 1: 1:numpowerunit
                 P_region2(zz,i) = P_region2(zz,i) + P_ef1;
                 P_region(zz,region) = P_region(zz,region) + P_ef1;
                 P_world(zz,i) = P_world(zz,i) + P_ef1;
-                
+
                 etrans(region,region) = etrans(region,region) + P_ef1/ef1;
                 etrans_type(region,region,type(i,1)) = etrans_type(region,region,type(i,1)) + P_ef1/ef1;
                 etrans_cou(country,country) = etrans_cou(country,country) + P_ef1/ef1;
                 etrans_cou_type(country,country,type(i,1)) = etrans_cou_type(country,country,type(i,1)) + P_ef1/ef1;
                 etrans_REG(REG,REG) = etrans_REG(REG,REG) + P_ef1/ef1;
                 etrans_REG_type(REG,REG,type(i,1)) = etrans_REG_type(REG,REG,type(i,1)) + P_ef1/ef1;
-                
+
                 etrans1(region,region) = etrans1(region,region) + P_ef1;
                 etrans_type1(region,region,type(i,1)) = etrans_type1(region,region,type(i,1)) + P_ef1;
                 etrans_cou1(country,country) = etrans_cou1(country,country) + P_ef1;
@@ -506,7 +506,7 @@ for i = 1: 1:numpowerunit
             end
         end
     end
-    
+
     if country2==35
         REG2_2 = [];
         idx_cn = [];
@@ -531,7 +531,7 @@ for i = 1: 1:numpowerunit
                 nnna = nnna+1;
             end
         end
-        
+
         [ma,na]=find(UHV_Station_country(:,4)==35);
         [B2,IX2]=sort(P_REG(zz,ma)'-powerdemand_monhour2070_REG(zz,ma)',1);
         regg4=IX2;
@@ -567,7 +567,7 @@ for i = 1: 1:numpowerunit
                 nnna = nnna+1;
             end
         end
-        
+
         for zz = 1:288
             %         if P_REG(zz,REG)<powerdemand_monhour2060_REG(zz,REG) && P_country(zz,country) < powerdemand_monhour(zz,country)  && sum(sum(P_country(:,country))) < sum(sum(powerdemand_monhour(:,country)))% zz时pro省有效电量<zz时pro省需电量
             if id_REG(REG,zz)==0 && id_REG(REG,289)==0 && id_cou(country,zz)==0  && id_cou(country,289)==0&& sum(sum(P_region(:,region))) < sum(sum(powerdemand_monhour_region(:,region)))% zz时pro省有效电量<zz时pro省需电量
@@ -603,8 +603,8 @@ for i = 1: 1:numpowerunit
                         end
                     end
                 end
-                
-                
+
+
                 P_REG(zz,REG) = P_REG(zz,REG) + P_ef1;
                 P_REG1(zz,i) = P_REG1(zz,i) + P_ef1;
                 P_country1(zz,i) = P_country1(zz,i) + P_ef1;
@@ -613,14 +613,14 @@ for i = 1: 1:numpowerunit
                 P_region2(zz,i) = P_region2(zz,i) + P_ef1;
                 P_region(zz,region) = P_region(zz,region) + P_ef1;
                 P_world(zz,i) = P_world(zz,i) + P_ef1;
-                
+
                 etrans(region,region) = etrans(region,region) + P_ef1/ef1;
                 etrans_type(region,region,type(i,1)) = etrans_type(region,region,type(i,1)) + P_ef1/ef1;
                 etrans_cou(country,country) = etrans_cou(country,country) + P_ef1/ef1;
                 etrans_cou_type(country,country,type(i,1)) = etrans_cou_type(country,country,type(i,1)) + P_ef1/ef1;
                 etrans_REG(REG,REG) = etrans_REG(REG,REG) + P_ef1/ef1;
                 etrans_REG_type(REG,REG,type(i,1)) = etrans_REG_type(REG,REG,type(i,1)) + P_ef1/ef1;
-                
+
                 etrans1(region,region) = etrans1(region,region) + P_ef1;
                 etrans_type1(region,region,type(i,1)) = etrans_type1(region,region,type(i,1)) + P_ef1;
                 etrans_cou1(country,country) = etrans_cou1(country,country) + P_ef1;
@@ -630,8 +630,8 @@ for i = 1: 1:numpowerunit
             end
         end
     end
-    
-    
+
+
     if country2==-1 % 没有UHV station
         [m,n]=find(UHV_Station_country(:,4)==country);
         REG = UHV_Station_country(m,1);
@@ -651,21 +651,21 @@ for i = 1: 1:numpowerunit
                 b(b<0)=0;
                 powergenerat_monhour(zz,i) = powergenerat_monhour(zz,i)-b; % i电厂剩余可用电量
                 P_ef1 = (powergenerat_monhour_zz1-powergenerat_monhour(zz,i))*ef1;
-                
+
                 P_country(zz,country) = P_country(zz,country) + P_ef1;
                 P_REG1(zz,i) = P_REG1(zz,i) + P_ef1;
                 P_country1(zz,i) = P_country1(zz,i) + P_ef1;
                 P_country2(zz,i) = P_country2(zz,i) + P_ef1;
                 P_region2(zz,i) = P_region2(zz,i) + P_ef1;
                 P_world(zz,i) = P_world(zz,i) + P_ef1;
-                
+
                 etrans(region,region) = etrans(region,region) + P_ef1/ef1;
                 etrans_type(region,region,type(i,1)) = etrans_type(region,region,type(i,1)) + P_ef1/ef1;
                 etrans_cou(country,country) = etrans_cou(country,country) + P_ef1/ef1;
                 etrans_cou_type(country,country,type(i,1)) = etrans_cou_type(country,country,type(i,1)) + P_ef1/ef1;
                 etrans_REG(REG,REG) = etrans_REG(REG,REG) + P_ef1/ef1;
                 etrans_REG_type(REG,REG,type(i,1)) = etrans_REG_type(REG,REG,type(i,1)) + P_ef1/ef1;
-                
+
                 etrans1(region,region) = etrans1(region,region) + P_ef1;
                 etrans_type1(region,region,type(i,1)) = etrans_type1(region,region,type(i,1)) + P_ef1;
                 etrans_cou1(country,country) = etrans_cou1(country,country) + P_ef1;
@@ -673,7 +673,7 @@ for i = 1: 1:numpowerunit
                 etrans_REG1(REG,REG) = etrans_REG1(REG,REG) + P_ef1;
                 etrans_REG_type1(REG,REG,type(i,1)) = etrans_REG_type1(REG,REG,type(i,1)) + P_ef1;
             end
-            
+
             %         if P_country(zz,country) >= powerdemand_monhour(zz,country)  && sum(sum(P_country(:,country))) < sum(sum(powerdemand_monhour(:,country)))% zz时pro省有效电量<zz时pro省需电量
             if id_cou(country,zz)==1 && id_cou(country,289)==0
                 P_pro_1 = sum(P_country(:,country));
@@ -687,25 +687,25 @@ for i = 1: 1:numpowerunit
                 b(b<0)=0;
                 powergenerat_monhour(zz,i) = powergenerat_monhour(zz,i)-b; % i电厂剩余可用电量
                 P_ef1 = (powergenerat_monhour_zz1-powergenerat_monhour(zz,i))*ef1*ef3;
-                
+
                 storage_UHV_storage(zz,i) = storage_UHV_storage(zz,i) + powergenerat_monhour_zz1-powergenerat_monhour(zz,i);
                 storage_UHV_storage_regional(zz,i) = storage_UHV_storage_regional(zz,i) + powergenerat_monhour_zz1-powergenerat_monhour(zz,i);
                 storage_UHV_storage_inter(zz,i) = storage_UHV_storage_inter(zz,i) + powergenerat_monhour_zz1-powergenerat_monhour(zz,i);
-                
+
                 P_country(zz,country) = P_country(zz,country) + P_ef1;
                 P_REG1(zz,i) = P_REG1(zz,i) + P_ef1;
                 P_country1(zz,i) = P_country1(zz,i) + P_ef1;
                 P_country2(zz,i) = P_country2(zz,i) + P_ef1;
                 P_region2(zz,i) = P_region2(zz,i) + P_ef1;
                 P_world(zz,i) = P_world(zz,i) + P_ef1;
-                
+
                 etrans(region,region) = etrans(region,region) + P_ef1/ef1/ef3;
                 etrans_type(region,region,type(i,1)) = etrans_type(region,region,type(i,1)) + P_ef1/ef1/ef3;
                 etrans_cou(country,country) = etrans_cou(country,country) + P_ef1/ef1/ef3;
                 etrans_cou_type(country,country,type(i,1)) = etrans_cou_type(country,country,type(i,1)) + P_ef1/ef1/ef3;
                 etrans_REG(REG,REG) = etrans_REG(REG,REG) + P_ef1/ef1/ef3;
                 etrans_REG_type(REG,REG,type(i,1)) = etrans_REG_type(REG,REG,type(i,1)) + P_ef1/ef1/ef3;
-                
+
                 etrans1(region,region) = etrans1(region,region) + P_ef1;
                 etrans_type1(region,region,type(i,1)) = etrans_type1(region,region,type(i,1)) + P_ef1;
                 etrans_cou1(country,country) = etrans_cou1(country,country) + P_ef1;
@@ -715,7 +715,7 @@ for i = 1: 1:numpowerunit
             end
         end
     end
-    
+
     %     i
 end
 1
@@ -737,7 +737,7 @@ for i = 1:1:numpowerunit
     dom =optpowerunit_IX_IX(i2,42); % 1-4
     region=region_ID(country,1); % region of power
     i3 =  optpowerunit_IX_IX(i2,31);
-    
+
     if country2~=-1 && country2~=35
         for zz = 1:288
             if (id_REG(REG,zz)+id_REG(REG,289))>0 && id_cou(country,zz)==0  && id_cou(country,289)==0&& sum(sum(P_region(:,region))) < sum(sum(powerdemand_monhour_region(:,region)))
@@ -794,7 +794,7 @@ for i = 1:1:numpowerunit
                             b = (a-P_pro_1)/(ef1*ef2);
                             b(b<0)=0;
                             P_ef1 = b*ef1*ef2;
-                            
+
                             if P_ef1*10^6>=1
                                 powergenerat_monhour(zz,i) = powergenerat_monhour(zz,i)-b; % i电厂剩余可用电量
                                 P_ef1 = (powergenerat_monhour_zz1-powergenerat_monhour(zz,i))*ef1*ef2;
@@ -805,14 +805,14 @@ for i = 1:1:numpowerunit
                                 P_country(zz,country)  = P_country(zz,country)  + P_ef1;
                                 P_region(zz,region) = P_region(zz,region) + P_ef1;
                                 P_world(zz,i) = P_world(zz,i) + P_ef1;
-                                
+
                                 etrans(region,region) = etrans(region,region) + P_ef1/ef1/ef2;
                                 etrans_type(region,region,type(i,1)) = etrans_type(region,region,type(i,1)) + P_ef1/ef1/ef2;
                                 etrans_cou(country,country) = etrans_cou(country,country) + P_ef1/ef1/ef2;
                                 etrans_cou_type(country,country,type(i,1)) = etrans_cou_type(country,country,type(i,1)) + P_ef1/ef1/ef2;
                                 etrans_REG(REG,REG2) = etrans_REG(REG,REG2) + P_ef1/ef1/ef2;
                                 etrans_REG_type(REG,REG2,type(i,1)) = etrans_REG_type(REG,REG2,type(i,1)) + P_ef1/ef1/ef2;
-                                
+
                                 etrans1(region,region) = etrans1(region,region) + P_ef1;
                                 etrans_type1(region,region,type(i,1)) = etrans_type1(region,region,type(i,1)) + P_ef1;
                                 etrans_cou1(country,country) = etrans_cou1(country,country) + P_ef1;
@@ -826,7 +826,7 @@ for i = 1:1:numpowerunit
             end
         end
     end
-    
+
     if country2==35
         REG2_2 = [];
         idx_cn = [];
@@ -851,7 +851,7 @@ for i = 1:1:numpowerunit
                 nnna = nnna+1;
             end
         end
-        
+
         [ma,na]=find(UHV_Station_country(:,4)==35);
         [B2,IX2]=sort(P_REG(zz,ma)'-powerdemand_monhour2070_REG(zz,ma)',1);
         regg4=IX2;
@@ -930,7 +930,7 @@ for i = 1:1:numpowerunit
                         b = (a-P_pro_1)/(ef1*ef2);
                         b(b<0)=0;
                         P_ef1 = b*ef1*ef2;
-                        
+
                         if P_ef1*10^6>=1
                             powergenerat_monhour(zz,i) = powergenerat_monhour(zz,i)-b; % i电厂剩余可用电量
                             P_ef1 = (powergenerat_monhour_zz1-powergenerat_monhour(zz,i))*ef1*ef2;
@@ -941,14 +941,14 @@ for i = 1:1:numpowerunit
                             P_country(zz,country)  = P_country(zz,country)  + P_ef1;
                             P_region(zz,region) = P_region(zz,region) + P_ef1;
                             P_world(zz,i) = P_world(zz,i) + P_ef1;
-                            
+
                             etrans(region,region) = etrans(region,region) + P_ef1/ef1/ef2;
                             etrans_type(region,region,type(i,1)) = etrans_type(region,region,type(i,1)) + P_ef1/ef1/ef2;
                             etrans_cou(country,country) = etrans_cou(country,country) + P_ef1/ef1/ef2;
                             etrans_cou_type(country,country,type(i,1)) = etrans_cou_type(country,country,type(i,1)) + P_ef1/ef1/ef2;
                             etrans_REG(REG,REG2) = etrans_REG(REG,REG2) + P_ef1/ef1/ef2;
                             etrans_REG_type(REG,REG2,type(i,1)) = etrans_REG_type(REG,REG2,type(i,1)) + P_ef1/ef1/ef2;
-                            
+
                             etrans1(region,region) = etrans1(region,region) + P_ef1;
                             etrans_type1(region,region,type(i,1)) = etrans_type1(region,region,type(i,1)) + P_ef1;
                             etrans_cou1(country,country) = etrans_cou1(country,country) + P_ef1;
@@ -959,13 +959,13 @@ for i = 1:1:numpowerunit
                     end
                 end
             end
-            
-            
+
+
         end
-        
+
     end
-    
-    
+
+
     %     i
 end
 2
@@ -987,7 +987,7 @@ for i = 1: 1:numpowerunit
     dom =optpowerunit_IX_IX(i2,42); % 1-4
     region=region_ID(country,1); % region of power
     i3 =  optpowerunit_IX_IX(i2,31);
-    
+
     if country2~=-1 && country2~=35
         [mmm1,nnn1] = find(UHV_Station_country(:,5)==region & UHV_Station_country(:,4)==country & UHV_Station_country(:,8)==dom);
         [mmm,nnn] = find(UHV_Station_country(:,5)==region & floor(UHV_Station_country(:,4))==country);
@@ -1025,11 +1025,11 @@ for i = 1: 1:numpowerunit
                             b = (a-P_pro_1)/(ef1*ef2*ef3);
                             b(b<0)=0;
                             P_ef1 = b*ef1*ef2*ef3;
-                            
+
                             if P_ef1*10^6>=1
                                 powergenerat_monhour(zz,i) = powergenerat_monhour(zz,i)-b; % i电厂剩余可用电量
                                 P_ef1 = (powergenerat_monhour_zz1-powergenerat_monhour(zz,i))*ef1*ef2*ef3;
-                                
+
                                 storage_UHV_storage(zz,i) = storage_UHV_storage(zz,i) + powergenerat_monhour_zz1-powergenerat_monhour(zz,i);
                                 storage_UHV_storage_regional(zz,i) = storage_UHV_storage_regional(zz,i) + powergenerat_monhour_zz1-powergenerat_monhour(zz,i);
                                 storage_UHV_storage_inter(zz,i) = storage_UHV_storage_inter(zz,i) + powergenerat_monhour_zz1-powergenerat_monhour(zz,i);
@@ -1039,14 +1039,14 @@ for i = 1: 1:numpowerunit
                                 P_country(zz,country) = P_country(zz,country) + P_ef1;
                                 P_region(zz,region) = P_region(zz,region) + P_ef1;
                                 P_world(zz,i) = P_world(zz,i) + P_ef1;
-                                
+
                                 etrans(region,region) = etrans(region,region) + P_ef1/ef1/ef2/ef3;
                                 etrans_type(region,region,type(i,1)) = etrans_type(region,region,type(i,1)) + P_ef1/ef1/ef2/ef3;
                                 etrans_cou(country,country) = etrans_cou(country,country) + P_ef1/ef1/ef2/ef3;
                                 etrans_cou_type(country,country,type(i,1)) = etrans_cou_type(country,country,type(i,1)) + P_ef1/ef1/ef2/ef3;
                                 etrans_REG(REG,REG2) = etrans_REG(REG,REG2) + P_ef1/ef1/ef2/ef3;
                                 etrans_REG_type(REG,REG2,type(i,1)) = etrans_REG_type(REG,REG2,type(i,1)) + P_ef1/ef1/ef2/ef3;
-                                
+
                                 etrans1(region,region) = etrans1(region,region) + P_ef1;
                                 etrans_type1(region,region,type(i,1)) = etrans_type1(region,region,type(i,1)) + P_ef1;
                                 etrans_cou1(country,country) = etrans_cou1(country,country) + P_ef1;
@@ -1060,7 +1060,7 @@ for i = 1: 1:numpowerunit
             end
         end
     end
-    
+
     if country2==35
         REG2_2 = [];
         idx_cn = [];
@@ -1085,7 +1085,7 @@ for i = 1: 1:numpowerunit
                 nnna = nnna+1;
             end
         end
-        
+
         [ma,na]=find(UHV_Station_country(:,4)==35);
         [B2,IX2]=sort(P_REG(zz,ma)'-powerdemand_monhour2070_REG(zz,ma)',1);
         regg4=IX2;
@@ -1155,11 +1155,11 @@ for i = 1: 1:numpowerunit
                         b = (a-P_pro_1)/(ef1*ef2*ef3);
                         b(b<0)=0;
                         P_ef1 = b*ef1*ef2*ef3;
-                        
+
                         if P_ef1*10^6>=1
                             powergenerat_monhour(zz,i) = powergenerat_monhour(zz,i)-b; % i电厂剩余可用电量
                             P_ef1 = (powergenerat_monhour_zz1-powergenerat_monhour(zz,i))*ef1*ef2*ef3;
-                            
+
                             storage_UHV_storage(zz,i) = storage_UHV_storage(zz,i) + powergenerat_monhour_zz1-powergenerat_monhour(zz,i);
                             storage_UHV_storage_regional(zz,i) = storage_UHV_storage_regional(zz,i) + powergenerat_monhour_zz1-powergenerat_monhour(zz,i);
                             storage_UHV_storage_inter(zz,i) = storage_UHV_storage_inter(zz,i) + powergenerat_monhour_zz1-powergenerat_monhour(zz,i);
@@ -1169,14 +1169,14 @@ for i = 1: 1:numpowerunit
                             P_country(zz,country) = P_country(zz,country) + P_ef1;
                             P_region(zz,region) = P_region(zz,region) + P_ef1;
                             P_world(zz,i) = P_world(zz,i) + P_ef1;
-                            
+
                             etrans(region,region) = etrans(region,region) + P_ef1/ef1/ef2/ef3;
                             etrans_type(region,region,type(i,1)) = etrans_type(region,region,type(i,1)) + P_ef1/ef1/ef2/ef3;
                             etrans_cou(country,country) = etrans_cou(country,country) + P_ef1/ef1/ef2/ef3;
                             etrans_cou_type(country,country,type(i,1)) = etrans_cou_type(country,country,type(i,1)) + P_ef1/ef1/ef2/ef3;
                             etrans_REG(REG,REG2) = etrans_REG(REG,REG2) + P_ef1/ef1/ef2/ef3;
                             etrans_REG_type(REG,REG2,type(i,1)) = etrans_REG_type(REG,REG2,type(i,1)) + P_ef1/ef1/ef2/ef3;
-                            
+
                             etrans1(region,region) = etrans1(region,region) + P_ef1;
                             etrans_type1(region,region,type(i,1)) = etrans_type1(region,region,type(i,1)) + P_ef1;
                             etrans_cou1(country,country) = etrans_cou1(country,country) + P_ef1;
@@ -1188,7 +1188,7 @@ for i = 1: 1:numpowerunit
                 end
             end
         end
-        
+
     end
     %     i
 end
@@ -1199,7 +1199,7 @@ for i = 1:1:numpowerunit
     if rem(i,1000)==1 && floor(i/1000)~=0
         nnnn = floor(i/1000);
     end
-    
+
     i2=i;
     type(i,1) = optpowerunit_IX_IX(i2,35);
     cy=line_IX_all(numlines+i2,9); % county of power unit
@@ -1245,30 +1245,30 @@ for i = 1:1:numpowerunit
                                 end
                                 b1 = (a-P_country_1)/(ef1*ef2);
                                 b1(b1<0)=0;
-                                
+
                                 a = min(min([powergenerat_monhour(zz,i)*ef1*ef2+P_country_2;sum(powerdemand_monhour(:,cou2))]));
                                 b2 = (a-P_country_2)/(ef1*ef2);
                                 b2(b2<0)=0;
-                                
+
                                 b=min([b1;b2]);
                                 P_ef1 = b*ef1*ef2;
-                                
+
                                 if P_ef1*10^6>=1
                                     powergenerat_monhour(zz,i) = powergenerat_monhour(zz,i)-b; % i电厂剩余可用电量
                                     P_ef1 = (powergenerat_monhour_zz1-powergenerat_monhour(zz,i))*ef1*ef2;
-                                    
+
                                     P_country(zz,cou2) = P_country(zz,cou2) + P_ef1;
                                     P_region(zz,region) = P_region(zz,region) + P_ef1;
                                     P_region2(zz,i) = P_region2(zz,i) + P_ef1;
                                     P_world(zz,i) = P_world(zz,i) + P_ef1;
-                                    
+
                                     etrans(region,region) = etrans(region,region) + P_ef1/ef1/ef2;
                                     etrans_type(region,region,type(i,1)) = etrans_type(region,region,type(i,1)) + P_ef1/ef1/ef2;
                                     etrans_cou(country,cou2) = etrans_cou(country,cou2) + P_ef1/ef1/ef2;
                                     etrans_cou_type(country,cou2,type(i,1)) = etrans_cou_type(country,cou2,type(i,1)) + P_ef1/ef1/ef2;
                                     etrans_REG(REG,REG2) = etrans_REG(REG,REG2) + P_ef1/ef1/ef2;
                                     etrans_REG_type(REG,REG2,type(i,1)) = etrans_REG_type(REG,REG2,type(i,1)) + P_ef1/ef1/ef2;
-                                    
+
                                     etrans1(region,region) = etrans1(region,region) + P_ef1;
                                     etrans_type1(region,region,type(i,1)) = etrans_type1(region,region,type(i,1)) + P_ef1;
                                     etrans_cou1(country,cou2) = etrans_cou1(country,cou2) + P_ef1;
@@ -1280,8 +1280,8 @@ for i = 1:1:numpowerunit
                         end
                     end
                 end
-                
-                
+
+
                 %         if roundn(sum(sum(P_country(:,country))),-5) >= roundn(sum(sum(powerdemand_monhour(:,country))),-10) && sum(sum(P_region(:,region))) < sum(sum(powerdemand_monhour_region(:,region))) && sum(sum(P_region(zz,region))) >= sum(sum(powerdemand_monhour_region(zz,region)))
                 if id_cou(country,289)==1 && reg_uni~=1
                     [mmm1,nnn1] = find(UHV_Station_country(:,5)==region & UHV_Station_country(:,4)==country & UHV_Station_country(:,8)==dom);
@@ -1308,25 +1308,25 @@ for i = 1:1:numpowerunit
                                 b = (a-P_country_1)/(ef1*ef2*ef3*ef4);
                                 b(b<0)=0;
                                 P_ef1 = b*ef1*ef2*ef3*ef4;
-                                
+
                                 if P_ef1*10^6>=1
                                     powergenerat_monhour(zz,i) = powergenerat_monhour(zz,i)-b; % i电厂剩余可用电量
                                     P_ef1 = (powergenerat_monhour_zz1-powergenerat_monhour(zz,i))*ef1*ef2*ef3*ef4;
                                     storage_UHV_storage_regional(zz,i) = storage_UHV_storage_regional(zz,i) + powergenerat_monhour_zz1-powergenerat_monhour(zz,i);
                                     storage_UHV_storage_inter(zz,i) = storage_UHV_storage_inter(zz,i) + powergenerat_monhour_zz1-powergenerat_monhour(zz,i);
-                                    
+
                                     P_country(zz,cou2) = P_country(zz,cou2) + P_ef1;
                                     P_region(zz,region) = P_region(zz,region) + P_ef1;
                                     P_region2(zz,i) = P_region2(zz,i) + P_ef1;
                                     P_world(zz,i) = P_world(zz,i) + P_ef1;
-                                    
+
                                     etrans(region,region) = etrans(region,region) + P_ef1/ef1/ef2/ef3/ef4;
                                     etrans_type(region,region,type(i,1)) = etrans_type(region,region,type(i,1)) + P_ef1/ef1/ef2/ef3/ef4;
                                     etrans_cou(country,cou2) = etrans_cou(country,cou2) + P_ef1/ef1/ef2/ef3/ef4;
                                     etrans_cou_type(country,cou2,type(i,1)) = etrans_cou_type(country,cou2,type(i,1)) + P_ef1/ef1/ef2/ef3/ef4;
                                     etrans_REG(REG,REG2) = etrans_REG(REG,REG2) + P_ef1/ef1/ef2/ef3/ef4;
                                     etrans_REG_type(REG,REG2,type(i,1)) = etrans_REG_type(REG,REG2,type(i,1)) + P_ef1/ef1/ef2/ef3/ef4;
-                                    
+
                                     etrans1(region,region) = etrans1(region,region) + P_ef1;
                                     etrans_type1(region,region,type(i,1)) = etrans_type1(region,region,type(i,1)) + P_ef1;
                                     etrans_cou1(country,cou2) = etrans_cou1(country,cou2) + P_ef1;
@@ -1338,147 +1338,147 @@ for i = 1:1:numpowerunit
                         end
                     end
                 end
-                
+
                 if reg_uni==1 && sum(sum(P_region)) < sum(sum(powerdemand_monhour_region))
                     [m,n]=find(region_connect(:,1)==region);
                     reggg = unique(region_connect(m,2)); % 终点
                     mmm = [];
-%                     if  sum(sum(P_region(:,reggg))) < sum(sum(powerdemand_monhour_region(:,reggg)))
-                        for iiii = 1:size(reggg,1)
-                            [mmma,nnna] = find(UHV_Station_country(:,5)==reggg(iiii));
-                            mmm = [mmm;mmma];
-                        end
-                        [mmm1,nnn1] = find(UHV_Station_country(:,5)==region & UHV_Station_country(:,4)==country & UHV_Station_country(:,8)==dom);
-                        dis = distance_UHV_Station(mmm,mmm1);
-                        [BBB,IXXX] = sort(dis);
-                        for ii2 = 1:1:size(IXXX,1)
-                            if powergenerat_monhour(zz,i)>0
-                                REG2 = mmm(IXXX(ii2));
-                                cou2 = floor(UHV_Station_country(mmm(IXXX(ii2)),4));
-                                reg2 = UHV_Station_country(mmm(IXXX(ii2)),5);
-                                P_country_1 = P_country(zz,cou2);
-                                P_country_2 = sum(P_country(:,cou2));
-                                dis2 = dis(IXXX(ii2));
-                                %                     if dis2<=10000000000 && sum(sum(P_country(:,cou2))) < sum(sum(powerdemand_monhour(:,cou2))) && sum(sum(P_region(:,reg2))) < sum(sum(powerdemand_monhour_region(:,reg2)))
-                                if dis2<=10000 && id_cou(cou2,289)==0 && id_cou(cou2,zz)==0
-                                    powergenerat_monhour_zz1 = powergenerat_monhour(zz,i);
-                                    a = min(min([powergenerat_monhour(zz,i)*ef1*ef2+P_country(zz,cou2);powerdemand_monhour(zz,cou2)]));
-                                    if a==powerdemand_monhour(zz,cou2)
-                                        id_cou(cou2,zz)=1;
-                                        [m,n]=find(floor(UHV_Station_country(1:size(UHV_Station_country,1),4))==cou2);
-                                        id_REG(m,zz)=1;
-                                        if unique(id_cou(cou2,1:288))==1
-                                            id_cou(cou2,289)=1;
-                                            id_REG(m,:)=1;
-                                        end
-                                    end
-                                    b1 = (a-P_country_1)/(ef1*ef2);
-                                    b1(b1<0)=0;
-                                    
-                                    a = min(min([powergenerat_monhour(zz,i)*ef1*ef2+P_country_2;sum(powerdemand_monhour(:,cou2))]));
-                                    b2 = (a-P_country_2)/(ef1*ef2);
-                                    b2(b2<0)=0;
-                                    
-                                    b=min([b1;b2]);
-                                    P_ef1 = b*ef1*ef2;
-                                    
-                                    if P_ef1*10^6>=1
-                                        powergenerat_monhour(zz,i) = powergenerat_monhour(zz,i)-b; % i电厂剩余可用电量
-                                        P_ef1 = (powergenerat_monhour_zz1-powergenerat_monhour(zz,i))*ef1*ef2;
-                                        P_country(zz,cou2) = P_country(zz,cou2) + P_ef1;
-                                        P_region(zz,reg2) = P_region(zz,reg2) + P_ef1;
-                                        P_world(zz,i) = P_world(zz,i) + P_ef1;
-                                        
-                                        etrans(region,reg2) = etrans(region,reg2) + P_ef1/ef1/ef2;
-                                        etrans_type(region,reg2,type(i,1)) = etrans_type(region,reg2,type(i,1)) + P_ef1/ef1/ef2;
-                                        etrans_cou(country,cou2) = etrans_cou(country,cou2) + P_ef1/ef1/ef2;
-                                        etrans_cou_type(country,cou2,type(i,1)) = etrans_cou_type(country,cou2,type(i,1)) + P_ef1/ef1/ef2;
-                                        etrans_REG(REG,REG2) = etrans_REG(REG,REG2) + P_ef1/ef1/ef2;
-                                        etrans_REG_type(REG,REG2,type(i,1)) = etrans_REG_type(REG,REG2,type(i,1)) + P_ef1/ef1/ef2;
-                                        
-                                        etrans1(region,reg2) = etrans1(region,reg2) + P_ef1;
-                                        etrans_type1(region,reg2,type(i,1)) = etrans_type1(region,reg2,type(i,1)) + P_ef1;
-                                        etrans_cou1(country,cou2) = etrans_cou1(country,cou2) + P_ef1;
-                                        etrans_cou_type1(country,cou2,type(i,1)) = etrans_cou_type1(country,cou2,type(i,1)) + P_ef1;
-                                        etrans_REG1(REG,REG2) = etrans_REG1(REG,REG2) + P_ef1;
-                                        etrans_REG_type1(REG,REG2,type(i,1)) = etrans_REG_type1(REG,REG2,type(i,1)) + P_ef1;
-                                    end
-                                end
-                                
-                            end
-                        end
-%                     end
-                end
-                
-                if reg_uni==1 && sum(sum(P_region)) < sum(sum(powerdemand_monhour_region))
-                    [m,n]=find(region_connect(:,1)==region);
-                    reggg = unique(region_connect(m,2)); % 终点
-                    mmm = [];
-%                     if  sum(sum(P_region(:,reggg))) < sum(sum(powerdemand_monhour_region(:,reggg)))
-                        for iiii = 1:size(reggg,1)
-                            [mmma,nnna] = find(UHV_Station_country(:,5)==reggg(iiii));
-                            mmm = [mmm;mmma];
-                        end
-                        [mmm1,nnn1] = find(UHV_Station_country(:,5)==region & UHV_Station_country(:,4)==country & UHV_Station_country(:,8)==dom);
-                        dis = distance_UHV_Station(mmm,mmm1);
-                        [BBB,IXXX] = sort(dis);
-                        for ii2 = 1:1:size(IXXX,1)
-                            if powergenerat_monhour(zz,i)>0
-                                REG2 = mmm(IXXX(ii2));
-                                cou2 = floor(UHV_Station_country(mmm(IXXX(ii2)),4));
-                                reg2 = UHV_Station_country(mmm(IXXX(ii2)),5);
-                                P_country_1 = sum(P_country(:,cou2));
-                                dis2 = dis(IXXX(ii2));
-                                %                     if dis2<=10000000000 && sum(sum(P_country(:,cou2))) < sum(sum(powerdemand_monhour(:,cou2))) && sum(sum(P_region(:,reg2))) < sum(sum(powerdemand_monhour_region(:,reg2)))
-                                if dis2<=10000 && id_cou(cou2,289)==0 && id_cou(cou2,zz)==1
-                                    powergenerat_monhour_zz1 = powergenerat_monhour(zz,i);
-                                    a = min(min([powergenerat_monhour(zz,i)*ef1*ef2*ef3*ef4+P_country_1;sum(sum(powerdemand_monhour(:,cou2)))]));
-                                    if a==sum(sum(powerdemand_monhour(:,cou2)))
-                                        %                 id_cou(cou2,289)=1;
-                                        %                 [m,n]=find(floor(UHV_Station_country(1:size(UHV_Station_country,1),4))==cou2);
-                                        %                 id_REG(m,289)=1;
-                                        id_cou(cou2,:)=1;
-                                        [m,n]=find(floor(UHV_Station_country(1:size(UHV_Station_country,1),4))==cou2);
+                    %                     if  sum(sum(P_region(:,reggg))) < sum(sum(powerdemand_monhour_region(:,reggg)))
+                    for iiii = 1:size(reggg,1)
+                        [mmma,nnna] = find(UHV_Station_country(:,5)==reggg(iiii));
+                        mmm = [mmm;mmma];
+                    end
+                    [mmm1,nnn1] = find(UHV_Station_country(:,5)==region & UHV_Station_country(:,4)==country & UHV_Station_country(:,8)==dom);
+                    dis = distance_UHV_Station(mmm,mmm1);
+                    [BBB,IXXX] = sort(dis);
+                    for ii2 = 1:1:size(IXXX,1)
+                        if powergenerat_monhour(zz,i)>0
+                            REG2 = mmm(IXXX(ii2));
+                            cou2 = floor(UHV_Station_country(mmm(IXXX(ii2)),4));
+                            reg2 = UHV_Station_country(mmm(IXXX(ii2)),5);
+                            P_country_1 = P_country(zz,cou2);
+                            P_country_2 = sum(P_country(:,cou2));
+                            dis2 = dis(IXXX(ii2));
+                            %                     if dis2<=10000000000 && sum(sum(P_country(:,cou2))) < sum(sum(powerdemand_monhour(:,cou2))) && sum(sum(P_region(:,reg2))) < sum(sum(powerdemand_monhour_region(:,reg2)))
+                            if dis2<=10000 && id_cou(cou2,289)==0 && id_cou(cou2,zz)==0
+                                powergenerat_monhour_zz1 = powergenerat_monhour(zz,i);
+                                a = min(min([powergenerat_monhour(zz,i)*ef1*ef2+P_country(zz,cou2);powerdemand_monhour(zz,cou2)]));
+                                if a==powerdemand_monhour(zz,cou2)
+                                    id_cou(cou2,zz)=1;
+                                    [m,n]=find(floor(UHV_Station_country(1:size(UHV_Station_country,1),4))==cou2);
+                                    id_REG(m,zz)=1;
+                                    if unique(id_cou(cou2,1:288))==1
+                                        id_cou(cou2,289)=1;
                                         id_REG(m,:)=1;
                                     end
-                                    powergenerat_monhour_zz1 = powergenerat_monhour(zz,i);
-                                    b = (a-P_country_1)/(ef1*ef2*ef3*ef4); %
-                                    b(b<0)=0;
-                                    P_ef1 = b*ef1*ef2*ef3*ef4;
-                                    
-                                    if P_ef1*10^6>=1
-                                        powergenerat_monhour(zz,i) = powergenerat_monhour(zz,i)-b; % i电厂剩余可用电量
-                                        P_ef1 = (powergenerat_monhour_zz1-powergenerat_monhour(zz,i))*ef1*ef2*ef3*ef4;
-                                        storage_UHV_storage_inter(zz,i) = storage_UHV_storage_inter(zz,i) + powergenerat_monhour_zz1-powergenerat_monhour(zz,i);
-                                        
-                                        P_country(zz,cou2) = P_country(zz,cou2) + P_ef1;
-                                        P_region(zz,reg2) = P_region(zz,reg2) + P_ef1;
-                                        P_world(zz,i) = P_world(zz,i) + P_ef1;
-                                        
-                                        etrans(region,reg2) = etrans(region,reg2) + P_ef1/ef1/ef2/ef3/ef4;
-                                        etrans_type(region,reg2,type(i,1)) = etrans_type(region,reg2,type(i,1)) + P_ef1/ef1/ef2/ef3/ef4;
-                                        etrans_cou(country,cou2) = etrans_cou(country,cou2) + P_ef1/ef1/ef2/ef3/ef4;
-                                        etrans_cou_type(country,cou2,type(i,1)) = etrans_cou_type(country,cou2,type(i,1)) + P_ef1/ef1/ef2/ef3/ef4;
-                                        etrans_REG(REG,REG2) = etrans_REG(REG,REG2) + P_ef1/ef1/ef2/ef3/ef4;
-                                        etrans_REG_type(REG,REG2,type(i,1)) = etrans_REG_type(REG,REG2,type(i,1)) + P_ef1/ef1/ef2/ef3/ef4;
-                                        
-                                        etrans1(region,reg2) = etrans1(region,reg2) + P_ef1;
-                                        etrans_type1(region,reg2,type(i,1)) = etrans_type1(region,reg2,type(i,1)) + P_ef1;
-                                        etrans_cou1(country,cou2) = etrans_cou1(country,cou2) + P_ef1;
-                                        etrans_cou_type1(country,cou2,type(i,1)) = etrans_cou_type1(country,cou2,type(i,1)) + P_ef1;
-                                        etrans_REG1(REG,REG2) = etrans_REG1(REG,REG2) + P_ef1;
-                                        etrans_REG_type1(REG,REG2,type(i,1)) = etrans_REG_type1(REG,REG2,type(i,1)) + P_ef1;
-                                    end
+                                end
+                                b1 = (a-P_country_1)/(ef1*ef2);
+                                b1(b1<0)=0;
+
+                                a = min(min([powergenerat_monhour(zz,i)*ef1*ef2+P_country_2;sum(powerdemand_monhour(:,cou2))]));
+                                b2 = (a-P_country_2)/(ef1*ef2);
+                                b2(b2<0)=0;
+
+                                b=min([b1;b2]);
+                                P_ef1 = b*ef1*ef2;
+
+                                if P_ef1*10^6>=1
+                                    powergenerat_monhour(zz,i) = powergenerat_monhour(zz,i)-b; % i电厂剩余可用电量
+                                    P_ef1 = (powergenerat_monhour_zz1-powergenerat_monhour(zz,i))*ef1*ef2;
+                                    P_country(zz,cou2) = P_country(zz,cou2) + P_ef1;
+                                    P_region(zz,reg2) = P_region(zz,reg2) + P_ef1;
+                                    P_world(zz,i) = P_world(zz,i) + P_ef1;
+
+                                    etrans(region,reg2) = etrans(region,reg2) + P_ef1/ef1/ef2;
+                                    etrans_type(region,reg2,type(i,1)) = etrans_type(region,reg2,type(i,1)) + P_ef1/ef1/ef2;
+                                    etrans_cou(country,cou2) = etrans_cou(country,cou2) + P_ef1/ef1/ef2;
+                                    etrans_cou_type(country,cou2,type(i,1)) = etrans_cou_type(country,cou2,type(i,1)) + P_ef1/ef1/ef2;
+                                    etrans_REG(REG,REG2) = etrans_REG(REG,REG2) + P_ef1/ef1/ef2;
+                                    etrans_REG_type(REG,REG2,type(i,1)) = etrans_REG_type(REG,REG2,type(i,1)) + P_ef1/ef1/ef2;
+
+                                    etrans1(region,reg2) = etrans1(region,reg2) + P_ef1;
+                                    etrans_type1(region,reg2,type(i,1)) = etrans_type1(region,reg2,type(i,1)) + P_ef1;
+                                    etrans_cou1(country,cou2) = etrans_cou1(country,cou2) + P_ef1;
+                                    etrans_cou_type1(country,cou2,type(i,1)) = etrans_cou_type1(country,cou2,type(i,1)) + P_ef1;
+                                    etrans_REG1(REG,REG2) = etrans_REG1(REG,REG2) + P_ef1;
+                                    etrans_REG_type1(REG,REG2,type(i,1)) = etrans_REG_type1(REG,REG2,type(i,1)) + P_ef1;
+                                end
+                            end
+
+                        end
+                    end
+                    %                     end
+                end
+
+                if reg_uni==1 && sum(sum(P_region)) < sum(sum(powerdemand_monhour_region))
+                    [m,n]=find(region_connect(:,1)==region);
+                    reggg = unique(region_connect(m,2)); % 终点
+                    mmm = [];
+                    %                     if  sum(sum(P_region(:,reggg))) < sum(sum(powerdemand_monhour_region(:,reggg)))
+                    for iiii = 1:size(reggg,1)
+                        [mmma,nnna] = find(UHV_Station_country(:,5)==reggg(iiii));
+                        mmm = [mmm;mmma];
+                    end
+                    [mmm1,nnn1] = find(UHV_Station_country(:,5)==region & UHV_Station_country(:,4)==country & UHV_Station_country(:,8)==dom);
+                    dis = distance_UHV_Station(mmm,mmm1);
+                    [BBB,IXXX] = sort(dis);
+                    for ii2 = 1:1:size(IXXX,1)
+                        if powergenerat_monhour(zz,i)>0
+                            REG2 = mmm(IXXX(ii2));
+                            cou2 = floor(UHV_Station_country(mmm(IXXX(ii2)),4));
+                            reg2 = UHV_Station_country(mmm(IXXX(ii2)),5);
+                            P_country_1 = sum(P_country(:,cou2));
+                            dis2 = dis(IXXX(ii2));
+                            %                     if dis2<=10000000000 && sum(sum(P_country(:,cou2))) < sum(sum(powerdemand_monhour(:,cou2))) && sum(sum(P_region(:,reg2))) < sum(sum(powerdemand_monhour_region(:,reg2)))
+                            if dis2<=10000 && id_cou(cou2,289)==0 && id_cou(cou2,zz)==1
+                                powergenerat_monhour_zz1 = powergenerat_monhour(zz,i);
+                                a = min(min([powergenerat_monhour(zz,i)*ef1*ef2*ef3*ef4+P_country_1;sum(sum(powerdemand_monhour(:,cou2)))]));
+                                if a==sum(sum(powerdemand_monhour(:,cou2)))
+                                    %                 id_cou(cou2,289)=1;
+                                    %                 [m,n]=find(floor(UHV_Station_country(1:size(UHV_Station_country,1),4))==cou2);
+                                    %                 id_REG(m,289)=1;
+                                    id_cou(cou2,:)=1;
+                                    [m,n]=find(floor(UHV_Station_country(1:size(UHV_Station_country,1),4))==cou2);
+                                    id_REG(m,:)=1;
+                                end
+                                powergenerat_monhour_zz1 = powergenerat_monhour(zz,i);
+                                b = (a-P_country_1)/(ef1*ef2*ef3*ef4); %
+                                b(b<0)=0;
+                                P_ef1 = b*ef1*ef2*ef3*ef4;
+
+                                if P_ef1*10^6>=1
+                                    powergenerat_monhour(zz,i) = powergenerat_monhour(zz,i)-b; % i电厂剩余可用电量
+                                    P_ef1 = (powergenerat_monhour_zz1-powergenerat_monhour(zz,i))*ef1*ef2*ef3*ef4;
+                                    storage_UHV_storage_inter(zz,i) = storage_UHV_storage_inter(zz,i) + powergenerat_monhour_zz1-powergenerat_monhour(zz,i);
+
+                                    P_country(zz,cou2) = P_country(zz,cou2) + P_ef1;
+                                    P_region(zz,reg2) = P_region(zz,reg2) + P_ef1;
+                                    P_world(zz,i) = P_world(zz,i) + P_ef1;
+
+                                    etrans(region,reg2) = etrans(region,reg2) + P_ef1/ef1/ef2/ef3/ef4;
+                                    etrans_type(region,reg2,type(i,1)) = etrans_type(region,reg2,type(i,1)) + P_ef1/ef1/ef2/ef3/ef4;
+                                    etrans_cou(country,cou2) = etrans_cou(country,cou2) + P_ef1/ef1/ef2/ef3/ef4;
+                                    etrans_cou_type(country,cou2,type(i,1)) = etrans_cou_type(country,cou2,type(i,1)) + P_ef1/ef1/ef2/ef3/ef4;
+                                    etrans_REG(REG,REG2) = etrans_REG(REG,REG2) + P_ef1/ef1/ef2/ef3/ef4;
+                                    etrans_REG_type(REG,REG2,type(i,1)) = etrans_REG_type(REG,REG2,type(i,1)) + P_ef1/ef1/ef2/ef3/ef4;
+
+                                    etrans1(region,reg2) = etrans1(region,reg2) + P_ef1;
+                                    etrans_type1(region,reg2,type(i,1)) = etrans_type1(region,reg2,type(i,1)) + P_ef1;
+                                    etrans_cou1(country,cou2) = etrans_cou1(country,cou2) + P_ef1;
+                                    etrans_cou_type1(country,cou2,type(i,1)) = etrans_cou_type1(country,cou2,type(i,1)) + P_ef1;
+                                    etrans_REG1(REG,REG2) = etrans_REG1(REG,REG2) + P_ef1;
+                                    etrans_REG_type1(REG,REG2,type(i,1)) = etrans_REG_type1(REG,REG2,type(i,1)) + P_ef1;
                                 end
                             end
                         end
-%                     end
+                    end
+                    %                     end
                 end
             end
         end
     end
-    
-    
+
+
     utilize_ratio2060(i,1) = sum(P_REG1(:,i))./sum(powergenerat_monhour_plant(:,i));
     utilize_ratio2060_UHV(i,1) = sum(P_country1(:,i))./sum(powergenerat_monhour_plant(:,i));
     utilize_ratio2060_UHV_storage(i,1) = sum(P_country2(:,i))./sum(powergenerat_monhour_plant(:,i));
@@ -1498,15 +1498,15 @@ storage_year_plant_UHV_storage_reg = sum(storage_UHV_storage_regional)'/288*8760
 storage_max_plant_UHV_storage_inter = max(storage_UHV_storage_inter)'; % TWh/h
 storage_inter_year_plant_UHV_storage = sum(storage_UHV_storage_inter)'/288*8760; % TWh/year
 
-save('H:\global-PV-wind\ANS\utilize_ratio2060_county_all_pro2_8_2070.mat','utilize_ratio2060')
-save('H:\global-PV-wind\ANS\utilize_ratio2060_UHV_county_all_pro2_8_2070.mat','utilize_ratio2060_UHV')
-save('H:\global-PV-wind\ANS\utilize_ratio2060_UHV_storage_county_all_pro2_8_2070.mat','utilize_ratio2060_UHV_storage')
-save('H:\global-PV-wind\ANS\utilize_ratio2060_UHV_storage_reg_county_all_pro2_8_2070.mat','utilize_ratio2060_UHV_storage_reg')
-save('H:\global-PV-wind\ANS\utilize_ratio2060_UHV_storage_inter_county_all_pro2_8_2070.mat','utilize_ratio2060_UHV_storage_inter')
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/utilize_ratio2060_county_all_pro2_8_2070.mat','utilize_ratio2060')
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/utilize_ratio2060_UHV_county_all_pro2_8_2070.mat','utilize_ratio2060_UHV')
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/utilize_ratio2060_UHV_storage_county_all_pro2_8_2070.mat','utilize_ratio2060_UHV_storage')
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/utilize_ratio2060_UHV_storage_reg_county_all_pro2_8_2070.mat','utilize_ratio2060_UHV_storage_reg')
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/utilize_ratio2060_UHV_storage_inter_county_all_pro2_8_2070.mat','utilize_ratio2060_UHV_storage_inter')
 
-save('H:\global-PV-wind\ANS\storage_max_plant_UHV_storage_county_all_pro2_8_2070.mat','storage_max_plant_UHV_storage')   % TWh/h
-save('H:\global-PV-wind\ANS\storage_year_plant_UHV_storage_county_all_pro2_8_2070.mat','storage_year_plant_UHV_storage')  % TWh/year
-save('H:\global-PV-wind\ANS\storage_max_plant_UHV_storage_reg_county_all_pro2_8_2070.mat','storage_max_plant_UHV_storage_reg')   % TWh/h
-save('H:\global-PV-wind\ANS\storage_year_plant_UHV_storage_reg_county_all_pro2_8_2070.mat','storage_year_plant_UHV_storage_reg')  % TWh/year
-save('H:\global-PV-wind\ANS\storage_max_plant_UHV_storage_inter_county_all_pro2_8_2070.mat','storage_max_plant_UHV_storage_inter')   % TWh/h
-save('H:\global-PV-wind\ANS\storage_year_plant_UHV_storage_inter_county_all_pro2_8_2070.mat','storage_inter_year_plant_UHV_storage')  % TWh/year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/storage_max_plant_UHV_storage_county_all_pro2_8_2070.mat','storage_max_plant_UHV_storage')   % TWh/h
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/storage_year_plant_UHV_storage_county_all_pro2_8_2070.mat','storage_year_plant_UHV_storage')  % TWh/year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/storage_max_plant_UHV_storage_reg_county_all_pro2_8_2070.mat','storage_max_plant_UHV_storage_reg')   % TWh/h
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/storage_year_plant_UHV_storage_reg_county_all_pro2_8_2070.mat','storage_year_plant_UHV_storage_reg')  % TWh/year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/storage_max_plant_UHV_storage_inter_county_all_pro2_8_2070.mat','storage_max_plant_UHV_storage_inter')   % TWh/h
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/storage_year_plant_UHV_storage_inter_county_all_pro2_8_2070.mat','storage_inter_year_plant_UHV_storage')  % TWh/year

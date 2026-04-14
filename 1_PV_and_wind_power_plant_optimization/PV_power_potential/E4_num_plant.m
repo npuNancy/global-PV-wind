@@ -1,10 +1,10 @@
 tic
 clear;
 
-load('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\powerunit_w_pv_county.dat','-mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/powerunit_w_pv_county.dat','-mat');
 powerunit = powerunit_w;
 clear powerunit_w
-% load('H:\world\code\index_mineral_pv_county0811.mat') %
+% load('H:/world/code/index_mineral_pv_county0811.mat') %
 % 按照成本排序后保留的PV电厂原始序号 powerunit = powerunit_w(index_mineral_pv,:); clear
 % powerunit_w
 
@@ -15,24 +15,24 @@ for i = 1:size(powerunit,1)
 end
 
 %
-load('H:\global-PV-wind\Data\Area_country.mat')
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/Area_country.mat')
 Q1 = prctile(Area_country,25);
 [mmm,n]=find(Area_country>Q1);
-load('H:\global-PV-wind\Data\GADM_country120_xz2.mat')
-load('H:\global-PV-wind\Data\GADM_pro120_xz2.mat')  % 0-3638
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GADM_country120_xz2.mat')
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GADM_pro120_xz2.mat')  % 0-3638
 [m,n]=find(GADM_pro120==3401);
 GADM_country120(sub2ind(size(GADM_country120), m, n))=184.1; % Alaska
 mmm = [mmm;184.1];
 Country_ID_withUHV = mmm;
-save('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\Country_ID_withUHV.mat', 'Country_ID_withUHV', '-v7.3')  % 各电厂所在的REG的ID
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/Country_ID_withUHV.mat', 'Country_ID_withUHV', '-v7.3')  % 各电厂所在的REG的ID
 
-load('H:\global-PV-wind\ANS\UHV_Station_country_all.mat')
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/UHV_Station_country_all.mat')
 % 1SubstatIon; 2行；3列；4国家ID; 5region ID; 6pro ID(0-3638); 7该序号所分配的power
 % demand (TWh/year); 8REG(1-4)
 n11 = 1;
 n12 = 1;
-load('H:\global-PV-wind\Data\region_ID_new0811.mat'); %
-load('H:\global-PV-wind\Data\pro_CN_reg.mat') % 第一列是pro ID，第二列是对应中国国内的region ID (1-7)
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/region_ID_new0811.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/pro_CN_reg.mat') % 第一列是pro ID，第二列是对应中国国内的region ID (1-7)
 for i = 1:size(mmm,1)
     if mmm(i)~=35
         [m,n] = find(GADM_country120==mmm(i));
@@ -73,7 +73,7 @@ for i = 1:size(mmm,1)
         end
         i
     end
-    
+
     if mmm(i)==35
         for dom=1:1:7
             [mp,np] = find(pro_CN_reg(:,2)==dom);
@@ -125,8 +125,8 @@ for i = 1:size(aa,1)
     REG_plant_pv(Num_pant_PV(m,2),2) = Num_pant_PV(m,1); % UHV_Station_country序号,1-4，China 1-7
     REG_plant_pv(Num_pant_PV(m,2),3) = Num_pant_PV(m,5); % UHV Station的ID
 end
-save('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\powerdemand_plant_pv_all.mat', 'powerdemand_plant_pv', '-v7.3')  % 各电厂分配的power demand (TWh/year)，该区域有UHV的地方才有需电量
-save('H:\global-PV-wind\Code\1_PV and wind power plant optimization\PV_power potential\ANS\REG_plant_pv_all.mat', 'REG_plant_pv', '-v7.3')  % 各电厂所在的国家，REG的ID， UHV Station的ID
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/powerdemand_plant_pv_all.mat', 'powerdemand_plant_pv', '-v7.3')  % 各电厂分配的power demand (TWh/year)，该区域有UHV的地方才有需电量
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV and wind power plant optimization/PV_power potential/ANS/REG_plant_pv_all.mat', 'REG_plant_pv', '-v7.3')  % 各电厂所在的国家，REG的ID， UHV Station的ID
 
 
 
