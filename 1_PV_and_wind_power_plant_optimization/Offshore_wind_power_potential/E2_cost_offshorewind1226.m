@@ -1,6 +1,6 @@
 tic
 clear;
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/S_offshorewind_1227_xzz_county2.mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/S_offshorewind_1227_xzz_county2.mat');
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/SRTM_World2_xz.mat'); % m
 SRTM30_sea1 = zeros(21600,43200);
 [m,n]=find(S_offshorewind~=0 & SRTM30_sea<=-1);
@@ -13,5 +13,5 @@ cost_offshorewind = zeros(21600,43200);
 [m,n]=find(S_offshorewind~=0 & SRTM30_sea<=-1); % & dist_s120~=0
 cost_offshorewind(sub2ind(size(cost_offshorewind), m, n))= C(sub2ind(size(C), m, n));
 
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/cost_offshorewind1227_xz2_xz_county.mat','cost_offshorewind','-v7.3'); % $/W
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/cost_offshorewind1227_xz2_xz_county.mat','cost_offshorewind','-v7.3'); % $/W
 

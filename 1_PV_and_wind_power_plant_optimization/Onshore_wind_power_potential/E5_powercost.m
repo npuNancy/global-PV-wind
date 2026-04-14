@@ -25,7 +25,7 @@ load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/LC_CN_xz.mat'
 % 12 cropland; 13 urban; 14 cropland / vegetation mosaics; 15 snow / ice
 % 16 barren; 17 water bodies; 255 unknown
 
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/suitableland_onshorewind.mat')
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/suitableland_onshorewind.mat')
 % suitablity1 = zeros(21600,10800);
 % suitablity1(35*120+1:75*120,(180+73)*30+1:(180+138)*30) = suitablity;
 % clear suitablity
@@ -37,12 +37,12 @@ windpower_100m_12to18_day=windpower_100m_12to18_day.* suitablity;
 CP_wind_120_all=CP_wind_120_all.* suitablity;
 
 % Transmission of electricity 5
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_w_onshorewind_county_500MW.dat','-mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_w_onshorewind_county_500MW.dat','-mat');
 powerunit = powerunit_w;
 clear powerunit_w
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_w_onshorewind_county_500MW.dat','-mat');
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_w_onshorewind_county_500MW.dat','-mat');
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/tranmission_lines_500MW_all.dat','-mat'); % lines
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_w_onshorewind_county_500MW.dat','-mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_w_onshorewind_county_500MW.dat','-mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/tranmission_lines_500MW_all.dat','-mat'); % lines
 unitid = unitid_w;
 unitid_all = unitid_all_w;
 clear unitid_w
@@ -403,7 +403,7 @@ end
 
 t=costs;
 costs=t(1:id,:); % delete unused data
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/costunits_500MW_2_all.dat','costs','-v7.3');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/costunits_500MW_2_all.dat','costs','-v7.3');
 % clear
 % toc
 

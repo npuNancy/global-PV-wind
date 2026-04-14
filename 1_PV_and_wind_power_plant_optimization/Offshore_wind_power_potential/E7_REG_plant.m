@@ -1,10 +1,10 @@
 tic
 clear;
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/off_ID_county_5%_100GW_.mat'); % off_ID % 4列分别是 power ID; Country; pro; county
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/off_ID_county_5%_100GW_.mat'); % off_ID % 4列分别是 power ID; Country; pro; county
 % GADM_county0718 = imread('H:/world/code/optimized_Time/GADM_county0718.tif'); %
 % GADM_county0718 = double(GADM_county0718);
 
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/position_off_100GW_county_5%.mat'); % power ID
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/position_off_100GW_county_5%.mat'); % power ID
 powerunit_offshorewind(:,1)=floor(position_off(:,1)); % conversion of lat to y
 powerunit_offshorewind(:,2)=floor(position_off(:,2)/4); % conversion of lon to x
 clear position_off
@@ -77,6 +77,6 @@ for i = 1:size(mmm,1)
     %         end
     %     end
 end
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/REG_plant_off_all.mat', 'REG_plant_off', '-v7.3')  % 各电厂所在的国家，REG的ID，UHV Station的ID
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/REG_plant_off_all.mat', 'REG_plant_off', '-v7.3')  % 各电厂所在的国家，REG的ID，UHV Station的ID
 % save('H:/world/code/REG_plant_off.mat', 'REG_plant_off', '-v7.3')  % 各电厂所在的国家，REG的ID，UHV Station的ID
 

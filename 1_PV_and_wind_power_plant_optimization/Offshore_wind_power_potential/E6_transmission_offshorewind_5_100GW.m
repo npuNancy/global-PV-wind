@@ -60,13 +60,13 @@ lines = [lines;position_xy];
 id=size(lines,1); % id of transmission line
 
 % N55-N15, E73-E138 lat1/120; lon1/30
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/position_off_100GW_county_5%.mat'); % power ID
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/position_off_100GW_county_5%.mat'); % power ID
 powerunit_offshorewind(:,1)=floor(position_off(:,1)); % conversion of lat to y
 powerunit_offshorewind(:,2)=floor(position_off(:,2)); % conversion of lon to x
 clear position_off
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GADM_pro120_xz2.mat')
 
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/off_ID_county_5%_100GW_.mat'); % off_ID % 4列分别是 power ID; Country; pro; county
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/off_ID_county_5%_100GW_.mat'); % off_ID % 4列分别是 power ID; Country; pro; county
 num=size(powerunit_offshorewind,1);
 for i=1:num
     mindistance=1000000;
@@ -131,7 +131,7 @@ lines(id+1:end,9) = off_ID(:,4); % county
 lines(id+1:end,10) = off_ID(:,3); % pro
 lines(id+1:end,11) = off_ID(:,2); % country
 
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/tranmission_lines_100GW_county_5%.dat','lines');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/tranmission_lines_100GW_county_5%.dat','lines');
 
 % clear
 % toc
@@ -139,13 +139,13 @@ save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind
 %%
 tic
 clear
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/powers_offshorewind1227_2_xz_100GW_county_5%.mat'); % USD2019/kWh
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/position_off_100GW_county_5%.mat'); % power ID
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/off_ID_county_5%_100GW_.mat'); % power ID
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/powers_offshorewind1227_2_xz_100GW_county_5%.mat'); % USD2019/kWh
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/position_off_100GW_county_5%.mat'); % power ID
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/off_ID_county_5%_100GW_.mat'); % power ID
 
 % 运行5.2 transmission_offshorewind
 
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/tranmission_lines_100GW_county_5%.dat','-mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/tranmission_lines_100GW_county_5%.dat','-mat');
 powerunit(:,1)=floor(position_off(:,1)); % conversion of lat to y
 powerunit(:,2)=floor(position_off(:,2)); % conversion of lon to x
 clear position_off
@@ -160,10 +160,10 @@ optpowerunit_offshorewind = powers(IX,:);
 optpowerunit_offshorewind(:,31) = powerunit_IX_offshorewind;
 off_pro_IX = off_ID(IX,:); % 4列分别是 power ID; Country; pro; county
 
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/optpowerunit_offshorewind_100GW_county_5%.mat','optpowerunit_offshorewind'); % power ID
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/powerunit_IX_offshorewind_100GW_county_5%.mat','powerunit_IX_offshorewind'); % power ID
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/tranmission_lines_IX_100GW_county_5%.mat','lines_IX'); %
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/powerunit_num_IX_offshorewind_100GW_county_5%.mat','powerunit_num_IX_offshorewind'); %
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/off_pro_IX_100GW_county_5%.mat','off_pro_IX'); %
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/optpowerunit_offshorewind_100GW_county_5%.mat','optpowerunit_offshorewind'); % power ID
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/powerunit_IX_offshorewind_100GW_county_5%.mat','powerunit_IX_offshorewind'); % power ID
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/tranmission_lines_IX_100GW_county_5%.mat','lines_IX'); %
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/powerunit_num_IX_offshorewind_100GW_county_5%.mat','powerunit_num_IX_offshorewind'); %
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/off_pro_IX_100GW_county_5%.mat','off_pro_IX'); %
 
 

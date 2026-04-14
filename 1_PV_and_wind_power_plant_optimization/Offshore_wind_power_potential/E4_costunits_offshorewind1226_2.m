@@ -1,8 +1,8 @@
 %%
 tic
 clear;
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/cost_offshorewind1227_xz2_xz_county.mat'); % $/W
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/S_offshorewind_1227_xzz_county2.mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/cost_offshorewind1227_xz2_xz_county.mat'); % $/W
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/S_offshorewind_1227_xzz_county2.mat');
 
 D = 164; %m
 Pwp = 8*10^6;%W
@@ -41,7 +41,7 @@ clear land_sink
 clear gridarea
 clear suitablity
 
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/ID_dist_offshore120_1227_xz2_xz_county.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/ID_dist_offshore120_1227_xz2_xz_county.mat'); %
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/dist_id_pro120_1227_xz_county.mat'); % ID
 % aa=unique(dist_id_pro120);
 % aa1 = aa(2:end,1);
@@ -63,7 +63,7 @@ load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/Wind_speed_10
 Wind_speed_100m_mean120(find(isnan(Wind_speed_100m_mean120)==1))=0;
 
 
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/offshorewind_power_all1227_xzz_county.mat'); % ,'Ph','-v7.3' kwh/year
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/offshorewind_power_all1227_xzz_county.mat'); % ,'Ph','-v7.3' kwh/year
 
 costunits_offshorewind = zeros(10000000,10);
 tt=1;
@@ -117,4 +117,4 @@ asd = sum(costunits_offshorewind,2);
 [m,n]=find(asd==0);
 costunits_offshorewind(m,:)=[];
 
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/costunits_offshorewind1227_xz2_xz_county.dat','costunits_offshorewind');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/costunits_offshorewind1227_xz2_xz_county.dat','costunits_offshorewind');

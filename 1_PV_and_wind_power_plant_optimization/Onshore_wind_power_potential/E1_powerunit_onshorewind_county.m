@@ -67,7 +67,7 @@ clear gridarea
 clear windpower_100m_12to18_day
 
 suitableland_onshorewind = suitableland;
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/suitableland_onshorewind.mat','suitableland_onshorewind','-V7.3');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/suitableland_onshorewind.mat','suitableland_onshorewind','-V7.3');
 clear suitableland_onshorewind
 
 GADM_country120_2(:,1:5400) = GADM_country120(:,5401:10800);
@@ -367,16 +367,16 @@ for coun = 1:34 %max(max(GADM_country120)) %1:43% 45:59 %61:
             t=powerunit;
             powerunit=t(1:id,:); % delete unused data
 
-            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_',num2str(coun),'_sameC.mat');
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_',num2str(coun),'_sameC.mat');
             save(filename, 'powerunit','-v7.3');
 
-            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_',num2str(coun),'_sameC.mat');
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_',num2str(coun),'_sameC.mat');
             save(filename, 'unitid','-v7.3');
 
-            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_',num2str(coun),'_sameC.mat');
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_',num2str(coun),'_sameC.mat');
             save(filename, 'unitid_all','-v7.3');
 
-            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_cy_',num2str(coun),'_sameC.mat');
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_cy_',num2str(coun),'_sameC.mat');
             save(filename, 'unitid_cy','-v7.3');
         end
     end
@@ -655,16 +655,16 @@ for coun = 1:34 %max(max(GADM_country120)) %1:43% 45:59 %61:
             powerunit=t(1:id,:); % delete unused data
 
 
-            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_',num2str(coun),'_sameC.mat');
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_',num2str(coun),'_sameC.mat');
             save(filename, 'powerunit','-v7.3');
 
-            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_',num2str(coun),'_sameC.mat');
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_',num2str(coun),'_sameC.mat');
             save(filename, 'unitid','-v7.3');
 
-            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_',num2str(coun),'_sameC.mat');
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_',num2str(coun),'_sameC.mat');
             save(filename, 'unitid_all','-v7.3');
 
-            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_cy_',num2str(coun),'_sameC.mat');
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_cy_',num2str(coun),'_sameC.mat');
             save(filename, 'unitid_cy','-v7.3');
         end
     end
@@ -936,16 +936,16 @@ for coun = 35
     t=powerunit;
     powerunit=t(1:id,:); % delete unused data
 
-    filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_',num2str(coun),'_sameC.mat');
+    filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_',num2str(coun),'_sameC.mat');
     save(filename, 'powerunit','-v7.3');
 
-    filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_',num2str(coun),'_sameC.mat');
+    filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_',num2str(coun),'_sameC.mat');
     save(filename, 'unitid','-v7.3');
 
-    filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_',num2str(coun),'_sameC.mat');
+    filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_',num2str(coun),'_sameC.mat');
     save(filename, 'unitid_all','-v7.3');
 
-    filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_cy_',num2str(coun),'_sameC.mat');
+    filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_cy_',num2str(coun),'_sameC.mat');
     save(filename, 'unitid_cy','-v7.3');
 end
 
@@ -1226,16 +1226,16 @@ for coun = 36:1:max(max(GADM_country120)) %1:43% 45:59 %61:
             t=powerunit;
             powerunit=t(1:id,:); % delete unused data
 
-            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_',num2str(coun),'_sameC.mat');
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_',num2str(coun),'_sameC.mat');
             save(filename, 'powerunit','-v7.3');
 
-            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_',num2str(coun),'_sameC.mat');
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_',num2str(coun),'_sameC.mat');
             save(filename, 'unitid','-v7.3');
 
-            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_',num2str(coun),'_sameC.mat');
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_',num2str(coun),'_sameC.mat');
             save(filename, 'unitid_all','-v7.3');
 
-            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_cy_',num2str(coun),'_sameC.mat');
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_cy_',num2str(coun),'_sameC.mat');
             save(filename, 'unitid_cy','-v7.3');
         end
     end
@@ -1513,16 +1513,16 @@ for coun = 36:1:max(max(GADM_country120)) %1:43% 45:59 %61:
             t=powerunit;
             powerunit=t(1:id,:); % delete unused data
 
-            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_',num2str(coun),'_sameC.mat');
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_',num2str(coun),'_sameC.mat');
             save(filename, 'powerunit','-v7.3');
 
-            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_',num2str(coun),'_sameC.mat');
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_',num2str(coun),'_sameC.mat');
             save(filename, 'unitid','-v7.3');
 
-            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_',num2str(coun),'_sameC.mat');
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_',num2str(coun),'_sameC.mat');
             save(filename, 'unitid_all','-v7.3');
 
-            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_cy_',num2str(coun),'_sameC.mat');
+            filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_cy_',num2str(coun),'_sameC.mat');
             save(filename, 'unitid_cy','-v7.3');
         end
     end
@@ -1532,6 +1532,6 @@ for coun = 36:1:max(max(GADM_country120)) %1:43% 45:59 %61:
     clear powerunit
 end
 
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/position_county_onshorewind_500MW_sameC.dat','position_county');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/position_county_onshorewind_500MW_sameC.dat','position_county');
 
 

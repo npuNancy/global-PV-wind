@@ -67,7 +67,7 @@ id=size(lines,1); % id of transmission line
 % lines(1:id,4)=floor((position_xy(1:id,4)+180)*30)+1; % conversion of lon to x
 clear position_xy
 
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_w_onshorewind_county_500MW.dat','-mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_w_onshorewind_county_500MW.dat','-mat');
 powerunit = powerunit_w;
 clear powerunit_w
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GADM_pro120_xz2.mat')
@@ -133,7 +133,7 @@ for j=1:(id+i)
     lines(j,10)=GADM_pro120(lines(j,1),lines(j,2));
 end
 %
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/tranmission_lines_500MW_all.dat','lines');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/tranmission_lines_500MW_all.dat','lines');
 
 % clear
 % toc

@@ -1,6 +1,6 @@
 tic
 clear;
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/position_county_onshorewind_500MW_sameC.dat','-mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/position_county_onshorewind_500MW_sameC.dat','-mat');
 % 最小行，最大行，最小列、最大列，第5列如果是2代表左边是东半球，右边是西半球（与原始数据左右调换）
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GADM_country120_xz2.mat')
 
@@ -11,10 +11,10 @@ unitid_cy_w = zeros(21600,10800);
 num=0;
 for iii = 1:max(max(GADM_country120))
     coun = iii;
-    load(strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_',num2str(coun),'_sameC.mat'));
-    load(strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_',num2str(coun),'_sameC.mat'));
-    load(strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_',num2str(coun),'_sameC.mat'));
-    load(strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_cy_',num2str(coun),'_sameC.mat'));
+    load(strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_',num2str(coun),'_sameC.mat'));
+    load(strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_',num2str(coun),'_sameC.mat'));
+    load(strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_',num2str(coun),'_sameC.mat'));
+    load(strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_cy_',num2str(coun),'_sameC.mat'));
     if (~isempty(powerunit))
         unitid_w11 = zeros(21600,10800);
         unitid_all_w11 = zeros(21600,10800);
@@ -69,7 +69,7 @@ for iii = 1:max(max(GADM_country120))
 end
 unitid_cy_w = floor(unitid_cy_w);
 
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_w_onshorewind_county_500MW.dat','unitid_w');
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_w_onshorewind_county_500MW.dat','unitid_all_w');
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_cy_w_onshorewind_county_500MW.dat','unitid_cy_w');
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_w_onshorewind_county_500MW.dat','powerunit_w');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_w_onshorewind_county_500MW.dat','unitid_w');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_w_onshorewind_county_500MW.dat','unitid_all_w');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_cy_w_onshorewind_county_500MW.dat','unitid_cy_w');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_w_onshorewind_county_500MW.dat','powerunit_w');

@@ -1,8 +1,61 @@
 MATLAB IO 分析结果
 ================================================================================
 
-LOAD 文件路径（共 614 个）:
+LOAD 文件路径（共 513 个）:
 --------------------------------------------------------------------------------
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore wind_power potential/ANS/REG_plant_off_all.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore wind_power potential/ANS/off_pro_IX_100GW_county_5%.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore wind_power potential/ANS/optpowerunit_offshorewind_100GW_county_5%.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore wind_power potential/ANS/powerunit_IX_offshorewind_100GW_county_5%.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore wind_power potential/ANS/powerunit_num_IX_offshorewind_100GW_county_5%.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore wind_power potential/ANS/tranmission_lines_IX_100GW_county_5%.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore wind_power potential/ANS/unitid_lcoe_offshorewind1227_2_xz_100GW_county_5%.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/CP1227_xzz_county.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/ID_dist_offshore120_1227_xz2_xz_county.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/S_offshorewind_1227_xzz_county2.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/cost_offshorewind1227_xz2_xz_county.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/costunits_offshorewind1227_xz2_xz_county.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/off_ID_county_5%_100GW_.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/off_pro_IX_100GW_county_5%.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/offshorewind_power_all1227_xzz_county.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/optpowerunit_offshorewind_100GW_county_5%.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/position_off_100GW_county_5%.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/powers_offshorewind1227_2_xz_100GW_county_5%.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/powerunit_IX_offshorewind_100GW_county_5%.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/tranmission_lines_100GW_county_5%.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/tranmission_lines_IX_100GW_county_5%.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore wind_power potential/ANS/REG_plant_ons_all.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore wind_power potential/ANS/optpowerunit_onshorewind_100GW_3_2_all_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore wind_power potential/ANS/powerunit_IX_onshorewind_100GW_3_2_all_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore wind_power potential/ANS/powerunit_num_IX_onshorewind_100GW_3_2_all_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore wind_power potential/ANS/tranmission_lines_IX_100GW_3_2_all_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/CPPP111_onshorewind_100GW_3_2_all_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/costunits_500MW_2_all.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/optpowerunit_onshorewind_100GW_3_2_all_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/position_county_onshorewind_500MW_sameC.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powers_onshorewind_100GW_3_2_all_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_IX_onshorewind_100GW_3_2_all_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_num_IX_onshorewind_100GW_3_2_all_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_w_onshorewind_county_500MW.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/suitableland_onshorewind.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/tranmission_lines_500MW_all.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/tranmission_lines_IX_100GW_3_2_all_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_w_onshorewind_county_500MW.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_lcoe_100GW_3_2_all_5%_inilow.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_w_onshorewind_county_500MW.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/Country_ID_withUHV.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/REG_plant_pv_all.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/optpowerunit_PV_100GW_3_2_all2_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/powerunit_IX_PV_100GW_3_2_all2_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/powerunit_num_IX_PV_100GW_3_2_all2_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/powerunit_w_pv_county.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/tranmission_lines_IX_100GW_3_2_all2_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/tranmission_lines_all.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/optpowerunit_PV_100GW_3_2_all2_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/powerunit_IX_PV_100GW_3_2_all2_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/powerunit_num_IX_PV_100GW_3_2_all2_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/tranmission_lines_IX_100GW_3_2_all2_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/tranmission_lines_all.dat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/3power_country_region_county0811_all_country_5%_LRglobal_inilow_off_pro2070.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/3power_country_region_county0811_all_country_5%_LRglobal_inilow_ons_pro2070.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/3power_country_region_county0811_all_country_5%_LRglobal_inilow_pv_pro2070.mat
@@ -350,58 +403,18 @@ LOAD 文件路径（共 614 个）:
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/utilize_ratio_8_2070_xz.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/utilize_ratio_8_2070_xzxz.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Ans/unitmin_global_IX_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore wind_power potential/ANS/REG_plant_off_all.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore wind_power potential/ANS/off_pro_IX_100GW_county_5%.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore wind_power potential/ANS/optpowerunit_offshorewind_100GW_county_5%.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore wind_power potential/ANS/powerunit_IX_offshorewind_100GW_county_5%.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore wind_power potential/ANS/powerunit_num_IX_offshorewind_100GW_county_5%.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore wind_power potential/ANS/tranmission_lines_IX_100GW_county_5%.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore wind_power potential/ANS/unitid_lcoe_offshorewind1227_2_xz_100GW_county_5%.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/CP1227_xzz_county.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/ID_dist_offshore120_1227_xz2_xz_county.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/REG_plant_off_all.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/S_offshorewind_1227_xzz_county2.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/cost_offshorewind1227_xz2_xz_county.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/costunits_offshorewind1227_xz2_xz_county.dat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/off_ID_county_5%_100GW_.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/off_pro_IX_100GW_county_5%.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/offshorewind_power_all1227_xzz_county.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/optpowerunit_offshorewind_100GW_county_5%.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/position_off_100GW_county_5%.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/powers_offshorewind1227_2_xz_100GW_county_5%.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/powerunit_IX_offshorewind_100GW_county_5%.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/powerunit_num_IX_offshorewind_100GW_county_5%.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/tranmission_lines_100GW_county_5%.dat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/tranmission_lines_IX_100GW_county_5%.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/unitid_lcoe_offshorewind1227_2_xz_100GW_county_5%.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore wind_power potential/ANS/REG_plant_ons_all.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore wind_power potential/ANS/optpowerunit_onshorewind_100GW_3_2_all_5%_inilow.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore wind_power potential/ANS/powerunit_IX_onshorewind_100GW_3_2_all_5%_inilow.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore wind_power potential/ANS/powerunit_num_IX_onshorewind_100GW_3_2_all_5%_inilow.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore wind_power potential/ANS/tranmission_lines_IX_100GW_3_2_all_5%_inilow.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/CPPP111_onshorewind_100GW_3_2_all_5%_inilow.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/REG_plant_ons_all.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/costunits_500MW_2_all.dat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/optpowerunit_onshorewind_100GW_3_2_all_5%_inilow.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/position_county_onshorewind_500MW_sameC.dat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powers_onshorewind_100GW_3_2_all_5%_inilow.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_IX_onshorewind_100GW_3_2_all_5%_inilow.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_num_IX_onshorewind_100GW_3_2_all_5%_inilow.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_w_onshorewind_county_500MW.dat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/suitableland_onshorewind.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/tranmission_lines_500MW_all.dat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/tranmission_lines_IX_100GW_3_2_all_5%_inilow.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_w_onshorewind_county_500MW.dat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_lcoe_100GW_3_2_all_5%_inilow.dat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_w_onshorewind_county_500MW.dat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/Country_ID_withUHV.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/REG_plant_pv_all.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/optpowerunit_PV_100GW_3_2_all2_5%_inilow.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/powerunit_IX_PV_100GW_3_2_all2_5%_inilow.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/powerunit_num_IX_PV_100GW_3_2_all2_5%_inilow.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/powerunit_w_pv_county.dat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/tranmission_lines_IX_100GW_3_2_all2_5%_inilow.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/tranmission_lines_all.dat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/CPPP111_PV_100GW_3_2_all2_5%_inilow.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/Country_ID_withUHV.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/REG_plant_pv_all.mat
@@ -501,149 +514,80 @@ LOAD 文件路径（共 614 个）:
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/tranmission_lines.dat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/transmissionline0626.txt
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/windpower_100m_12to18_day_2.mat
-G:/Code1123/powerdemand_ele_c.mat
-H:/China C neutrality/ANS/B_Battery.mat
-H:/China C neutrality/ANS/B_Battery_xz.mat
-H:/China C neutrality/ANS/B_mecha.mat
-H:/China C neutrality/ANS/B_mecha_xz.mat
-H:/China C neutrality/ANS/CO2_Battery.mat
-H:/China C neutrality/ANS/CO2_Battery_xz.mat
-H:/China C neutrality/ANS/CO2_mecha.mat
-H:/China C neutrality/ANS/CO2_mecha_xz.mat
-H:/China C neutrality/ANS/CP_trans_IX2.mat
-H:/China C neutrality/ANS/CP_trans_IX2_xz.mat
-H:/China C neutrality/ANS/ID_Plant_IX_8TW.mat
-H:/China C neutrality/ANS/LCOEE_Battery.mat
-H:/China C neutrality/ANS/LCOEE_Battery_xz.mat
-H:/China C neutrality/ANS/LCOEE_mecha.mat
-H:/China C neutrality/ANS/LCOEE_mecha_xz.mat
-H:/China C neutrality/ANS/cho.mat
-H:/China C neutrality/ANS/cho_xz.mat
-H:/China C neutrality/ANS/cost_trans_IX2.mat
-H:/China C neutrality/ANS/cost_trans_IX2_xz.mat
-H:/China C neutrality/ANS/powerdemand_monhour2060ele_xz.mat
-H:/China C neutrality/ANS/powergenerat_monhour_offshorewind_8TW_pro.mat
-H:/China C neutrality/ANS/powergenerat_monhour_onshorewind_8TW_pro.mat
-H:/China C neutrality/ANS/powergenerat_monhour_pv_8TW_pro.mat
-H:/China C neutrality/ANS/storage_max_plant.mat
-H:/China C neutrality/ANS/storage_max_plant_xz.mat
-H:/China C neutrality/ANS/storage_year_plant.mat
-H:/China C neutrality/ANS/storage_year_plant_xz.mat
-H:/China C neutrality/ANS/unitmin_module.mat
-H:/China C neutrality/ANS/unitmin_module_off.mat
-H:/China C neutrality/ANS/unitmin_module_ons.mat
-H:/China C neutrality/ANS/unitmin_module_pv.mat
-H:/China C neutrality/ANS/utilize_ratio2060_trans_plant_alone.mat
-H:/China C neutrality/ANS/utilize_ratio2060_trans_plant_alone_xz.mat
-H:/China C neutrality/ANS/utilize_ratio2060_trans_storage_plant_alone.mat
-H:/China C neutrality/ANS/utilize_ratio2060_trans_storage_plant_alone_xz.mat
-H:/China C neutrality/Data/CF_mean.mat
-H:/China C neutrality/Data/CF_offshore.mat
-H:/China C neutrality/Data/CP_PV_120_all.mat
-H:/China C neutrality/Data/CP_wind_120_all_2.mat
-H:/China C neutrality/Data/CPfix_AC.mat
-H:/China C neutrality/Data/Carbon_density12030.mat
-H:/China C neutrality/Data/Diesel_120.mat
-H:/China C neutrality/Data/EZZ_CN_all.mat
-H:/China C neutrality/Data/GDP_CN2015_120.mat
-H:/China C neutrality/Data/Gasoline_120.mat
-H:/China C neutrality/Data/ID_County_CN.mat
-H:/China C neutrality/Data/ID_Pro_CN.mat
-H:/China C neutrality/Data/LC_CN.mat
-H:/China C neutrality/Data/Nature_reserve120.mat
-H:/China C neutrality/Data/P2019_others.mat
-H:/China C neutrality/Data/POP_CN2020.mat
-H:/China C neutrality/Data/Ph_12to18_day.mat
-H:/China C neutrality/Data/SO2_mean.mat
-H:/China C neutrality/Data/SRTM30_CN120.mat
-H:/China C neutrality/Data/SR_12to18_day.mat
-H:/China C neutrality/Data/Slope_CN.mat
-H:/China C neutrality/Data/T_2012-2018ave.mat
-H:/China C neutrality/Data/WDPA_CN120.mat
-H:/China C neutrality/Data/Wind_speed_100m_mean.mat
-H:/China C neutrality/Data/Wind_speed_100m_mean120.mat
-H:/China C neutrality/Data/cool_pro_r2.mat
-H:/China C neutrality/Data/costland_PV120.mat
-H:/China C neutrality/Data/dist_S_offshore.mat
-H:/China C neutrality/Data/electricity_demand_2019.mat
-H:/China C neutrality/Data/gridarea120.mat
-H:/China C neutrality/Data/heat_pro_r2.mat
-H:/China C neutrality/Data/land_sink_sr2.txt
-H:/China C neutrality/Data/powerdemand_ele_c.mat
-H:/China C neutrality/Data/powerdemand_monhour2060ele.mat
-H:/China C neutrality/Data/powerdemand_pro2060_ele_0424.mat
-H:/China C neutrality/Data/powergenerat_monhour_offshorewind0928.mat
-H:/China C neutrality/Data/powergenerat_monhour_onshorewind0928.mat
-H:/China C neutrality/Data/powergenerat_monhour_pv0928.mat
-H:/China C neutrality/Data/powerunit_offshorewind.mat
-H:/China C neutrality/Data/transele_monhour288.mat
-H:/China C neutrality/Data/transmissionline0626.txt
-H:/China C neutrality/Data/windpower_100m_12to18_day_2.mat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/ID_dist_offshore120.mat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/S_offshorewind.dat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/cost_offshorewind.mat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/costunits_offshorewind.dat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/dist_offshore120.mat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/offshorewind_power_lcoemin.mat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/optpowerunit_offshorewind.mat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/powerunit_IX_offshorewind.mat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/powerunit_num_IX_offshorewind.mat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/pro_offshore120.mat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/tranmission_lines.dat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/tranmission_lines_IX.mat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/costunits.dat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/costunits_fig1b.dat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/optpowerunit_onshorewind.mat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/powerunit.dat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/powerunit_IX_onshorewind.mat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/powerunit_num_IX_onshorewind.mat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/tranmission_lines.dat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/tranmission_lines_IX.mat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/unitid.dat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/unitid_all.dat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/unitid_lcoe.dat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/wind_12to18_power.dat
-H:/China C neutrality/PV_power potential/ANS_PV1/SR_12to18_day_power.dat
-H:/China C neutrality/PV_power potential/ANS_PV1/costunits01.dat
-H:/China C neutrality/PV_power potential/ANS_PV1/costunits01_fig1b.dat
-H:/China C neutrality/PV_power potential/ANS_PV1/optpowerunit_PV.mat
-H:/China C neutrality/PV_power potential/ANS_PV1/powerunit.dat
-H:/China C neutrality/PV_power potential/ANS_PV1/powerunit_IX_PV.mat
-H:/China C neutrality/PV_power potential/ANS_PV1/powerunit_num_IX_PV.mat
-H:/China C neutrality/PV_power potential/ANS_PV1/tranmission_lines.dat
-H:/China C neutrality/PV_power potential/ANS_PV1/tranmission_lines_IX.mat
-H:/China C neutrality/PV_power potential/ANS_PV1/unitid.dat
-H:/China C neutrality/PV_power potential/ANS_PV1/unitid_all.dat
-H:/China C neutrality/PV_power potential/ANS_PV1/unitid_lcoe.dat
 H:/world/code/数据处理/unitid_lcoe_offshorewind1227_2_xz_100GW_county_5%.mat
 H:/world/data/r_module_hardwarecost_pv.mat
 
 ================================================================================
 
-加载目录（共 17 个）:
+加载目录（共 14 个）:
 --------------------------------------------------------------------------------
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore wind_power potential/ANS/
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore wind_power potential/ANS/
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Ans/
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore wind_power potential/ANS/
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore wind_power potential/ANS/
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/
-G:/Code1123/
-H:/China C neutrality/ANS/
-H:/China C neutrality/Data/
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/
-H:/China C neutrality/PV_power potential/ANS_PV1/
 H:/world/code/数据处理/
 H:/world/data/
 
 ================================================================================
 
-SAVE 文件路径（共 1438 个）:
+SAVE 文件路径（共 1334 个）:
 --------------------------------------------------------------------------------
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/CP1227_xzz_county.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/ID_dist_offshore120_1227_xz2_xz_county.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/P_noCF_offshorewind_county.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/REG_plant_off_all.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/S_offshorewind_1227_xzz_county2.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/cost_offshorewind1227_xz2_xz_county.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/costunits_offshorewind1227_xz2_xz_county.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/lcoe_offshorewind1227_2_xz_100GW_county_5%.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/off_ID_county_5%_100GW_.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/off_pro_IX_100GW_county_5%.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/offshorewind_power_all1227_xzz_county.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/offshorewind_power_lcoemin1227_2_xz_100GW_county_5%.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/optpowerunit_offshorewind_100GW_county_5%.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/position_off_100GW_county_5%.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/powers_offshorewind1227_2_xz_100GW_county_5%.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/powerunit_IX_offshorewind_100GW_county_5%.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/powerunit_num_IX_offshorewind_100GW_county_5%.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/r_unitid_lcoe_100GW_county_5%.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/tranmission_lines_100GW_county_5%.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/tranmission_lines_IX_100GW_county_5%.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/unitid_lcoe_offshorewind1227_2_xz_100GW_county_5%.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/CPPP111_onshorewind_100GW_3_2_all_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/CPPP111_onshorewind_IX_100GW_3_2_all_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/REG_plant_ons_all.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/costunits_500MW_2_all.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/lcoe_onshorewind_100GW_3_2_all_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/optpowerunit_onshorewind_100GW_3_2_all_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/position_county_onshorewind_500MW_sameC.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerdemand_plant_ons_all.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powers_onshorewind_100GW_3_2_all_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_IX_onshorewind_100GW_3_2_all_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_num_IX_onshorewind_100GW_3_2_all_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_w_onshorewind_county_500MW.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/suitableland_onshorewind.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/tranmission_lines_500MW_all.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/tranmission_lines_IX_100GW_3_2_all_5%_inilow.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_w_onshorewind_county_500MW.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_cy_w_onshorewind_county_500MW.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_lcoe_100GW_3_2_all_5%_inilow.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_lcoe_all_100GW_3_2_all_5%_inilow.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_w_onshorewind_county_500MW.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/Country_ID_withUHV.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/REG_plant_pv_all.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/powerdemand_plant_pv_all.mat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/tranmission_lines_all.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/position_county_PV_sameC.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/suitableland_PV_sameC.dat
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/suitablity_PV_sameC.dat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/3power_country_region_county0811_all_country_5%_LRglobal_inilow_off_pro2070.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/3power_country_region_county0811_all_country_5%_LRglobal_inilow_off_pro20702_8_2070.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/3power_country_region_county0811_all_country_5%_LRglobal_inilow_off_pro_Cneu.mat
@@ -1915,62 +1859,14 @@ SAVE 文件路径（共 1438 个）:
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/utilize_ratio_8_2040_xzxz.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/utilize_ratio_8_2070_xz.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/utilize_ratio_8_2070_xzxz.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/CP1227_xzz_county.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/ID_dist_offshore120_1227_xz2_xz_county.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/P_noCF_offshorewind_county.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/REG_plant_off_all.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/S_offshorewind_1227_xzz_county2.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/cost_offshorewind1227_xz2_xz_county.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/costunits_offshorewind1227_xz2_xz_county.dat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/lcoe_offshorewind1227_2_xz_100GW_county_5%.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/off_ID_county_5%_100GW_.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/off_pro_IX_100GW_county_5%.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/offshorewind_power_all1227_xzz_county.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/offshorewind_power_lcoemin1227_2_xz_100GW_county_5%.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/optpowerunit_offshorewind_100GW_county_5%.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/position_off_100GW_county_5%.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/powers_offshorewind1227_2_xz_100GW_county_5%.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/powerunit_IX_offshorewind_100GW_county_5%.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/powerunit_num_IX_offshorewind_100GW_county_5%.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/r_unitid_lcoe_100GW_county_5%.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/tranmission_lines_100GW_county_5%.dat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/tranmission_lines_IX_100GW_county_5%.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/unitid_lcoe_offshorewind1227_2_xz_100GW_county_5%.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/CPPP111_onshorewind_100GW_3_2_all_5%_inilow.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/CPPP111_onshorewind_IX_100GW_3_2_all_5%_inilow.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/REG_plant_ons_all.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/costunits_500MW_2_all.dat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/lcoe_onshorewind_100GW_3_2_all_5%_inilow.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/optpowerunit_onshorewind_100GW_3_2_all_5%_inilow.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/position_county_onshorewind_500MW_sameC.dat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerdemand_plant_ons_all.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powers_onshorewind_100GW_3_2_all_5%_inilow.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_IX_onshorewind_100GW_3_2_all_5%_inilow.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_num_IX_onshorewind_100GW_3_2_all_5%_inilow.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_w_onshorewind_county_500MW.dat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/suitableland_onshorewind.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/tranmission_lines_500MW_all.dat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/tranmission_lines_IX_100GW_3_2_all_5%_inilow.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_all_w_onshorewind_county_500MW.dat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_cy_w_onshorewind_county_500MW.dat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_lcoe_100GW_3_2_all_5%_inilow.dat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_lcoe_all_100GW_3_2_all_5%_inilow.dat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/unitid_w_onshorewind_county_500MW.dat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/Country_ID_withUHV.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/REG_plant_pv_all.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/powerdemand_plant_pv_all.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/tranmission_lines_all.dat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/CPPP111_PV_100GW_3_2_all2_5%_inilow.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/CPPP111_PV_IX_100GW_3_2_all2_5%_inilow.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/costunits01_2_all2.dat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/optpowerunit_PV_100GW_3_2_all2_5%_inilow.mat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/position_county_PV_sameC.dat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/powers_PV_100GW_3_2_all2_5%_inilow.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/powerunit_IX_PV_100GW_3_2_all2_5%_inilow.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/powerunit_num_IX_PV_100GW_3_2_all2_5%_inilow.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/powerunit_w_pv_county.dat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/suitableland_PV_sameC.dat
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/suitablity_PV_sameC.dat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/tranmission_lines_IX_100GW_3_2_all2_5%_inilow.mat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/unitid_all_w_pv_county.dat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/unitid_cy_w_pv_county.dat
@@ -1978,122 +1874,15 @@ SAVE 文件路径（共 1438 个）:
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/unitid_lcoe_all_100GW_3_2_all2_5%_inilow.dat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/unitid_w_pv_county.dat
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/CP_fix_8_2070.mat
-H:/China C neutrality/ANS/B_Battery.mat
-H:/China C neutrality/ANS/B_Battery_ix.mat
-H:/China C neutrality/ANS/B_Battery_ix_xz.mat
-H:/China C neutrality/ANS/B_Battery_xz.mat
-H:/China C neutrality/ANS/B_STO_P2G.mat
-H:/China C neutrality/ANS/B_mecha.mat
-H:/China C neutrality/ANS/B_mecha_ix.mat
-H:/China C neutrality/ANS/B_mecha_ix_xz.mat
-H:/China C neutrality/ANS/B_mecha_xz.mat
-H:/China C neutrality/ANS/CO2_Battery.mat
-H:/China C neutrality/ANS/CO2_Battery_ix.mat
-H:/China C neutrality/ANS/CO2_Battery_ix_xz.mat
-H:/China C neutrality/ANS/CO2_Battery_xz.mat
-H:/China C neutrality/ANS/CO2_STO_P2G.mat
-H:/China C neutrality/ANS/CO2_mecha.mat
-H:/China C neutrality/ANS/CO2_mecha_ix.mat
-H:/China C neutrality/ANS/CO2_mecha_ix_xz.mat
-H:/China C neutrality/ANS/CO2_mecha_xz.mat
-H:/China C neutrality/ANS/CP_trans_IX2.mat
-H:/China C neutrality/ANS/CP_trans_IX2_xz.mat
-H:/China C neutrality/ANS/ID_Plant_IX_8TW.mat
-H:/China C neutrality/ANS/LCOEE_Battery.mat
-H:/China C neutrality/ANS/LCOEE_Battery_xz.mat
-H:/China C neutrality/ANS/LCOEE_STO_P2G.mat
-H:/China C neutrality/ANS/LCOEE_mecha.mat
-H:/China C neutrality/ANS/LCOEE_mecha_xz.mat
-H:/China C neutrality/ANS/Ph_1period_off.mat
-H:/China C neutrality/ANS/Ph_1period_ons.mat
-H:/China C neutrality/ANS/Ph_1period_pv.mat
-H:/China C neutrality/ANS/cho.mat
-H:/China C neutrality/ANS/cho_xz.mat
-H:/China C neutrality/ANS/cost_trans_IX2.mat
-H:/China C neutrality/ANS/cost_trans_IX2_xz.mat
-H:/China C neutrality/ANS/costall_1_max_off.mat
-H:/China C neutrality/ANS/costall_1_max_ons.mat
-H:/China C neutrality/ANS/costall_1_max_pv.mat
-H:/China C neutrality/ANS/costall_1_min_off.mat
-H:/China C neutrality/ANS/costall_1_min_ons.mat
-H:/China C neutrality/ANS/costall_1_min_pv.mat
-H:/China C neutrality/ANS/costall_1period_off.mat
-H:/China C neutrality/ANS/costall_1period_ons.mat
-H:/China C neutrality/ANS/costall_1period_pv.mat
-H:/China C neutrality/ANS/linescapacity_plant_xz.mat
-H:/China C neutrality/ANS/powerdemand_monhour2060ele_xz.mat
-H:/China C neutrality/ANS/powergenerat_monhour_offshorewind_8TW_pro.mat
-H:/China C neutrality/ANS/powergenerat_monhour_onshorewind_8TW_pro.mat
-H:/China C neutrality/ANS/powergenerat_monhour_pv_8TW_pro.mat
-H:/China C neutrality/ANS/storage_max_plant.mat
-H:/China C neutrality/ANS/storage_max_plant_xz.mat
-H:/China C neutrality/ANS/storage_year_plant.mat
-H:/China C neutrality/ANS/storage_year_plant_xz.mat
-H:/China C neutrality/ANS/unitmin_module.mat
-H:/China C neutrality/ANS/unitmin_module_off.mat
-H:/China C neutrality/ANS/unitmin_module_ons.mat
-H:/China C neutrality/ANS/unitmin_module_pv.mat
-H:/China C neutrality/ANS/utilize_ratio2060_plant_alone.mat
-H:/China C neutrality/ANS/utilize_ratio2060_plant_alone_xz.mat
-H:/China C neutrality/ANS/utilize_ratio2060_trans_plant_alone.mat
-H:/China C neutrality/ANS/utilize_ratio2060_trans_plant_alone_xz.mat
-H:/China C neutrality/ANS/utilize_ratio2060_trans_storage_plant_alone.mat
-H:/China C neutrality/ANS/utilize_ratio2060_trans_storage_plant_alone_xz.mat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/ID_dist_offshore120.mat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/S_offshorewind.dat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/S_offshorewind2.dat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/cost_offshorewind.mat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/costunits_offshorewind.dat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/dist_offshore120.mat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/lcoe_offshorewind.mat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/offshorewind_CP_all.mat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/offshorewind_power_all.mat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/offshorewind_power_lcoemin.mat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/optpowerunit_offshorewind.mat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/powerunit_IX_offshorewind.mat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/powerunit_num_IX_offshorewind.mat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/pro_offshore120.mat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/tranmission_lines.dat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/tranmission_lines_IX.mat
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/unitid_lcoe.mat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/costunits.dat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/costunits_fig1b.dat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/lcoe_onshorewind.mat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/optpowerunit_onshorewind.mat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/powerunit.dat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/powerunit_IX_onshorewind.mat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/powerunit_num_IX_onshorewind.mat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/tranmission_lines.dat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/tranmission_lines_IX.mat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/unitid.dat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/unitid_all.dat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/unitid_lcoe.dat
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/wind_12to18_power.dat
-H:/China C neutrality/PV_power potential/ANS_PV1/SR_12to18_day_power.dat
-H:/China C neutrality/PV_power potential/ANS_PV1/costunits01.dat
-H:/China C neutrality/PV_power potential/ANS_PV1/costunits01_fig1b.dat
-H:/China C neutrality/PV_power potential/ANS_PV1/lCOE_PV1.mat
-H:/China C neutrality/PV_power potential/ANS_PV1/optpowerunit_PV.mat
-H:/China C neutrality/PV_power potential/ANS_PV1/powerunit.dat
-H:/China C neutrality/PV_power potential/ANS_PV1/powerunit_IX_PV.mat
-H:/China C neutrality/PV_power potential/ANS_PV1/powerunit_num_IX_PV.mat
-H:/China C neutrality/PV_power potential/ANS_PV1/tranmission_lines.dat
-H:/China C neutrality/PV_power potential/ANS_PV1/tranmission_lines_IX.mat
-H:/China C neutrality/PV_power potential/ANS_PV1/unitid.dat
-H:/China C neutrality/PV_power potential/ANS_PV1/unitid_all.dat
-H:/China C neutrality/PV_power potential/ANS_PV1/unitid_lcoe.dat
 
 ================================================================================
 
-保存目录（共 10 个）:
+保存目录（共 7 个）:
 --------------------------------------------------------------------------------
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/
+/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/
-/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/
 /data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/
-H:/China C neutrality/ANS/
-H:/China C neutrality/Offshore wind_power potential/ANS_OFFS1/
-H:/China C neutrality/Onshore wind_power potential/ANS_ONS1/
-H:/China C neutrality/PV_power potential/ANS_PV1/
