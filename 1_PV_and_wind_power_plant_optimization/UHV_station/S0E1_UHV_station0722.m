@@ -6,7 +6,7 @@ disp('Hello, MATLAB!');
 
 %% 1) 读取中国分区用电需求（用于中国 7 个分区站点）
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/powerdemand_monhour2070_ele288_1112_2_max.mat')  % 288*34, TWh/h
-powerdemand_pro2060_ele = sum(powerdemand_monhour2070_ele288)';
+powerdemand_pro2060_ele = sum(powerdemand_monhour2070_ele288)'; % 按省份聚合为 3639*1 的列向量（单位 TWh/h），pro ID 从 0 开始，0-3638 共 3639 个省级单元
 clear powerdemand_monhour2070_ele288
 
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/pro_CN_reg.mat') % 列1:pro ID; 列2:中国分区ID(1-7)
