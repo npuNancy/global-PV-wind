@@ -5,20 +5,23 @@ clear;
 disp('Hello, MATLAB!');
 
 %% 1) 读取中国分区用电需求（用于中国 7 个分区站点）
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/powerdemand_monhour2070_ele288_1112_2_max.mat')  % 288*34, TWh/h
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/powerdemand_monhour2070_ele288_1112_2_max.mat')  % 形状: (288, 3639), TWh/h
 powerdemand_pro2060_ele = sum(powerdemand_monhour2070_ele288)'; % 按省份聚合为 3639*1 的列向量（单位 TWh/h），pro ID 从 0 开始，0-3638 共 3639 个省级单元
 clear powerdemand_monhour2070_ele288
 
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/pro_CN_reg.mat') % 列1:pro ID; 列2:中国分区ID(1-7)
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/pro_CN_reg.mat') % 形状: (34, 2), 列1:pro ID; 列2:中国分区ID(1-7)
 for i = 1:1:7
     [m,n] = find(pro_CN_reg(:,2)==i);
     powerdemand_CN2060(i,1) = sum(powerdemand_pro2060_ele(pro_CN_reg(m,1),1));
 end
 
 %% 2) 读取国家/省映射与 GDP 栅格，聚合各国需求
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/ID_pro3.mat') % 1.FID; 2.FIRST_ID_0; 3.country ID; 4.FIRST_ID_1
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GDP_PPP2015.mat'); % 2015年PPP GDP栅格（脚本假设）
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GADM_pro120_xz.mat')  % 全球 1/120°×1/30° 栅格上的省级（pro）编号栅格（0–3638）。
+% load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GDP_PPP2015.mat'); % 2015年PPP GDP栅格
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GDP_PPP2015_mock.mat'); % 2015年PPP GDP栅格 Mock 数据，全部为 1，用于测试脚本运行
+disp('这里加载的是 GDP_PPP2015_mock.mat，里面的 GDP_PPP2015 栅格数据全部为 1，用于测试脚本运行。请确认后续计算结果是否符合预期。');
+
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/ID_pro3.mat')  % 形状: (3384, 4) % 1.FID; 2.FIRST_ID_0; 3.country ID; 4.FIRST_ID_1
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GADM_pro120_xz.mat')  % 形状: (21600, 10800) % 全球 1/120°×1/30° 栅格上的省级（pro）编号栅格（0–3638）
 
 % 先按国家聚合需求（1..192）
 for i = 1:192
@@ -28,7 +31,6 @@ for i = 1:192
     powerdemand_country2060_ele_noothers(i,1) = sum(powerdemand_pro2060_ele(ind,1));
     clear m
     clear n
-    i
 end
 
 % 美国特殊处理：剔除 Alaska（pro=3401）后重算 USA 主体
@@ -39,7 +41,6 @@ for i = 184
     powerdemand_country2060_ele_noothers(i,1) = sum(powerdemand_pro2060_ele(ind,1));
     clear m
     clear n
-    i
 end
 
 % Alaska 单独聚合
@@ -48,14 +49,14 @@ ind = unique(ID_pro(m,1)+1);
 powerdemand_country2060_ele_noothers_Alaska = sum(powerdemand_pro2060_ele(ind,1));
 
 %% 3) 根据国家面积确定是否采用 4 象限多站点
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/Area_country.mat') % km2
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/Area_country.mat') % km2 % 形状: (192, 1)
 Q1 = prctile(Area_country,25); % 面积分位数，作为大国/小国划分标准
 [mmm,n]=find(Area_country>Q1); % 大国列表 mmm（面积 > 25 分位数 Q1 的国家 ID），按 4 象限布站
 UHV_station = zeros(192,1);
 UHV_station(mmm,1) = 1;
 
 %% 4) 生成各国 UHV 站点位置（大国 4 象限，小国 1 站点）
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GADM_country120_xz.mat')
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GADM_country120_xz.mat') % 形状: (21600, 10800)
 
 % 将 Alaska 从 USA 中拆分为单独国家编号 184.1
 [m,n]=find(GADM_pro120==3401);
@@ -64,7 +65,7 @@ GADM_country120(sub2ind(size(GADM_country120), m, n))=184.1; % Alaska
 mmm = [mmm;184.1];
 
 n11 = 1; % UHV 站点序号
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/region_ID_new0811.mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/region_ID_new0811.mat'); % 形状: (192, 1)
 for i = 1:size(mmm,1)
     % 非中国：按 4 象限布站（dom=1..4）. 中国ID=35
     if mmm(i)~=35
@@ -201,3 +202,22 @@ for i = 1:size(position_c,1)
 end
 
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/distance_UHV_Station_all.mat', 'distance_UHV_Station', '-v7.3')
+
+function angDeg = distance(lat1Deg, lon1Deg, lat2Deg, lon2Deg)
+%DISTANCE 计算两点间球面中心角（单位：度）。
+% 用于替代 Mapping Toolbox 的 distance(lat1,lon1,lat2,lon2)。
+
+deg2rad = pi / 180;
+rad2deg = 180 / pi;
+
+phi1 = lat1Deg .* deg2rad;
+phi2 = lat2Deg .* deg2rad;
+dphi = (lat2Deg - lat1Deg) .* deg2rad;
+dlam = (lon2Deg - lon1Deg) .* deg2rad;
+
+a = sin(dphi ./ 2) .^ 2 + cos(phi1) .* cos(phi2) .* sin(dlam ./ 2) .^ 2;
+a = max(0, min(1, a));
+
+c = 2 .* atan2(sqrt(a), sqrt(1 - a));
+angDeg = c .* rad2deg;
+end
