@@ -2,7 +2,7 @@ tic
 clear;
 
 % 调试输出，确认脚本启动
-disp('Hello, MATLAB!');
+disp('S0E1_UHV_station0722!');
 
 %% 1) 读取中国分区用电需求（用于中国 7 个分区站点）
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/powerdemand_monhour2070_ele288_1112_2_max.mat')  % 形状: (288, 3639), TWh/h
@@ -221,3 +221,6 @@ a = max(0, min(1, a));
 c = 2 .* atan2(sqrt(a), sqrt(1 - a));
 angDeg = c .* rad2deg;
 end
+
+% 输出调试信息
+disp('Done')
