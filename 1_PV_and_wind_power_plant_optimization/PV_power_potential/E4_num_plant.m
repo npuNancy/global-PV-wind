@@ -1,3 +1,25 @@
+% -------------------------------------------------------------------------
+% E4_num_plant.m（UHV 分区/站点分配：给每个 PV 场站打上 dom(REG) 与 UHV 站点 ID）
+% -------------------------------------------------------------------------
+% 功能：
+%   1) 将每个 PV 场站中心点写入 pos 栅格（pos(row,col)=plantId），便于按区域快速取场站集合。
+%   2) 选出“面积较大”的国家（Area_country > Q1，Q1 为 25 分位）作为需要 UHV 分区的国家；
+%      并把 Alaska（pro==3401）从 USA 单独剥离为 country=184.1。
+%   3) 对这些国家：
+%        - 非中国：以国家几何中心把国土分成 4 个象限 dom=1..4
+%        - 中国：按 pro_CN_reg 把省级 pro 映射到 7 个分区 dom=1..7
+%      然后把每个 dom 内的场站集合与 UHV_Station_country 表中同国同 dom 的站点 ID 对应。
+%   4) 计算每个场站分摊到的需电量（把站点 demand 在 dom 内按电厂数量均分），并输出：
+%        - powerdemand_plant_pv(plantId,1)：该场站对应的电力需求（TWh/year）
+%        - REG_plant_pv(plantId,:) = [countryId, dom(REG), UHV_station_rowIndex]
+%          其中 REG 在本项目中指“国家内部的 UHV 分区编号(dom)”，不是全球大区 region。
+%
+% 输出（写入 PV_power_potential/ANS/）：
+%   - Country_ID_withUHV.mat
+%   - powerdemand_plant_pv_all.mat
+%   - REG_plant_pv_all.mat
+% -------------------------------------------------------------------------
+
 tic
 clear;
 
@@ -40,6 +62,10 @@ for i = 1:size(mmm,1)
         n_mean = round(mean(n,1));
         m_mean_all(i,1) = m_mean;
         n_mean_all(i,2) = n_mean;
+
+        % 将该国按几何中心 (m_mean,n_mean) 划分为 4 个 dom。
+        % 注意：这里的“Upleft/Upright/...”是基于矩阵索引 m,n 的相对大小命名，
+        % 不是严格的地理方位注释（地理方位需结合 row→纬度、col→经度的映射理解）。
         for dom=1:4
             if dom==1
                 idx=find(m>m_mean & n<=n_mean); %  Upleft
@@ -52,6 +78,13 @@ for i = 1:size(mmm,1)
             end
             aa=unique(pos(sub2ind(size(pos), m(idx), n(idx))));
             aa(1)=[];
+
+            % Num_pant_PV 用作中间表（按“国家-分区(dom)”展开到每个电厂）：
+            %   col1: dom 编号（非中国 1-4；中国 1-7）
+            %   col2: plantId（powerunit 的序号）
+            %   col3: 该 dom 内 plant 数量（用于均分站点 demand）
+            %   col4: countryId
+            %   col5: UHV_Station_country 的站点 ID（实际存的是表第 1 列 SubstationID）
             if ~isempty(aa)
                 Num_pant_PV(n12:n12+size(aa,1)-1,1) = dom;% UHV_Station_country序号
                 Num_pant_PV(n12:n12+size(aa,1)-1,2) = aa;% 电厂序号

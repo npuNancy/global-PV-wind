@@ -1,3 +1,36 @@
+%% E5_powercost.m（成本单元 cost unit 构造：由近及远扩容并累积成本/碳项）
+% -------------------------------------------------------------------------
+% 功能（与会话总结一致）：
+%   以每个 PV 场站（powerunit）为单位，按“到场站中心的加权曼哈顿距离”由近及远逐步扩容，
+%   构造一系列成本单元（cost unit），并在扩容过程中同时累计：
+%     - 场站内部集电线路成本（随半径 j 增长）
+%     - 变压器/变电站容量上限（trascapacity）触发的新增变电站成本
+%     - 当累计发电量超过分配到该县/分区的需求阈值（powercy）时，计入“接入主干线”的外送线成本
+%     - 场站范围内土地购置成本（costland_PV120，按 suitablity 加权）
+%     - 植被相关的土地利用变化碳排放与碳汇变化（按 LC_CN 类型筛选并按 suitablity 加权）
+%
+% 关键输入：
+%   - powerunit / unitid / unitid_all：来自 E2（或 E1 分国结果拼接）
+%   - lines：来自 E3（主干线 + 每个场站的接入线，其中 lines(numlines+plantId,8) 为接入距离）
+%   - E_120：县级需求（GWh/day/county），用 topon(TYPE) 把县需求均分给县内子场站
+%
+% costs 输出表（每行一个“成本单元”，后续 E6 逐行累积并计算 LCOE）：
+%   costs(:,1)  powerunitId
+%   costs(:,2)  变压器/变电站序号 transid（装机累计超过 trascapacity 则 +1）
+%   costs(:,3)  年发电量（TWh/year）
+%   costs(:,4)  土地利用变化碳排（ton C，总量）
+%   costs(:,5)  年碳汇变化（ton C/year）
+%   costs(:,6)  变电站成本（million RMB，触发时写入）
+%   costs(:,7)  场内集电线路成本（million RMB）
+%   costs(:,8)  距离层号 j（由加权曼哈顿距离分层）
+%   costs(:,9)  接入主干线外送线成本（million RMB，触发一次）
+%   costs(:,10) 主干线编号（lines(:,5)）
+%   costs(:,11) 装机容量（MW）
+%   costs(:,12) 土地购置成本（million RMB）
+%
+% 输出：PV_power_potential/ANS/costunits01_2_all2.dat
+% -------------------------------------------------------------------------
+
 %%
 % SOCIAL-ECONOMY 1
 tic

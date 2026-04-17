@@ -1,3 +1,29 @@
+%% E6_opt_energy_grids_PV_3_country.m（LCOE 优化：确定每个场站的最优规模并排序输出）
+% -------------------------------------------------------------------------
+% 功能：
+%   1) 读取 E5 生成的 costs（成本单元序列），对每个 powerunit 按距离层从近到远逐行累积：
+%        - 发电量、电站装机、线路/变电站/土地/组件/逆变器等成本
+%        - 化石替代减排、土地碳汇变化、土地利用变化排放
+%      并在每个累积步 j 计算 LCOE（USD/kWh）。
+%   2) 对每个 powerunit 选择 LCOE 最小的累积层 jopt 作为“最优规模”；
+%      同时用上限约束把装机限制在 <=100000 MW（若超过则在可行集合里选 LCOE 最小）。
+%   3) 输出每个电站在“最优规模”下的指标 powers，并生成对应的 unitid_lcoe / unitid_lcoe_all
+%      （表示在最优规模下电站占用/影响的格点范围）。
+%   4) 按 LCOE 对所有电站排序，生成 optpowerunit_PV（累计发电、累计净减排等），并把接入线同步重排。
+%
+% 关键输入：
+%   - powerunit_w_pv_county.dat（E2 输出）
+%   - costunits01_2_all2.dat（E5 输出）
+%   - unitid_w_pv_county.dat / unitid_all_w_pv_county.dat（E2 输出）
+%   - tranmission_lines_all.dat（E3 输出，尤其是 lines(numlines+plantId,:)）
+%
+% 关键输出（PV_power_potential/ANS/）：
+%   - powers_PV_*.mat：每个电站在最优规模下的成本/排放/LCOE
+%   - unitid_lcoe_*.dat / unitid_lcoe_all_*.dat：最优规模下的电站范围栅格
+%   - optpowerunit_PV_*.mat：按 LCOE 排序后的电站序列及累计曲线
+%   - powerunit_IX_PV_*.mat, tranmission_lines_IX_*.mat 等索引/重排结果
+% -------------------------------------------------------------------------
+
 %%
 tic
 clear;
@@ -39,9 +65,14 @@ clear accessnetprice
 
 % moduleprice2=moduleprice+mountprice+equi2thprice+planprice+installprice+PaCprice+equi1thprice+accessnetprice;
 % ratio_module = moduleprice/moduleprice2;
-lifetime_inverter=10; % renewed per 10 years
-lifetime_power=25;
+lifetime_inverter=10; % 逆变器寿命：每 10 年更新一次（发生一次“重新投资”）
+lifetime_power=25;      % 电站寿命：25 年
 
+% 下面 3 个折现系数数组用于把“年化 O&M、分期更换、发电衰减”等统一到 LCOE 分母/分子：
+%   discount1yr(i)     = Σ_{t=1..life} 1/(1+r)^(t-1)            （寿命期折现因子和）
+%   degrat1yr(i)       = Σ_{t=1..life} (1-deg)^(t-1)/(1+r)^(t-1)（考虑衰减后的等效发电折现和）
+%   discountinverter(i)= Σ_{k=0..floor(life/Linv)-1} 1/(1+r)^(k*Linv)
+%                        （逆变器每 Linv 年更换一次的折现和）
 discount1yr=zeros(192,1);
 for i = 1:192
     for t=1:lifetime_power
@@ -50,7 +81,7 @@ for i = 1:192
 end
 
 degrat1yr=zeros(192,1);
-degration = 0.0;
+degration = 0.0; % 这里设为 0，表示不考虑组件衰减；如需考虑可改为常见年衰减率
 for i = 1:192
     for t=1:lifetime_power
         degrat1yr(i,1)=degrat1yr(i,1)+(1-degration)^(t-1)/(1+discount(i,1))^(t-1);
@@ -174,8 +205,12 @@ for coun = 1:192
             %         lcoeunit(j,17)=lcoeunit(j,8)/CO2_C*carbonprice*discount1yr; % saved tax for abated annual CO2 emission from fossil fuel
             %         lcoeunit(j,18)=lcoeunit(j,9)/CO2_C*carbonprice*discount1yr; % tax for emission from reduced annual land carbon sink
             %         lcoeunit(j,19)=lcoeunit(j,10)/CO2_C*carbonprice; % tax for land use change emission
-            % LCoE
-            lcoeunit(j,20)=sum(lcoeunit(j,11:19),2)/lcoeunit(j,1)/degrat1yr(coun,1)/1000; % LCoE million USD2019/TWh->USD2019/kWh
+            % LCOE 计算思路：
+            %   - lcoeunit(j,11:16) 是把各成本项叠加“折现+O&M/更换”后的寿命期总成本（million USD2019）
+            %   - lcoeunit(j,1) 是累计年发电量（TWh/year）；degrat1yr 是把寿命期发电量折现/衰减后的等效系数
+            %   - 因此 LCOE =（寿命期折现总成本）/（寿命期折现总发电量），并从 million USD/TWh 转为 USD/kWh
+            % 注意：11:19 中 17-19 对应碳价相关项在本版本被注释为 0（carbonprice=0），但仍保留列位。
+            lcoeunit(j,20)=sum(lcoeunit(j,11:19),2)/lcoeunit(j,1)/degrat1yr(coun,1)/1000; % LCoE million USD2019/TWh -> USD2019/kWh
             %         lcoeunit1(j,1)=sum(lcoeunit(j,12:19),2)/(lcoeunit(j,1))/degrat1yr/1000; % LCoE million USD2019/TWh->USD2019/kWh
             if lcoeunit(j,20)<lcoemin
                 jopt=j;

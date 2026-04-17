@@ -1,3 +1,25 @@
+%% E3_transmission.m（并网/输电：为每个 PV 场站生成“接入主干线”的距离与属性）
+% -------------------------------------------------------------------------
+% 功能：
+%   1) 读取中国 UHV 主干线文本（transmissionline0626.txt），拆分为若干线段，
+%      并把经纬度转换为项目统一的栅格坐标（行=纬度1/120°，列=经度1/30°）。
+%   2) 合并全球（含非中国）的变电站/并网点表 position_substation_2_CN0811_all。
+%   3) 对每个 PV 场站（powerunit），寻找“最近的并网点/主干线端点”（优先同国），
+%      并把“场站→并网点”的接入线追加到 lines 矩阵末尾。
+%   4) 回填每条线段起点的 county/pro 信息，输出 tranmission_lines_all.dat。
+%
+% 输出 lines 矩阵（在后续 E5/E6 中被大量使用）的关键列含义（以本脚本写入为准）：
+%   1-2：起点(row,col)；3-4：终点(row,col)
+%   5  ：主干线编号（transmissionline0626.txt 中的行号 i）
+%   6  ：并网点/变电站索引（仅对“接入线”有效；主干线段此列为 0）
+%   7  ：powerunit ID（仅对“接入线”有效）
+%   8  ：场站到并网点的距离（加权曼哈顿距离：|Δrow|+4|Δcol|）
+%   9  ：起点 county ID；10：起点 pro ID
+%   11 ：国家 ID
+%   16 ：线路类型（1=1000kVAC, 2=±1100kVDC, 3=±800kVDC）
+% -------------------------------------------------------------------------
+% 原始说明：把中国的 UHV 电站数据与全球数据合并，并为每个电站匹配最近并网点。
+
 tic
 clear;
 trans = load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/transmissionline0626.txt');
@@ -62,6 +84,9 @@ id=size(lines,1); % id of transmission line
 % lines(1:id,3)=floor((90-position_xy(1:id,3))*120)+1; % conversion of lat to y
 % lines(1:id,4)=floor((position_xy(1:id,4)+180)*30)+1; % conversion of lon to x
 clear position_xy
+
+
+%%
 
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/powerunit_w_pv_county.dat','-mat');
 powerunit = powerunit_w;

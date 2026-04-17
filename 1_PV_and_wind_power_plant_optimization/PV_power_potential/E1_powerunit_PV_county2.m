@@ -1,11 +1,50 @@
 
+% -------------------------------------------------------------------------
+% E1_powerunit_PV_county2.m
+% -------------------------------------------------------------------------
+% 功能（PV 场站候选生成 / powerunit 生成）：
+%   1) 在全球 1/120°×1/30° 栅格上进行 PV 适宜性筛选，生成：
+%        - suitableland：0/1 适宜性掩膜
+%        - suitablity：地类适宜性系数（用于后续对发电量/装机/土地成本加权）
+%   2) 以“国家→县（county）”为单位，把适宜格点聚合为若干 PV 场站（power unit）。
+%      对每个县尝试 5 种划分方式（TYPE1..TYPE5），选择“适宜格点数最多”的方案。
+%
+% 适宜性筛选指标（与会话中解释一致，以代码为准）：
+%   - 地类（LC_CN）∈ {6,7,8,9,10,15,16}
+%   - 坡度 Slope_world < 5
+%   - 温度 T_12to20_max > 0
+%   - 辐照 SR_12to20_day_max > 4.2
+%   - 保护区 nature_reserve_wildlife120 ~= 100
+%
+% 5 种县内划分（TYPE）：
+%   TYPE1：不划分，全县 1 个场站
+%   TYPE2：按中心 x1 左/右划分为 2 个场站
+%   TYPE3：按中心 y1 上/下划分为 2 个场站
+%   TYPE4：按两条对角线切分为 4 个扇区（right/down/left/up-middle）
+%   TYPE5：按象限切分为 4 个场站（UL/UR/DR/DL）
+%   注：每个子域(dom)内部调用 fdist2()，用“加权曼哈顿距离”由近及远扩张，
+%       以 npfraction（默认 0.6）确定一个“紧凑范围”，并返回该范围内的格点集合。
+%
+% 关键输出（写入 PV_power_potential/ANS/）：
+%   - suitableland_PV_sameC.dat, suitablity_PV_sameC.dat
+%   - 每国：powerunit_<coun>_sameC.mat, unitid_<coun>_sameC.mat,
+%          unitid_all_<coun>_sameC.mat, unitid_cy_<coun>_sameC.mat
+%   - position_county_PV_sameC.dat（记录每国裁剪窗口及是否跨 180° 经线）
+%
+% 重要全局变量：
+%   - global np0：理论累计点数曲线（npoint() 生成），用于归一化“扩张紧凑度”
+%   - global npfraction：阈值（默认 0.6），越小则电站越“紧凑”（更偏向中心附近）
+% -------------------------------------------------------------------------
+
 tic
 clear;
 clear global;
 global np0 npfraction
 
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GADM_county120_xz2.mat')
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GADM_country120_xz2.mat')
+%% 1. 在全球 1/120°×1/30° 栅格上做 PV 选址“适宜性”筛选
+
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GADM_county120_xz2.mat') % 县（county）编号栅格（0 表示无/海洋等）, 形状: (21600, 10800)
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GADM_country120_xz2.mat') % 国家编号栅格, 形状: (21600, 10800)
 Rearth =6371; % km
 for i = 180*120:-1:(0*120+1)
     gridarea120(180*120+1-i,1)=abs(Rearth^2*(sin(((i/120-90)+1/120)*pi/180)-sin((i/120-90)*pi/180))*1/120*pi/180); %km2
@@ -15,9 +54,9 @@ clear gridarea120
 
 % ENERGY 1
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/SR_12to20_day_max.mat'); % 月均最高值
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/SR_12to20_day.mat'); % 月均值
+% load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/SR_12to20_day.mat'); % 月均值 其实并没有用到
 % GEOGRAPHIC DATA 2
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/LC_CN_xz.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/LC_CN_xz.mat'); % land use (%) , 形状: (21600, 10800)
 % land use (%) 1-5 forests ENF/EBF/DNF/DBF/MF; 6 Closed Shrubland
 % 7 Open Shrubland; 8 woody savanna; 9 savanna; 10 grassland; 11 wetland
 % 12 cropland; 13 urban; 14 cropland / vegetation mosaics; 15 snow / ice
@@ -25,9 +64,9 @@ load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/LC_CN_xz.mat'
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/Slope_world.mat');
 % Ground slope (%)
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/T_12to20_max.mat'); % 月均最高值
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/T_12to20.mat'); % 月均值
+% load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/T_12to20.mat'); % 月均值 其实并没有用到
 % Temperature (C degree)
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/nature_reserve_wildlife120_xz.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/nature_reserve_wildlife120_xz.mat'); % , 形状: (21600, 10800)
 
 % suitable land
 suitableland=zeros(21600,10800);
@@ -45,9 +84,9 @@ clear s1
 clear idx1
 clear idx2
 
-clear SR_12to20_day
+% clear SR_12to20_day
 clear Slope_world
-clear T_12to20
+% clear T_12to20
 clear nature_reserve_wildlife120
 clear s1
 clear idx1
@@ -74,6 +113,8 @@ a=xnet11(idx);
 b=ynet11(idx);
 np0 = npoint( a , b );
 clear xnet11
+
+%% 2. 按“国家→县（county）”把适宜格点聚合成候选电站单元（power units / power plants）
 
 GADM_country120_2(:,1:5400) = GADM_country120(:,5401:10800);
 GADM_country120_2(:,5401:10800) = GADM_country120(:,1:5400);
