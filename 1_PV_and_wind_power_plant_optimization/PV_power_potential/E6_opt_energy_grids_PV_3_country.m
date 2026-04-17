@@ -97,7 +97,7 @@ end
 
 OMratio_majorline=0.01;
 OMratio_substation=0.01;
-CO2_C=0.2727;
+CO2_C=0.2727; % C / CO2 由二氧化碳换算为碳的转换系数
 carbonprice=0; % USD2019/tonCO2
 
 powers=zeros(numpowerunit,30);

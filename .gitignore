@@ -3,6 +3,30 @@
 test.ipynb
 ANS/
 Data/GDP_PPP2015_mock.mat
+Data/CF_mean.mat
+Data/CF_mean_max.mat
+Data/CF_offshore_mean1224.mat
+Data/CP_PV_all.mat
+Data/CP_wind_120_all_2.mat
+Data/Carbon_density12030_xz.mat
+Data/DEM_world_xz.mat
+Data/GDP_PPP2015.mat
+Data/P_CN_12to20_year.mat
+Data/SRTM_World2_xz.mat
+Data/SR_12to20_day.mat
+Data/SR_12to20_day_max.mat
+Data/S_offshorewind_1227_xzz_county.mat
+Data/T_12to20.mat
+Data/T_12to20_max.mat
+Data/Wind_speed_100m_mean120.mat
+Data/dist_id_country120_1227_xz_county.mat
+Data/dist_id_pro120_1227_xz_county.mat
+Data/dist_s120_1227_2_xz_county.mat
+Data/powerdemand_monhour2060_ele_0327.mat
+Data/powergenerat_monhour_offshorewind_county2.mat
+Data/powergenerat_monhour_onshorewind_100GW_2_all2.mat
+Data/powergenerat_monhour_pv_100GW_2_all2.mat
+Data/windpower_100m_12to18_day_2.mat
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
