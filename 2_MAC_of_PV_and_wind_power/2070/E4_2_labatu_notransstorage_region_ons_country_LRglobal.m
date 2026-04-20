@@ -14,7 +14,8 @@ CP_mean = mean (CP_PV_ons_off2020,'omitnan');  % MW 2020
 clear CP_PV_ons_off2020
 CP_PV_ons_off2020 = CP_PV_ons_off2020_2;
 
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/powerdemand_monhour2060_ele_1112_2.mat')  %  TWh/h
+% load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/powerdemand_monhour2060_ele_1112_2.mat')  %  TWh/h
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/powerdemand_monhour2060_ele_0327.mat')  %  TWh/h
 p_all2060=sum(powerdemand_monhour2060_ele)'; % 	TWh/year
 clear powerdemand_monhour2060_ele
 
@@ -29,9 +30,9 @@ end
 clear p_all2060
 clear ID_pro
 
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/optpowerunit_PV_100GW_3_2_all2_5%_inilow.mat'); %
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/powerunit_IX_PV_100GW_3_2_all2_5%_inilow.mat'); %
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/powerunit_num_IX_PV_100GW_3_2_all2_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/optpowerunit_PV_100GW_3_2_all2_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/powerunit_IX_PV_100GW_3_2_all2_5%_inilow.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/powerunit_num_IX_PV_100GW_3_2_all2_5%_inilow.mat'); %
 optpowerunit_PV(:,35) = 1;
 optpowerunit_PV(:,40) = powerunit_IX_PV; % 电厂编号
 
@@ -42,13 +43,13 @@ optpowerunit_onshorewind(:,35) = 2;
 optpowerunit_onshorewind(:,40) = powerunit_IX_onshorewind; % 电厂编号
 
 
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore wind_power potential/ANS/optpowerunit_offshorewind_100GW_county_5%.mat'); %
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore wind_power potential/ANS/powerunit_IX_offshorewind_100GW_county_5%.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/optpowerunit_offshorewind_100GW_county_5%.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/powerunit_IX_offshorewind_100GW_county_5%.mat'); %
 % load('H:/world/code/数据处理/unitid_lcoe_offshorewind1227_2_xz_100GW_county_5%.mat');
 % % load('H:/world/code/数据处理/unitid_lcoe_offshorewind1227_2_xz_100GW_county_5%.mat');
 % unitid_lcoe_offshorewind = unitid_lcoe;
 % clear unitid_lcoe
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore wind_power potential/ANS/off_pro_IX_100GW_county_5%.mat'); %
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/off_pro_IX_100GW_county_5%.mat'); %
 % 1.power plant ID;2 country;3 pro;4 county
 
 % clear off_pro_IX

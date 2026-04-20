@@ -88,7 +88,7 @@ clear position_xy
 
 %%
 
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/powerunit_w_pv_county.dat','-mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/powerunit_w_pv_county.dat','-mat');
 powerunit = powerunit_w;
 clear powerunit_w
 % load('H:/world/code/index_mineral_pv_county0811.mat') % 按照成本排序后保留的PV电厂原始序号
@@ -158,5 +158,5 @@ for j=1:(id+i)
     lines(j,9)=floor(GADM_county120(lines(j,1),lines(j,2)));
     lines(j,10)=GADM_pro120(lines(j,1),lines(j,2));
 end
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power potential/ANS/tranmission_lines_all.dat','lines');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/tranmission_lines_all.dat','lines');
 

@@ -73,12 +73,12 @@ load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/LC_CN_xz.mat'
 % 16 barren; 17 water bodies; 255 unknown
 
 % Transmission of electricity 5
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind\Code\1_PV_and_wind_power_plant_optimization\PV_power_potential/ANS/powerunit_w_pv_county.dat','-mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/powerunit_w_pv_county.dat','-mat');
 powerunit = powerunit_w;
 clear powerunit_w
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind\Code\1_PV_and_wind_power_plant_optimization\PV_power_potential/ANS/unitid_w_pv_county.dat','-mat');
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind\Code\1_PV_and_wind_power_plant_optimization\PV_power_potential/ANS/unitid_all_w_pv_county.dat','-mat'); % 电厂id，电厂范围内所有面积
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind\Code\1_PV_and_wind_power_plant_optimization\PV_power_potential/ANS/tranmission_lines_all.dat','-mat'); % lines
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/unitid_w_pv_county.dat','-mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/unitid_all_w_pv_county.dat','-mat'); % 电厂id，电厂范围内所有面积
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/tranmission_lines_all.dat','-mat'); % lines
 unitid = unitid_w;
 unitid_all = unitid_all_w;
 clear unitid_w
@@ -491,7 +491,7 @@ end
 
 t=costs;
 costs=t(1:id,:); % delete unused data
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind\Code\1_PV_and_wind_power_plant_optimization\PV_power_potential/ANS/costunits01_2_all2.dat','costs','-v7.3');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/costunits01_2_all2.dat','costs','-v7.3');
 % save('F:\wyj\SR_12to18_day_power.dat','SR2','-v7.3');
 % save('F:\wyj\2costunits01.dat','costs','-v7.3');
 % save('F:\wyj\2SR_12to18_day_power.dat','SR2','-v7.3');

@@ -16,9 +16,9 @@ for i = 1:1:7
 end
 
 %% 2) 读取国家/省映射与 GDP 栅格，聚合各国需求
-% load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GDP_PPP2015.mat'); % 2015年PPP GDP栅格
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GDP_PPP2015_mock.mat'); % 2015年PPP GDP栅格 Mock 数据，全部为 1，用于测试脚本运行
-disp('这里加载的是 GDP_PPP2015_mock.mat，里面的 GDP_PPP2015 栅格数据全部为 1，用于测试脚本运行。请确认后续计算结果是否符合预期。');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GDP_PPP2015.mat'); % 2015年PPP GDP栅格
+% load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GDP_PPP2015_mock.mat'); % 2015年PPP GDP栅格 Mock 数据，全部为 1，用于测试脚本运行
+% disp('这里加载的是 GDP_PPP2015_mock.mat，里面的 GDP_PPP2015 栅格数据全部为 1，用于测试脚本运行。请确认后续计算结果是否符合预期。');
 
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/ID_pro3.mat')  % 形状: (3384, 4) % 1.FID; 2.FIRST_ID_0; 3.country ID; 4.FIRST_ID_1
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GADM_pro120_xz.mat')  % 形状: (21600, 10800) % 全球 1/120°×1/30° 栅格上的省级（pro）编号栅格（0–3638）

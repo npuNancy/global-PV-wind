@@ -61,7 +61,7 @@ load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/LC_CN_xz.mat'
 % 7 Open Shrubland; 8 woody savanna; 9 savanna; 10 grassland; 11 wetland
 % 12 cropland; 13 urban; 14 cropland / vegetation mosaics; 15 snow / ice
 % 16 barren; 17 water bodies; 255 unknown
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/Slope_world.mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/Slope_world.mat'); % 坡度（%），形状: (21600, 10800)
 % Ground slope (%)
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/T_12to20_max.mat'); % 月均最高值
 % load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/T_12to20.mat'); % 月均值 其实并没有用到
