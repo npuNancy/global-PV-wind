@@ -27,6 +27,8 @@ Data/powergenerat_monhour_offshorewind_county2.mat
 Data/powergenerat_monhour_onshorewind_100GW_2_all2.mat
 Data/powergenerat_monhour_pv_100GW_2_all2.mat
 Data/windpower_100m_12to18_day_2.mat
+Data/Slope_world.mat
+Data/Slope_world.tif
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
