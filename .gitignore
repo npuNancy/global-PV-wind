@@ -2,6 +2,7 @@
 .claude
 test.ipynb
 ANS/
+Data/AR6
 Data/GDP_PPP2015_mock.mat
 Data/CF_mean.mat
 Data/CF_mean_max.mat
