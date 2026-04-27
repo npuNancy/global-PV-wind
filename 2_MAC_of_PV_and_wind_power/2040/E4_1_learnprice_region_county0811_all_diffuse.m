@@ -442,7 +442,7 @@ for time = 1:1:10
         clear costmin1
         clear penemax1
         clear penemin1
-        country
+        % country
     end
 
     %%

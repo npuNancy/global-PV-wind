@@ -212,7 +212,7 @@ for i = 1:77
             distance_CN(i,1) = distance(position_c(i,1),a,position_c(i,3),b)/180*pi*6371; % 单位：千米
         end
     end
-    i
+    % i
 end
 clear position_c
 
@@ -233,7 +233,7 @@ for i = 1:192
     P2019_others_pro(ind,1) = sum(powerdemand_monhour2070_ele288(:,ind))./sum(sum(powerdemand_monhour2070_ele288(:,ind)))*P2019_others(i,1);
     clear m
     clear n
-    i
+    % i
 end
 powerdemand_pro2060_ele = sum(powerdemand_monhour2070_ele288)'/288*8760;
 
@@ -241,7 +241,7 @@ P2019_others_pro(find(isnan(P2019_others_pro)==1))=0;
 
 for i = 1:192
     powerdemand_monhour(:,i) = powerdemand_monhour2060_ele288_country(:,i)-P2019_others(i,1)/8760;
-    i
+    % i
 end
 powerdemand_monhour(powerdemand_monhour<0)=0;
 
@@ -1460,7 +1460,7 @@ for i = 1:1:numpowerunit
     utilize_ratio2060_UHV_storage(i,1) = sum(P_country2(:,i))./sum(powergenerat_monhour_plant(:,i));
     utilize_ratio2060_UHV_storage_reg(i,1) = sum(P_region2(:,i))./sum(powergenerat_monhour_plant(:,i));
     utilize_ratio2060_UHV_storage_inter(i,1) = sum(P_world(:,i))./sum(powergenerat_monhour_plant(:,i));
-    i
+    % i
 end
 toc
 storage_max_plant_UHV_storage = max(storage_UHV_storage)'; % TWh/h

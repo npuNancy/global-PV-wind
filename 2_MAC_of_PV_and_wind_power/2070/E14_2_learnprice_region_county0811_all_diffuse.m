@@ -70,7 +70,7 @@ for country =  1:1:192
     a(country,1) = sum(optpowerunit_PV(id_m_pv,1));
     a(country,2) = sum(optpowerunit_onshorewind(id_m_ons,1));
     a(country,3) = sum(optpowerunit_offshorewind(id_m_off,1));
-    country
+    % country
 end
 Ph_country = sum(a,2);
 % save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/Ph_country_8_2070.mat','Ph_country'); % TWh/year
@@ -431,7 +431,7 @@ for time = 1:1:10
         clear costmin1
         clear penemax1
         clear penemin1
-        country
+        % country
     end
 
     %%

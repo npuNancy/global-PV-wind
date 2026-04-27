@@ -25,7 +25,7 @@ for i = 1:1:192
     FID_pro = unique(ID_pro(m,1));
     p_all2060_country(i,1) =sum(p_all2060(FID_pro+1,1));
     clear FID_pro
-    i
+    % i
 end
 clear p_all2060
 clear ID_pro
@@ -70,7 +70,7 @@ for country =  1:1:192
     a(country,1) = sum(optpowerunit_PV(id_m_pv,1));
     a(country,2) = sum(optpowerunit_onshorewind(id_m_ons,1));
     a(country,3) = sum(optpowerunit_offshorewind(id_m_off,1));
-    country
+    % country
 end
 Ph_country = sum(a,2);
 % save('H:/world/code/optimized_Time/Ph_country.mat','Ph_country'); % TWh/year
@@ -543,7 +543,7 @@ for country = 1:1:192
         clear costmin1
         clear penemax1
         clear penemin1
-        country
+        % country
     end
 
 end

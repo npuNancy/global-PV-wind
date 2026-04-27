@@ -23,7 +23,7 @@ for i = 1:1:192
     FID_pro = unique(ID_pro(m,1));
     p_all2060_country(i,1) =sum(p_all2060(FID_pro+1,1));
     clear FID_pro
-    i
+    % i
 end
 clear p_all2060
 clear ID_pro

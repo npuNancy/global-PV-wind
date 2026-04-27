@@ -17,7 +17,7 @@ for i = 1:size(pro_id,1)
     [m,n]=find(GADM_pro120==pro_id(i));
     area_pro(pro_id(i)+1,1) = sum(sum(gridarea(sub2ind(size(gridarea), m, n))));
     % ID=pro_id(i)的省份的面积
-    i
+    % i
 end
 
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/mineral_production2021.mat');  %  thousand metric tons/year
@@ -37,7 +37,7 @@ for i = 1:1:192
     r_area_pro(ID_pro(m,1)+1) = area_pro(ID_pro(m,1)+1)./ area_cou(i,1);
     mineral_production_pro(ID_pro(m,1)+1,:) = r_area_pro(ID_pro(m,1)+1,1).*(mineral_production2021(i,:));
     mineral_reserve_pro(ID_pro(m,1)+1,:) = r_area_pro(ID_pro(m,1)+1,1).*(mineral_reserve2021(i,:));
-    i
+    % i
 end
 mineral_production_pro(:,7) = 10^10;
 mineral_reserve_pro(:,7) = 10^10;

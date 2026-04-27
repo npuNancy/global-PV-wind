@@ -213,7 +213,7 @@ for i = 1:77
             distance_CN(i,1) = distance(position_c(i,1),a,position_c(i,3),b)/180*pi*6371; % 单位：千米
         end
     end
-    i
+    % i
 end
 clear position_c
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/distance_CN_8_2070_nointerUHV.mat','distance_CN') % km
@@ -233,7 +233,7 @@ for i = 1:192
     P2019_others_pro(ind,1) = sum(powerdemand_monhour2070_ele288(:,ind))./sum(sum(powerdemand_monhour2070_ele288(:,ind)))*P2019_others(i,1);
     clear m
     clear n
-    i
+    % i
 end
 powerdemand_pro2060_ele = sum(powerdemand_monhour2070_ele288)'/288*8760;
 
@@ -241,7 +241,7 @@ P2019_others_pro(find(isnan(P2019_others_pro)==1))=0;
 
 for i = 1:192
     powerdemand_monhour(:,i) = powerdemand_monhour2070_ele288_country(:,i)-P2019_others(i,1)/8760;
-    i
+    % i
 end
 powerdemand_monhour(powerdemand_monhour<0)=0;
 
@@ -1339,7 +1339,7 @@ for i = 1:size(distance_UHV_Station,1)
             cost_l_all(i,j) = ccc;
         end
     end
-    i
+    % i
 end
 % CN
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/tranmission_lines.dat','-mat')
@@ -1438,7 +1438,7 @@ for n = 1:1:nnnn+1
         end
         %         i
     end
-    n
+    % n
 end
 cost_trans_IX(numpowerunit+1:end)=[];
 cost_trans_IX(find(isnan(cost_trans_IX)==1))=0;

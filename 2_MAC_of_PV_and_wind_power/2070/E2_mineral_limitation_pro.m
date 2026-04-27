@@ -196,7 +196,7 @@ for country = 1:1:192
             mineral_reserve_cou_all(country,:) = mineral_reserve_cou_all(country,:)- mineral(i,:);; % t/40years
         end
     end
-    country
+    % country
 end
 
 %%
