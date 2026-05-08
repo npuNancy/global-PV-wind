@@ -1,9 +1,11 @@
 tic
+
 clear;
 rmb2us=1/6.8967; % RMB to USD2019
 lifetime_power=25;
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/discount_country.mat')
 discount = discount/100;
+
 discount(35) = 0.05;
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/fossilfuel_emissionfactor.mat')  %kg CO2/kWh
 discount1yr=zeros(192,1);
@@ -19,6 +21,7 @@ OMratio_substation_PV=0.01;
 OMratio_majorline_wind=0.03;
 OMratio_substation_wind=0.03;
 
+
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/tranmission_lines_all.dat','-mat');  % lines_IX
 % Column 15: Distance between two stations
 % assumed ±800kV direct  current power station
@@ -29,6 +32,7 @@ load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_powe
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/powerunit_IX_PV_100GW_3_2_all2_5%_inilow.mat'); %
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/tranmission_lines_IX_100GW_3_2_all2_5%_inilow.mat');  % lines_IX
 lines_IX(size(optpowerunit_PV,1)+1:end,:)=[];
+
 lines_IX_PV = lines_IX;
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/powerunit_num_IX_PV_100GW_3_2_all2_5%_inilow.mat'); %
 optpowerunit_PV(:,35) = 1;
@@ -41,6 +45,7 @@ load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_powe
 lines_IX(size(optpowerunit_onshorewind,1)+1:end,:)=[];
 lines_IX_onshorewind = lines_IX;
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS/powerunit_num_IX_onshorewind_100GW_3_2_all_5%_inilow.mat'); %
+
 optpowerunit_onshorewind(:,35) = 2;
 optpowerunit_onshorewind(:,40) = powerunit_IX_onshorewind;
 
@@ -57,12 +62,14 @@ clear unitid_lcoe
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS/off_pro_IX_100GW_county_5%.mat'); %
 
 
+
 % unitid_lcoe_offshorewind = unitid_lcoe;
 optpowerunit_offshorewind(:,20)=optpowerunit_offshorewind(:,8);
 optpowerunit_offshorewind(:,30)=optpowerunit_offshorewind(:,3)/1000; %MW
 optpowerunit_offshorewind(:,35) = 3;
 optpowerunit_offshorewind(:,40) = powerunit_IX_offshorewind; % 电厂编号
 clear powerunit_IX_offshorewind
+
 
 %%
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/REG_plant_pv_all.mat')  % 各电厂所在的国家，REG的ID(1-4)，UHV Station的ID
@@ -77,20 +84,24 @@ end
 for i = 1:size(optpowerunit_offshorewind,1)
     optpowerunit_offshorewind(i,41:43) = REG_plant_off(optpowerunit_offshorewind(i,40),1:3);
 end
+
 % 各电厂所在的国家，REG的ID(1-4)，如果该国家没有UHV staton，则赋值为-1
 
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS/Country_ID_withUHV.mat')  % 有UHV Sation所在的国家ID
 Country_ID_withUHV2 = zeros(192,1);
 Country_ID_withUHV2(floor(Country_ID_withUHV),1)=1;
 clear Country_ID_withUHV
+
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/UHV_Station_country_all.mat')
 % 1Substation; 2行；3列；4国家ID;
 % 5region ID; 6pro ID(0-3638); 7该序号所分配的power demand (2060年电气化后全部需电量，TWh/year); 8REG(1-4)
+
 
 %% 根据mineral计算的太阳能和风能在40年内最多建厂数目
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/index_mineral_pv_time2_county0811_all_cou_5%_LRglobal_inilow_pro.mat') % 按照成本排序&考虑建厂时间后保留的PV电厂原始序号
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/index_mineral_ons_time2_county0811_all_cou_5%_LRglobal_inilow_pro.mat') % 按照成本排序&考虑建厂时间后保留的onshorewind电厂原始序号
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/index_mineral_off_time2_county0811_all_cou_5%_LRglobal_inilow_pro.mat') % 按照成本排序&考虑建厂时间后保留的offshorewind电厂原始序号
+
 
 [is,pos]=ismember(index_mineral_pv_time2,optpowerunit_PV(:,40));
 % is是与B大小一致的向量，如果在A中为1，不在为0
@@ -142,6 +153,7 @@ clear off_pro_IX2
 clear powerunit_num_IX_offshorewind2
 clear lines_IX_offshorewind2
 
+
 %%
 optpowerunit = [optpowerunit_PV;optpowerunit_onshorewind;optpowerunit_offshorewind];
 clear optpowerunit_PV
@@ -159,6 +171,7 @@ clear powerunit_num_IX_PV
 clear powerunit_num_IX_onshorewind
 clear powerunit_num_IX_offshorewind
 [B,IX]=sort(optpowerunit(:,20),1);
+
 numpowerunit = size(optpowerunit,1);
 % for i=1:numpowerunit
 %     i2=IX(i);
@@ -181,8 +194,10 @@ num_lines = size(lines,1);
 clear lines
 clear lines_IX_IX
 
+
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GADM_pro120_xz.mat')
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/pro_CN_reg.mat') % 第一列是pro ID，第二列是对应中国国内的region ID (1-7)
+
 % [m,n]=find(line_IX_all(num_lines+1:end,11)==35);
 % line_IX_all_cn = line_IX_all(num_lines+m,:);
 %
@@ -202,20 +217,30 @@ load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/pro_CN_reg.ma
 % [m,n]=find(line_IX_all(num_lines+1:end,11)==35);
 % optpowerunit_IX_cn = optpowerunit_IX(m,:);
 
+%  Lines 208-215 (原 208-211)：恢复了 isempty 检查。
+%  当 pro_CN_reg 中找不到对应省份 ID 时，find 返回空，pro_CN_reg(mm1,2) 变成 0-by-1，赋给 1-by-1 的 line_IX_all(j,13/14) 就会报错。
+%  这与注释掉的原始代码（lines 189-201）逻辑一致。
+
 for j=1:size(line_IX_all,1)
     if line_IX_all(j,11)==35
         line_IX_all(j,12)=GADM_pro120(line_IX_all(j,3),line_IX_all(j,4)); % 终点pro
         [mm1,nn1]=find(pro_CN_reg(:,1)==min(line_IX_all(j,10),3018));
-        line_IX_all(j,13)=pro_CN_reg(mm1,2); % 起点region(1-4,1-7)
+        if ~isempty(mm1)
+            line_IX_all(j,13)=pro_CN_reg(mm1,2); % 起点region(1-4,1-7)
+        end
         [mm1,nn1]=find(pro_CN_reg(:,1)==line_IX_all(j,12));
-        line_IX_all(j,14)=pro_CN_reg(mm1,2); % 终点region(1-4,1-7)
+        if ~isempty(mm1)
+            line_IX_all(j,14)=pro_CN_reg(mm1,2); % 终点region(1-4,1-7)
+        end
     end
 end
+
 
 position_c(:,1) = 90-line_IX_all(:,1)/120+1/240; % conversion of 行 to lat
 position_c(:,2) = line_IX_all(:,2)/30-180-1/60; % conversion of 列 to lon
 position_c(:,3) = 90-line_IX_all(:,3)/120+1/240; % conversion of 行 to lat
 position_c(:,4) = line_IX_all(:,4)/30-180-1/60; % conversion of 列 to lon
+
 for i = 1:77
     if abs(position_c(i,2)-position_c(i,4))<=180
         distance_CN(i,1) = distance(position_c(i,1),position_c(i,2),position_c(i,3),position_c(i,4))/180*pi*6371; % 单位：千米
@@ -234,6 +259,7 @@ for i = 1:77
     end
     % i
 end
+
 clear position_c
 
 %%
@@ -242,6 +268,7 @@ clear position_c
 % 1.Biomass; 2.Geothermal; 3.Hydro; 4.Nuclear; 5.Ocean; 6.CSP
 P2019_others = zeros(192,6);
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/powerdemand_monhour2070_ele288_1112_2_max.mat')  % 288*34 % TWh/h 电气化后
+
 powerdemand_monhour2070_ele288 = powerdemand_monhour2070_ele288;
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/ID_pro3.mat') % FID 	FIRST_ID_0  ID_country120_0214	FIRST_ID_1
 powerdemand_monhour2070_ele288_country = zeros(288,192);
@@ -258,6 +285,7 @@ for i = 1:192
 end
 powerdemand_pro2060_ele = sum(powerdemand_monhour2070_ele288)'/288*8760;
 
+
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/powerdemand_monhour2070_ele288_country.mat','powerdemand_monhour2070_ele288_country')  %  % TWh/h
 
 P2019_others_pro(find(isnan(P2019_others_pro)==1))=0;
@@ -268,9 +296,11 @@ for i = 1:192
 end
 powerdemand_monhour(powerdemand_monhour<0)=0;
 
+
 %
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/powerdemand_monhour2070_REG0811_2_1112_others0_max.mat')  % 288*size(distance_UHV_Station,1), TWh/h，去除其他清洁能源需电量（2020年实际发电量）
 powerdemand_monhour2070_REG = powerdemand_monhour2070_REG;
+
 
 %
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/region_ID_new0811.mat'); %
@@ -283,17 +313,20 @@ end
 sum(powerdemand_monhour_region)'/288*8760
 sum(asfg)'/288*8760
 
+
 [m,n]=find(Country_ID_withUHV2~=0);
 powerdemand_monhour_world = sum(powerdemand_monhour(:,m),2); % TWh/h
 %% 以UTC时间计算
 % 单位需要验证
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/powergenerat_monhour_pv_100GW_2_all2.mat')  % 288*3639 % TWh/h
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/powergenerat_monhour_onshorewind_100GW_2_all2.mat')  % 288*3639 % TWh/h
+
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/powergenerat_monhour_offshorewind_county2.mat')  % 288*3639 %  TWh/h
 
 powergenerat_monhour_pv(find(isnan(powergenerat_monhour_pv)==1)) = 0;
 powergenerat_monhour_onshorewind(find(isnan(powergenerat_monhour_onshorewind)==1)) = 0;
 powergenerat_monhour_offshorewind(find(isnan(powergenerat_monhour_offshorewind)==1)) = 0;
+
 
 Ph_pv_spring = sum(powergenerat_monhour_pv(24*2+1:24*5,:),2);
 Ph_pv_summer = sum(powergenerat_monhour_pv(24*5+1:24*8,:),2);
@@ -343,6 +376,7 @@ Ph_offshorewind_season(49:24*3,1) = Ph_offshorewind_atumn(1:24,1) + Ph_offshorew
 Ph_offshorewind_season(24*3+1:24*4,1) = Ph_offshorewind_winnter(1:24,1) + Ph_offshorewind_winnter(25:24*2,1) + Ph_offshorewind_winnter(49:24*3,1);
 Ph_offshorewind_season = Ph_offshorewind_season/3;
 
+
 Ph_season = Ph_pv_season + Ph_onshorewind_season + Ph_offshorewind_season; % TWh/h
 %%
 optpowerunit_IX_IX = optpowerunit_IX;
@@ -371,11 +405,13 @@ ef4 = 1; % power loss rate during UHV transportation between countries
 
 tic
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/region_connect0811.mat')  % 1 起点；2 终点。
+
 region_connect = region_connect0811;
 clear region_connect0811
 % load('H:\world\code\utilize_ratio2060_UHV_storage_inter_county_all.mat')
 % optpowerunit_IX_IX(:,1)=optpowerunit_IX_IX(:,1).*utilize_ratio2060_UHV_storage_inter;
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/distance_UHV_Station_all.mat')  % 千米
+
 reg=11;
 linescapacity=zeros(numlines,1); % capacity of electricity transmissions
 linescapacity_plant=zeros(numlines,size(distance_UHV_Station,1));
@@ -392,6 +428,7 @@ etrans_cou1=zeros(192,192); % nenux of electricity transmissions: etrans(r1,r2) 
 etrans_cou_type1=zeros(192,192,3); %
 etrans_REG1=zeros(size(distance_UHV_Station,1)+1,size(distance_UHV_Station,1)); % nenux of electricity transmissions: etrans(r1,r2) is from r1 to r2
 etrans_REG_type1=zeros(size(distance_UHV_Station,1)+1,size(distance_UHV_Station,1),3); % nenux of electricity transmissions: etrans(r1,r2) is from r1 to r2
+
 
 powergenerat_monhour = zeros(288,numpowerunit);
 
@@ -416,8 +453,10 @@ e0_cou = zeros(192,1);
 id_REG = zeros(size(UHV_Station_country,1),289);
 id_cou = zeros(192,289);
 nnnn = 0;
+
 for i = 1: 1:numpowerunit
     i2=i;
+    if rem(i,500)==0, 
     type(i,1) = optpowerunit_IX_IX(i2,35);
     cy=line_IX_all(numlines+i2,9); % county of power unit
     country=line_IX_all(numlines+i2,11); % country of power
@@ -631,10 +670,12 @@ for i = 1: 1:numpowerunit
             end
         end
     end
+    
 
 
     if country2==-1 % 没有UHV station
         [m,n]=find(UHV_Station_country(:,4)==country);
+    if isempty(m), 
         REG = UHV_Station_country(m,1);
         for zz = 1:288
             %         if P_country(zz,country) < powerdemand_monhour(zz,country)  && sum(sum(P_country(:,country))) < sum(sum(powerdemand_monhour(:,country)))% zz时pro省有效电量<zz时pro省需电量
@@ -716,17 +757,21 @@ for i = 1: 1:numpowerunit
             end
         end
     end
+    
 
     %     i
 end
+
 1
 % domestic UHV
 nnnn = 0;
+
 for i = 1:1:numpowerunit
     if rem(i,1000)==1 && floor(i/1000)~=0
         nnnn = floor(i/1000);
     end
     i2=i;
+    if rem(i,500)==0, 
     type(i,1) = optpowerunit_IX_IX(i2,35);
     cy=line_IX_all(numlines+i2,9); % county of power unit
     country=line_IX_all(numlines+i2,11); % country of power
@@ -827,6 +872,7 @@ for i = 1:1:numpowerunit
             end
         end
     end
+    
 
     if country2==35
         REG2_2 = [];
@@ -965,18 +1011,22 @@ for i = 1:1:numpowerunit
         end
 
     end
+    
 
 
     %     i
 end
+
 2
 % domestic storage
 nnnn = 0;
+
 for i = 1: 1:numpowerunit
     if rem(i,1000)==1 && floor(i/1000)~=0
         nnnn = floor(i/1000);
     end
     i2=i;
+    if rem(i,500)==0, 
     type(i,1) = optpowerunit_IX_IX(i2,35);
     cy=line_IX_all(numlines+i2,9); % county of power unit
     country=line_IX_all(numlines+i2,11); % country of power
@@ -1061,6 +1111,7 @@ for i = 1: 1:numpowerunit
             end
         end
     end
+    
 
     if country2==35
         REG2_2 = [];
@@ -1191,16 +1242,20 @@ for i = 1: 1:numpowerunit
         end
 
     end
+    
     %     i
 end
+
 3
 
 nnnn = 0;
+
 for i = 1:1:numpowerunit
     if rem(i,1000)==1 && floor(i/1000)~=0
         nnnn = floor(i/1000);
     end
 
+    if rem(i,500)==0, 
     i2=i;
     type(i,1) = optpowerunit_IX_IX(i2,35);
     cy=line_IX_all(numlines+i2,9); % county of power unit
@@ -1478,6 +1533,7 @@ for i = 1:1:numpowerunit
             end
         end
     end
+    
 
 
     utilize_ratio2060(i,1) = sum(P_REG1(:,i))./sum(powergenerat_monhour_plant(:,i));
@@ -1487,7 +1543,9 @@ for i = 1:1:numpowerunit
     utilize_ratio2060_UHV_storage_inter(i,1) = sum(P_world(:,i))./sum(powergenerat_monhour_plant(:,i));
     % i
 end
+
 toc
+
 
 
 storage_max_plant_UHV_storage = max(storage_UHV_storage)'; % TWh/h
