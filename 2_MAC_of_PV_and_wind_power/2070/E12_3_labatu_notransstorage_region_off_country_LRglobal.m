@@ -25,7 +25,7 @@ CP_PV_ons_off2020 = CP_PV_ons_off2020_2;
 % p_all2060=sum(powerdemand_monhour2060_eleoil)'; % 	TWh/year
 % clear powerdemand_monhour2060_eleoil
 % load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/powerdemand_monhour2060_ele_xz2.mat')  %  TWh/h
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/powerdemand_monhour2060_ele_0327.mat')  %  TWh/h
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/powerdemand_monhour2060_ele_0327.mat')  %  TWh/h
 % load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/powerdemand_monhour2060_ele_1112_2.mat')  %  TWh/h
 p_all2060=sum(powerdemand_monhour2060_ele)'; % 	TWh/year
 clear powerdemand_monhour2060_ele
