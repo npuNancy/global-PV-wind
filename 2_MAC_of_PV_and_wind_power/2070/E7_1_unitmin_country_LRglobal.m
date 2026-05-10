@@ -156,3 +156,21 @@ clear powerunit_country_IX
 clear IX
 unitmin = optpowerunit_IX(:,41);
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/unitmin_global_IX_county0811_all_cou_5%_LRglobal_inilow_pro_8_2070.mat','unitmin');
+
+
+% row/col -> lat/lon
+% lines_IX_IX(:,1:2) 是场站接入线起点坐标，通常对应场站位置
+lat = 90 - lines_IX_IX(:,1) / 120 + 1/240;
+lon = lines_IX_IX(:,2) / 30 - 180 - 1/60;
+
+plant_table_2070 = [
+    lat, ...                         % 1. lat
+    lon, ...                         % 2. lon
+    optpowerunit_IX(:,30) / 1000, ...% 3. GW
+    optpowerunit_IX(:,20), ...       % 4. $/kWh
+    optpowerunit_IX(:,41), ...       % 5. period
+    optpowerunit_IX(:,35) ...        % 6. type
+];
+
+% 1.lat; 2. lon; 3.GW; 4.$/kWh; 5.period(2021-2070年，5年为一个阶段，即1为2021-2025,10为2066-2070); 6.type(1.pv; 2.onshore; 3.offshore)
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/ANS/plant_table_2070_lat_lon_GW_LCOE_period_type.mat', 'plant_table_2070');
