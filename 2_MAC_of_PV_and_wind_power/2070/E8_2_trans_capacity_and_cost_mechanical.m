@@ -182,15 +182,23 @@ clear lines_IX_IX
 
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/GADM_pro120_xz.mat')
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/pro_CN_reg.mat') % 第一列是pro ID，第二列是对应中国国内的region ID (1-7)
+
+disp('计算电厂与变电站之间的距离')
 for j=1:size(line_IX_all,1)
     if line_IX_all(j,11)==35
         line_IX_all(j,12)=GADM_pro120(line_IX_all(j,3),line_IX_all(j,4)); % 终点pro
         [mm1,nn1]=find(pro_CN_reg(:,1)==min(3018,line_IX_all(j,10)));
-        line_IX_all(j,13)=pro_CN_reg(mm1,2); % 起点region(1-4,1-7)
+        if ~isempty(mm1)
+            line_IX_all(j,13)=pro_CN_reg(mm1,2); % 起点region(1-4,1-7)
+        end
         [mm1,nn1]=find(pro_CN_reg(:,1)==line_IX_all(j,12));
-        line_IX_all(j,14)=pro_CN_reg(mm1,2); % 终点region(1-4,1-7)
+        if ~isempty(mm1)
+            line_IX_all(j,14)=pro_CN_reg(mm1,2); % 终点region(1-4,1-7)
+        end
     end
 end
+
+disp('计算电厂与变电站之间的距离,完成')
 
 position_c(:,1) = 90-line_IX_all(:,1)/120+1/240; % conversion of 行 to lat
 position_c(:,2) = line_IX_all(:,2)/30-180-1/60; % conversion of 列 to lon
