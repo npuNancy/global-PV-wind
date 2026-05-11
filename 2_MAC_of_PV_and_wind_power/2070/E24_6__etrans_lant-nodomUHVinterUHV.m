@@ -187,9 +187,13 @@ for j=1:size(line_IX_all,1)
     if line_IX_all(j,11)==35
         line_IX_all(j,12)=GADM_pro120(line_IX_all(j,3),line_IX_all(j,4)); % 终点pro
         [mm1,nn1]=find(pro_CN_reg(:,1)==min(3018,line_IX_all(j,10)));
-        line_IX_all(j,13)=pro_CN_reg(mm1,2); % 起点region(1-4,1-7)
+        if ~isempty(mm1)
+            line_IX_all(j,13)=pro_CN_reg(mm1,2); % 起点region(1-4,1-7)
+        end
         [mm1,nn1]=find(pro_CN_reg(:,1)==line_IX_all(j,12));
-        line_IX_all(j,14)=pro_CN_reg(mm1,2); % 终点region(1-4,1-7)
+        if ~isempty(mm1)
+            line_IX_all(j,14)=pro_CN_reg(mm1,2); % 终点region(1-4,1-7)
+        end
     end
 end
 
