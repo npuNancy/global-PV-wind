@@ -1,0 +1,10 @@
+tic
+clear;
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp245/ANS_ssp245/3power_country_region_county0811_all_country_5%_LRglobal_inilow_pv_pro2070.mat'); % TWh/year
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp245/ANS_ssp245/3unit_PV_region_county0811_all_country_5%_LRglobal_inilow_pv_pro2070.mat');
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp245/ANS_ssp245/learnprice_region_county0811_all_country_5%_LRglobal_inilow_pv_pro2070.mat'); % 10 regions * 6
+
+
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp245/ANS_ssp245/3power_country_region_county0811_all_country_5%_LRglobal_inilow_pv_pro_Cneu.mat','power_country'); % TWh/year
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp245/ANS_ssp245/3unit_PV_region_county0811_all_country_5%_LRglobal_inilow_pv_pro_Cneu.mat','unit_PV_global');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp245/ANS_ssp245/learnprice_region_county0811_all_country_5%_LRglobal_inilow_pv_pro_Cneu.mat','learnprice_region'); % 10 regions * 6
