@@ -1,7 +1,7 @@
 fprintf('>>> 正在运行: auto_run_PV.m\n');
 % auto_run_PV.m — PV 场站选址 + 松弛系数二分搜索 (SSP-585) — 使用加速版 E6
 % 用法: cd 到本文件所在目录, 然后运行:
-%   matlab -batch auto_run_PV &> run_PV.log
+%   matlab -batch auto_run_PV &> auto_run_PV.log
 
 % 是否运行 E1-E5 前置步骤
 % true  = 运行 E1-E5

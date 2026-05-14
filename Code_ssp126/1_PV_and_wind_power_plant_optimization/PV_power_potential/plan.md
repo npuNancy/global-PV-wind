@@ -218,7 +218,7 @@ fprintf('Total = %.0f MW\n', total_installed_capa);
 ### Step 5：完整运行
 
 ```bash
-matlab -batch auto_run_PV &> run_PV.log
+matlab -batch auto_run_PV &> auto_run_PV.log
 ```
 
 ## 7. 校验建议

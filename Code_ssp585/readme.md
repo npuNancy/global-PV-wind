@@ -19,9 +19,9 @@
 运行方式： 先 cd 到对应目录，再执行：
 
 ```sh
-matlab -batch auto_run_PV &> run_PV.log
-matlab -batch auto_run_on &> run_on.log
-matlab -batch auto_run_off &> run_off.log
+matlab -batch auto_run_PV &> auto_run_PV.log
+matlab -batch auto_run_on &> auto_run_on.log
+matlab -batch auto_run_off &> auto_run_off.log
 ```
 
 

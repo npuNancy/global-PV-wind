@@ -20,9 +20,9 @@
 
 
 ```sh
-matlab -batch auto_run_PV &> run_PV.log
-matlab -batch auto_run_on &> run_on.log
-matlab -batch auto_run_off &> run_off.log
+matlab -batch auto_run_PV &> auto_run_PV.log
+matlab -batch auto_run_on &> auto_run_on.log
+matlab -batch auto_run_off &> auto_run_off.log
 ```
 
 关键设计： 二分搜索状态变量使用 global 声明，确保 E6/E5 的 clear; 不会清除循环控制变量。收敛后自动将 tmp/ 结果复制到 ANS_ssp245/。
