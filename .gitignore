@@ -35,6 +35,11 @@ Data/Slope_world.tif
 1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS
 1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS
 
+
+ANS_ssp126/
+ANS_ssp245/
+ANS_ssp585/
+
 china_pv_wind_matlab_lisibo
 
 # Byte-compiled / optimized / DLL files
