@@ -44,6 +44,9 @@ BS_MIN = -1000;
 BS_MAX = 1000;
 BS_GAP = 1e8;
 BS_ITER = 0;
+BS_BEST_GAP = inf;
+BS_BEST_RELAX = NaN;
+BS_BEST_TOTAL = NaN;
 
 fprintf('=== Starting binary search for Offshore Wind (SSP-245) ===\n');
 fprintf('Target capacity: %.0f MW (%.2f GW)\n', BS_TARGET, BS_TARGET/1000);
@@ -62,11 +65,27 @@ while (BS_GAP > 1000) && (BS_MAX - BS_MIN > 0.001)
         BS_MIN = Relax_factor;
     end
     BS_GAP = abs(total_installed_capa - BS_TARGET);
-    fprintf('  Total: %.0f MW, GAP: %.0f MW\n', total_installed_capa, BS_GAP);
+    if BS_GAP < BS_BEST_GAP
+        BS_BEST_GAP = BS_GAP;
+        BS_BEST_RELAX = Relax_factor;
+        BS_BEST_TOTAL = total_installed_capa;
+    end
+    fprintf('  Total: %.0f MW, GAP: %.0f MW, Best GAP: %.0f MW\n', total_installed_capa, BS_GAP, BS_BEST_GAP);
 end
 
 fprintf('=== Binary search converged after %d iterations ===\n', BS_ITER);
-fprintf('Final Relax_factor: %.6f\n', Relax_factor);
+Relax_factor = BS_BEST_RELAX;
+total_installed_capa = BS_BEST_TOTAL;
+fprintf('Best Relax_factor: %.6f\n', Relax_factor);
+fprintf('Best total capacity: %.0f MW, Best GAP: %.0f MW\n', total_installed_capa, BS_BEST_GAP);
+
+% 最终保存前清空 tmp/，避免旧文件混入
+tmp_dir = fullfile(BS_ANS, 'tmp');
+if exist(tmp_dir, 'dir')
+    delete(fullfile(tmp_dir, '*'));
+else
+    mkdir(tmp_dir);
+end
 
 % 最终保存：用收敛后的 Relax_factor 完整生成 tmp/ 结果
 fprintf('=== Running final E5 save with converged Relax_factor ===\n');
