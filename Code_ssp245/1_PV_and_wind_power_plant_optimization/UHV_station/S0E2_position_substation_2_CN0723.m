@@ -20,5 +20,5 @@ save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp245/ANS_ss
 % 1 row； 2 col； 10 pro ID；11 country ID；17 region ID；19 power demand (TWh/year)
 
 % 输出调试信息
-disp('Done')
+disp('Done');
 fprintf('<<< 运行完成: S0E2_position_substation_2_CN0723.m\n');

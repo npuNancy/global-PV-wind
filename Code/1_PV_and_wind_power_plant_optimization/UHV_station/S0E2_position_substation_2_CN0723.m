@@ -19,4 +19,4 @@ save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/ANS/position_
 % 1 row； 2 col； 10 pro ID；11 country ID；17 region ID；19 power demand (TWh/year)
 
 % 输出调试信息
-disp('Done')
+disp('Done');
