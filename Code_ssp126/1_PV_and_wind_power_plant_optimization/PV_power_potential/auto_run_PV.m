@@ -4,21 +4,36 @@ fprintf('>>> 正在运行: auto_run_PV.m\n');
 %   matlab -batch auto_run_PV &> run_PV.log
 global Relax_factor;
 
-% 步骤 1-5 只运行一次（不受 Relax_factor 影响）
+% 是否运行 E1-E5 前置步骤
+% true  = 运行 E1-E5
+% false = 跳过 E1-E5，直接使用已有中间结果
 % 注意: E1 中有 clear global，会销毁所有全局变量，
 %       因此 BS_* 的声明和赋值必须放在 E1-E5 之后
-fprintf('=== Running E1-E5 (prerequisite steps) ===\n');
-fprintf('E1_powerunit_PV_county2');
-run('E1_powerunit_PV_county2.m');
-fprintf('E2_powerunit_pv_all_county');
-run('E2_powerunit_pv_all_county.m');
-fprintf('E3_transmission');
-run('E3_transmission.m');
-fprintf('E4_num_plant');
-run('E4_num_plant.m');
-fprintf('E5_powercost');
-run('E5_powercost.m');
-fprintf('=== E1-E5 completed ===\n');
+run_E1_E5 = false;
+
+if run_E1_E5
+    % 步骤 1-5 只运行一次（不受 Relax_factor 影响）
+    fprintf('=== Running E1-E5 (prerequisite steps) ===\n');
+
+    fprintf('E1_powerunit_PV_county2\n');
+    run('E1_powerunit_PV_county2.m');
+
+    fprintf('E2_powerunit_pv_all_county\n');
+    run('E2_powerunit_pv_all_county.m');
+
+    fprintf('E3_transmission\n');
+    run('E3_transmission.m');
+
+    fprintf('E4_num_plant\n');
+    run('E4_num_plant.m');
+
+    fprintf('E5_powercost\n');
+    run('E5_powercost.m');
+
+    fprintf('=== E1-E5 completed ===\n');
+else
+    fprintf('=== Skipping E1-E5 because run_E1_E5 = false ===\n');
+end
 
 global BS_TARGET BS_MIN BS_MAX BS_GAP BS_ITER BS_ANS;
 
