@@ -97,7 +97,7 @@ end
 % （用 copyfile 或系统命令）
 ```
 
-**文件 5：** `Code_ssp245/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/auto_run_ons.m`
+**文件 5：** `Code_ssp245/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/auto_run_on.m`
 - 结构同上，target_capa = 4047320 MW（4047.32 GW）
 - 前置步骤为 E1-E5，搜索中运行 E6
 
@@ -130,7 +130,7 @@ E6 文件分为两段：
 2. 修改 E6 (Onshore) — 同上
 3. 修改 E5 (Offshore) — 同上
 4. 创建 auto_run_PV.m
-5. 创建 auto_run_ons.m
+5. 创建 auto_run_on.m
 6. 创建 auto_run_off.m
 ```
 
@@ -139,7 +139,7 @@ E6 文件分为两段：
 建议进入 `auto_run_*.m` 所在的目录后, 使用 `matlab -batch` 运行，避免交互式界面：
 ```bash
 matlab -batch "eval(fileread('auto_run_PV.m'))"
-matlab -batch "eval(fileread('auto_run_ons.m'))"
+matlab -batch "eval(fileread('auto_run_on.m'))"
 matlab -batch "eval(fileread('auto_run_off.m'))"
 ```
 
@@ -147,7 +147,7 @@ matlab -batch "eval(fileread('auto_run_off.m'))"
 
 1. 检查修改后的 LCOE 公式是否正确（Relax_factor=0 时应退化为原公式）
 2. 运行 auto_run_PV.m，确认二分搜索收敛，总装机量 ≈ 7,982,290 MW
-3. 运行 auto_run_ons.m，确认总装机量 ≈ 4,047,320 MW
+3. 运行 auto_run_on.m，确认总装机量 ≈ 4,047,320 MW
 4. 运行 auto_run_off.m，确认总装机量 ≈ 404,050 MW
 3. 确认 `ANS_ssp245/` 中的最终输出文件完整（optpowerunit_PV、powerunit_IX_PV 等）
 4. 确认 `tmp/` 中的临时文件不影响下游 MAC 代码读取
