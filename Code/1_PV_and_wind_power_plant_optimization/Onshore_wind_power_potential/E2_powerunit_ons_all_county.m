@@ -65,7 +65,7 @@ for iii = 1:max(max(GADM_country120))
         unitid_cy_w(sub2ind(size(unitid_cy_w), m, n))= unitid_cy_w11(sub2ind(size(unitid_cy_w11), m, n));
         num = num+max(max(unitid_w11));
     end
-    coun
+    % coun
 end
 unitid_cy_w = floor(unitid_cy_w);
 

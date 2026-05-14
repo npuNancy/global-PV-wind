@@ -684,7 +684,7 @@ for coun = 1:1:34 %max(max(GADM_country120))
                             end
                         end
                     end
-                    %     cy
+                    % cy
                 end
             end
             t=powerunit;
@@ -966,7 +966,7 @@ for coun = 35
                 end
             end
         end
-        cy
+        % cy
     end
     t=powerunit;
     powerunit=t(1:id,:); % delete unused data

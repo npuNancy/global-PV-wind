@@ -45,4 +45,5 @@ mineral_reserve_pro(:,7) = 10^10;
 mineral_reserve_pro(:,4) = 10^10;
 
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp245/ANS_ssp245/mineral_production_pro.mat','mineral_production_pro')
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp245/ANS_ssp245/mineral_reserve_pro.mat','mineral_reserve_pro')fprintf('<<< 运行完成: E1_provincial_mineral_distribution.m\n');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp245/ANS_ssp245/mineral_reserve_pro.mat','mineral_reserve_pro')
+fprintf('<<< 运行完成: E1_provincial_mineral_distribution.m\n');

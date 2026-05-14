@@ -59,7 +59,7 @@ for i=[3 5 6 8 9 17 18 25 26 28 32 33]
         costunits_offshorewind(tt,7)= sum(sum(Wind_speed_100m_mean120(sub2ind(size(Wind_speed_100m_mean120), m, n))))/size(m,1); % mean wind speed, m/s
         tt=tt+1;
     end
-    i
+    % i
 end
 save('/data6/lisibo/wind_optimization/energy/ANS_OFFS1/costunits_offshorewind.dat','costunits_offshorewind');
     

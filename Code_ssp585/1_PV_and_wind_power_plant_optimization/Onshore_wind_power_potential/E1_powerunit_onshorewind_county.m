@@ -932,7 +932,7 @@ for coun = 35
                 end
             end
         end
-        cy
+        % cy
     end
     t=powerunit;
     powerunit=t(1:id,:); % delete unused data

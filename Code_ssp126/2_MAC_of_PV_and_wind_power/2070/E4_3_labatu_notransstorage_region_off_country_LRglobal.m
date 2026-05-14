@@ -564,5 +564,5 @@ save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/ANS_ss
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/ANS_ssp126/learnprice_region_county0811_all_country_5%_LRglobal_inilow_off_pro2070.mat','learnprice_region'); % 10 regions * 6
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/ANS_ssp126/cost_all2020_cou_off_pro2070.mat','cost_all2020_cou');
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/ANS_ssp126/cost_ave_cou_off_pro2070.mat','cost_ave_cou'); % 10 regions * 6
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/ANS_ssp126/costmin_cou_off_pro2070mat','costmin_cou'); %
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/ANS_ssp126/costmin_cou_off_pro2070.mat','costmin_cou'); %
 fprintf('<<< 运行完成: E4_3_labatu_notransstorage_region_off_country_LRglobal.m\n');

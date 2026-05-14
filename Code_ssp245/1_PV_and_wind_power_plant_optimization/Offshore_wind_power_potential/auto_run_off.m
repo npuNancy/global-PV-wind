@@ -28,7 +28,7 @@ if run_E1_E4
 
     fprintf('=== E1-E4 completed ===\n');
 else
-    fprintf('=== Skipping E1-E4 because run_E1_E4 = false ===\n');
+    fprintf('=== Skipping E1-E4 because run_E1_E4 = true ===\n');
 end
 
 BS_TARGET = 404050;  % 404.05 GW in MW

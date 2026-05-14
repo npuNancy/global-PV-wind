@@ -26,7 +26,7 @@ for i = 1:21600
     for j = 1:10800
         land_sink(i,j*4-3:j*4)=carbonsink12030(i,j);
     end
-    i
+    % i
 end
 clear carbonsink12030
 
@@ -104,7 +104,7 @@ for coun = 1:size(bb1,1)
             nnp = nnp+1;
         end
     end
-    coun
+    % coun
 end
 clear land_sink_2
 clear Wind_speed_100m_mean120

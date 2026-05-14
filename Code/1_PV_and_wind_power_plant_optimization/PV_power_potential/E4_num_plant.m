@@ -104,7 +104,7 @@ for i = 1:size(mmm,1)
                 n12 = n12+1;
             end
         end
-        i
+        % i
     end
 
     if mmm(i)==35
@@ -140,7 +140,7 @@ for i = 1:size(mmm,1)
                 n12 = n12+1;
             end
         end
-        i
+        % i
     end
 end
 

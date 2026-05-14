@@ -32,7 +32,7 @@ for i = 1:100
     for j = 1:104
         SO2_mean120(i*60-59:i*60,j*75-74:j*75)=SO2_mean(i,j);
     end
-    i
+    % i
 end
 
 

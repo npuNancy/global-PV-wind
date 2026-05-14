@@ -332,7 +332,7 @@ for i=1:numpowerunit
             end
         end
     end
-     i
+     % i
     eee_reg_plant(:,i) = e0(:,4); % electricity used by reg 3 TWh / year
 end
 

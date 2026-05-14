@@ -119,7 +119,7 @@ for i = 1:size(mmm,1)
             position_c(n11,7) = dom; % 象限编号
             n11 = n11+1;
         end
-        i
+        % i
     end
 
     % 中国：不做 4 象限，直接使用 7 个国内分区
@@ -198,7 +198,7 @@ for i = 1:size(position_c,1)
             end
         end
     end
-    i
+    % i
 end
 
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/ANS/distance_UHV_Station_all.mat', 'distance_UHV_Station', '-v7.3')

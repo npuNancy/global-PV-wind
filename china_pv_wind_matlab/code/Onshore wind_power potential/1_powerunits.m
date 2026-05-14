@@ -282,7 +282,7 @@ for cy=1:2373
             end
         end
     end
-    cy
+    % cy
 end
 
 t=powerunit;

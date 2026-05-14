@@ -24,7 +24,7 @@ for i = 1:40*30
         dist_offshore120(i*4-3:i*4,j*4-3:j*4)=dist_offshore(i,j); % km
         pro_offshore120(i*4-3:i*4,j*4-3:j*4)=pro_offshore(i,j);
     end
-    i
+    % i
 end
 
 C0 = 2000/1000; % $/W

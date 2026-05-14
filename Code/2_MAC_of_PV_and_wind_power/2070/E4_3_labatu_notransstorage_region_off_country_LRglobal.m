@@ -563,4 +563,4 @@ save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/ANS/3unit_off
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/ANS/learnprice_region_county0811_all_country_5%_LRglobal_inilow_off_pro2070.mat','learnprice_region'); % 10 regions * 6
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/ANS/cost_all2020_cou_off_pro2070.mat','cost_all2020_cou');
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/ANS/cost_ave_cou_off_pro2070.mat','cost_ave_cou'); % 10 regions * 6
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/ANS/costmin_cou_off_pro2070mat','costmin_cou'); %
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code/ANS/costmin_cou_off_pro2070.mat','costmin_cou'); %
