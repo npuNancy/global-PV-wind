@@ -35,7 +35,7 @@ else
     fprintf('=== Skipping E1-E5 because run_E1_E5 = false ===\n');
 end
 
-global BS_TARGET BS_MIN BS_MAX BS_GAP BS_ITER BS_ANS;
+global BS_TARGET BS_MIN BS_MAX BS_GAP BS_ITER BS_ANS Relax_factor;
 
 BS_TARGET = 2741063;  % 2741.063300133798 GW in MW
 BS_ANS = '/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp585';
@@ -60,6 +60,9 @@ while (BS_GAP > 1000) && (BS_MAX - BS_MIN > 0.001)
     fprintf('Iter %d: Relax_factor = %.6f\n', BS_ITER, Relax_factor);
 
     run('E6_opt_energy_grids_Onshorewind.m');
+
+    % E6 中的 clear 会清除当前工作区的全局变量引用，需要重新声明
+    global BS_TARGET BS_MIN BS_MAX BS_GAP BS_ITER BS_ANS Relax_factor;
 
     total_installed_capa = sum(optpowerunit_onshorewind(:,30));
 
