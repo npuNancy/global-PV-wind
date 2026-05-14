@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E13_2_learnprice_region_county0811_all_nodiffuse.m\n');
 tic
 clear;
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/Country_classify.mat')
@@ -414,3 +415,4 @@ for time = 1:1:10
     filename = strcat('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/ANS_ssp126/learnprice_region_county0811_all_2_pro',num2str(time+1),'2_8_2070.mat');
     save(filename, 'learnprice_region','-v7.3');
 end
+fprintf('<<< 运行完成: E13_2_learnprice_region_county0811_all_nodiffuse.m\n');

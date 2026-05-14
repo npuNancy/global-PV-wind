@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E14_1_unitmin_country_LRglobal.m\n');
 % 实际各国learning rate，当为nan和inf时和全球统一
 tic
 clear;
@@ -188,4 +189,4 @@ save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/ANS_ss
 % 可选：同时保存 CSV，方便 Python / Excel 直接读取
 plant_table_2070_pro2_T = array2table(plant_table_2070_pro2, 'VariableNames', plant_table_2070_pro2_header);
 
-writetable(plant_table_2070_pro2_T, '/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/ANS_ssp585/plant_table_2070_pro2_lat_lon_GW_LCOE_period_type.csv');
+writetable(plant_table_2070_pro2_T, '/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/ANS_ssp585/plant_table_2070_pro2_lat_lon_GW_LCOE_period_type.csv');fprintf('<<< 运行完成: E14_1_unitmin_country_LRglobal.m\n');

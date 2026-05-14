@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E3_transmission.m\n');
 %% E3_transmission.m（并网/输电：为每个 PV 场站生成“接入主干线”的距离与属性）
 % -------------------------------------------------------------------------
 % 功能：
@@ -160,3 +161,4 @@ for j=1:(id+i)
 end
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS_ssp585/tranmission_lines_all.dat','lines');
 
+fprintf('<<< 运行完成: E3_transmission.m\n');

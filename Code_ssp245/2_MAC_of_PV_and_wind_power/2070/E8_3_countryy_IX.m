@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E8_3_countryy_IX.m\n');
 tic
 clear;
 rmb2us=1/6.8967; % RMB to USD2019
@@ -224,3 +225,4 @@ save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp245/ANS_ss
 
 type_IX = optpowerunit_IX(:,35);
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp245/ANS_ssp245/type_IX_county_all_pro.mat','type_IX'); %
+fprintf('<<< 运行完成: E8_3_countryy_IX.m\n');

@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E2_mineral_limitation_pro.m\n');
 tic
 clear;
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS_ssp585/optpowerunit_PV_100GW_3_2_all2_5%_inilow.mat'); %
@@ -282,3 +283,4 @@ index_mineral_off = optpowerunit_country_final(m,40);
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/ANS_ssp585/index_mineral_pv_county0811_2_all_CNfirst_5%_inilow_pro.mat','index_mineral_pv') % 按照成本排序后保留的PV电厂原始序号
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/ANS_ssp585/index_mineral_ons_county0811_2_all_CNfirst_5%_inilow_pro.mat','index_mineral_ons') % 按照成本排序后保留的onshorewind电厂原始序号
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/ANS_ssp585/index_mineral_off_county0811_2_all_CNfirst_5%_inilow_pro.mat','index_mineral_off') % 按照成本排序后保留的offshorewind电厂原始序号
+fprintf('<<< 运行完成: E2_mineral_limitation_pro.m\n');

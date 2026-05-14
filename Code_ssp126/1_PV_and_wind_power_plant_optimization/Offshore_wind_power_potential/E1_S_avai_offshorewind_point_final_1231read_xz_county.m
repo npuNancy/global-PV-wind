@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E1_S_avai_offshorewind_point_final_1231read_xz_county.m\n');
 %%
 tic
 clear;
@@ -70,3 +71,4 @@ Ph = CP.*CF.*UTI_coef.*ARR_coef.*Ele_coef120.*Other_coef.*8760; % kwh/year
 P_noCF = CP.*UTI_coef.*ARR_coef.*Ele_coef120.*Other_coef; % kwh/h
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp126/offshorewind_power_all1227_xzz_county.mat','Ph','-v7.3'); % kwh/year
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp126/P_noCF_offshorewind_county.mat','P_noCF','-v7.3'); % kwh/h
+fprintf('<<< 运行完成: E1_S_avai_offshorewind_point_final_1231read_xz_county.m\n');

@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E5_powercost.m\n');
 
 tic
 clear;
@@ -409,3 +410,4 @@ save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp245/1_PV_a
 
 
 
+fprintf('<<< 运行完成: E5_powercost.m\n');

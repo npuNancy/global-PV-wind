@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E7_2_learnprice_region_county0811_all_diffuse.m\n');
 tic
 clear;
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/initialcost_ratio_country_0111low_off.mat')  % 1.PV 2.Onshorewind的成本与China的对比
@@ -529,3 +530,4 @@ learnprice_region(:,5) = learnprice_region1(:,5,11)./initialcost_ratio_country(:
 learnprice_region(:,6) = learnprice_region1(:,6,11)./initialcost_ratio_country(:,3);
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/ANS_ssp585/learnprice_region_county0811_all_2_diffuse_pro11_8_2070.mat','learnprice_region'); %
 
+fprintf('<<< 运行完成: E7_2_learnprice_region_county0811_all_diffuse.m\n');

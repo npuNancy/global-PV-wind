@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E11_index_MAC-more-than-200.m\n');
 tic
 clear;
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/ANS_ssp585/utilize_ratio2060_UHV_storage_inter_county_battery_mechanical_all_pro_8_2070.mat')  % power use efficiency with global electric transport and storage
@@ -232,3 +233,4 @@ index_mineral_off_time2 = index_mineral_off;
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/ANS_ssp585/index_mineral_pv_time2_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070.mat','index_mineral_pv_time2') % 按照成本排序&考虑建厂时间后保留的PV电厂原始序号
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/ANS_ssp585/index_mineral_ons_time2_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070.mat','index_mineral_ons_time2') % 按照成本排序后&考虑建厂时间后保留的onshorewind电厂原始序号
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/ANS_ssp585/index_mineral_off_time2_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070.mat','index_mineral_off_time2') % 按照成本排序后&考虑建厂时间后保留的offshorewind电厂原始序号
+fprintf('<<< 运行完成: E11_index_MAC-more-than-200.m\n');

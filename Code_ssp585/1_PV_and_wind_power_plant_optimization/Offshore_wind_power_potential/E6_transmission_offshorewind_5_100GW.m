@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E6_transmission_offshorewind_5_100GW.m\n');
 % Author: Rong Wang
 % Date: 2021.5.16
 
@@ -167,3 +168,4 @@ save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_a
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp585/off_pro_IX_100GW_county_5%.mat','off_pro_IX'); %
 
 
+fprintf('<<< 运行完成: E6_transmission_offshorewind_5_100GW.m\n');

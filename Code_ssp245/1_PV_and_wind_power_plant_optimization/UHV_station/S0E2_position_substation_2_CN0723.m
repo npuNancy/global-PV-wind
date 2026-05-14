@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: S0E2_position_substation_2_CN0723.m\n');
 %%
 
 
@@ -20,3 +21,4 @@ save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp245/ANS_ss
 
 % 输出调试信息
 disp('Done')
+fprintf('<<< 运行完成: S0E2_position_substation_2_CN0723.m\n');

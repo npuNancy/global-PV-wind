@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E1_powerunit_PV_county2.m\n');
 
 % -------------------------------------------------------------------------
 % E1_powerunit_PV_county2.m
@@ -1570,3 +1571,4 @@ end
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS_ssp126/position_county_PV_sameC.dat','position_county');
 
 
+fprintf('<<< 运行完成: E1_powerunit_PV_county2.m\n');

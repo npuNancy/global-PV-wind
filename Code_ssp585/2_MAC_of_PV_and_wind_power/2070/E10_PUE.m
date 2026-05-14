@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E10_PUE.m\n');
 tic
 clear;
 rmb2us=1/6.8967; % RMB to USD2019
@@ -1564,3 +1565,4 @@ save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/ANS_ss
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/ANS_ssp585/storage_year_plant_UHV_storage_reg_county_battery_mechanical_all_pro_8_2070.mat','storage_year_plant_UHV_storage_reg')  % TWh/year
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/ANS_ssp585/storage_max_plant_UHV_storage_inter_county_battery_mechanical_all_pro_8_2070.mat','storage_max_plant_UHV_storage_inter')   % TWh/h
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/ANS_ssp585/storage_year_plant_UHV_storage_inter_county_battery_mechanical_all_pro_8_2070.mat','storage_inter_year_plant_UHV_storage')  % TWh/year
+fprintf('<<< 运行完成: E10_PUE.m\n');

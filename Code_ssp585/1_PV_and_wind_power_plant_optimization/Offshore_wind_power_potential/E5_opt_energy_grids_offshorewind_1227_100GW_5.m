@@ -1,5 +1,7 @@
+fprintf('>>> 正在运行: E5_opt_energy_grids_offshorewind_1227_100GW_5.m\n');
 tic
 clear;
+global Relax_factor;
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp585/ID_dist_offshore120_1227_xz2_xz_county.mat'); % $/W
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/S_offshorewind_1227_xzz_county.mat');
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp585/costunits_offshorewind1227_xz2_xz_county.dat','-mat');
@@ -119,7 +121,7 @@ for coun = 1:size(bb1,1)
             lcoeunit(j1,10)=lcoeunit(j1,9)*(1+OMratio_substation*discount1yr(bb1(coun,1),1)); % cost
 
             % LCoE
-            lcoeunit(j1,8)=(lcoeunit(j1,6)+lcoeunit(j1,7))/lcoeunit(j1,1)/degrat1yr(bb1(coun,1),1)/1000; % LCoE million USD2019/TWh->USD2019/kWh
+            lcoeunit(j1,8)=(Relax_factor+lcoeunit(j1,6)+lcoeunit(j1,7))/lcoeunit(j1,1)/degrat1yr(bb1(coun,1),1)/1000; % LCoE million USD2019/TWh->USD2019/kWh
             if lcoeunit(j1,8)<lcoemin
                 jopt=j1;
                 lcoemin=lcoeunit(j1,8);
@@ -161,16 +163,16 @@ for coun = 1:size(bb1,1)
     coun
 end
 
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp585/off_ID_county_5%_100GW_.mat','off_ID','-v7.3'); % power plant ID,country,pro,county
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp585/position_off_100GW_county_5%.mat','position_off','-v7.3'); % position of power plant
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp585/r_unitid_lcoe_100GW_county_5%.mat','r_unitid_lcoe','-v7.3'); % 可利用面积最终确定的比例
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp585/powers_offshorewind1227_2_xz_100GW_county_5%.mat','powers','-v7.3'); %
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp585/tmp/off_ID_county_5%_100GW_.mat','off_ID','-v7.3'); % power plant ID,country,pro,county
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp585/tmp/position_off_100GW_county_5%.mat','position_off','-v7.3'); % position of power plant
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp585/tmp/r_unitid_lcoe_100GW_county_5%.mat','r_unitid_lcoe','-v7.3'); % 可利用面积最终确定的比例
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp585/tmp/powers_offshorewind1227_2_xz_100GW_county_5%.mat','powers','-v7.3'); %
 lcoe_offshorewind=powers(:,8);
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp585/lcoe_offshorewind1227_2_xz_100GW_county_5%.mat','lcoe_offshorewind','-v7.3'); % USD2019/kWh
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp585/unitid_lcoe_offshorewind1227_2_xz_100GW_county_5%.mat','unitid_lcoe','-v7.3'); %
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp585/tmp/lcoe_offshorewind1227_2_xz_100GW_county_5%.mat','lcoe_offshorewind','-v7.3'); % USD2019/kWh
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp585/tmp/unitid_lcoe_offshorewind1227_2_xz_100GW_county_5%.mat','unitid_lcoe','-v7.3'); %
 azx = sum(sum(powers(:,6:7)))*10^6/(sum(sum(powers(:,3)))*10^3); %USD/W
 powers(:,10)*10^6./(powers(:,3)*10^3);
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp585/offshorewind_power_lcoemin1227_2_xz_100GW_county_5%.mat','offshorewind_power_lcoemin','-v7.3'); % power genration of each power plant
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp585/tmp/offshorewind_power_lcoemin1227_2_xz_100GW_county_5%.mat','offshorewind_power_lcoemin','-v7.3'); % power genration of each power plant
 
 [m,n]=find(off_ID(:,2)==35);
 off_ID(m,3)
@@ -179,3 +181,4 @@ sum(powers(off_ID(m,1),3)/10^9)
 
 
 
+fprintf('<<< 运行完成: E5_opt_energy_grids_offshorewind_1227_100GW_5.m\n');

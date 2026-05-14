@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E4_num_plant.m\n');
 tic
 clear;
 
@@ -130,3 +131,4 @@ q=unique(Num_pant_ons(:,5));
 q(1)=[];
 sum(UHV_Station_country(q,7))
 
+fprintf('<<< 运行完成: E4_num_plant.m\n');

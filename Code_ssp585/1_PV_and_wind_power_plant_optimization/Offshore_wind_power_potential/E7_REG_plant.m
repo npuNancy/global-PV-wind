@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E7_REG_plant.m\n');
 tic
 clear;
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp585/off_ID_county_5%_100GW_.mat'); % off_ID % 4列分别是 power ID; Country; pro; county
@@ -80,3 +81,4 @@ end
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp585/REG_plant_off_all.mat', 'REG_plant_off', '-v7.3')  % 各电厂所在的国家，REG的ID，UHV Station的ID
 % save('H:/world/code/REG_plant_off.mat', 'REG_plant_off', '-v7.3')  % 各电厂所在的国家，REG的ID，UHV Station的ID
 
+fprintf('<<< 运行完成: E7_REG_plant.m\n');

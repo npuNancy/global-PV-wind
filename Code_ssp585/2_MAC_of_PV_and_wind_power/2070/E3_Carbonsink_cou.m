@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E3_Carbonsink_cou.m\n');
 tic
 clear;
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/carbonsink12030_xz.mat');  % g C m-2 yr-1
@@ -26,3 +27,4 @@ load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/fossilfuel_em
 pd_landsink=-land_sink_country./0.2727./fossilfuel_emissionfactor/10^6; % TWh/year
 pd_landsink(pd_landsink<0)=0;
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/ANS_ssp585/pd_landsink.mat', 'pd_landsink', '-v7.3')  % TWh/year
+fprintf('<<< 运行完成: E3_Carbonsink_cou.m\n');

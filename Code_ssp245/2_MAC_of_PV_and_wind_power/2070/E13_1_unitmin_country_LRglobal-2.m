@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E13_1_unitmin_country_LRglobal-2.m\n');
 % 实际各国learning rate，当为nan和inf时和全球统一
 tic
 clear;
@@ -12,3 +13,4 @@ index_mineral_off_time2 = index_mineral_off;
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp245/ANS_ssp245/index_mineral_pv_time2_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070.mat','index_mineral_pv_time2') % 按照成本排序&考虑建厂时间后保留的PV电厂原始序号
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp245/ANS_ssp245/index_mineral_ons_time2_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070.mat','index_mineral_ons_time2') % 按照成本排序后&考虑建厂时间后保留的onshorewind电厂原始序号
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp245/ANS_ssp245/index_mineral_off_time2_county0811_all_cou_5%_LRglobal_inilow_pro2_8_2070.mat','index_mineral_off_time2') % 按照成本排序后&考虑建厂时间后保留的offshorewind电厂原始序号
+fprintf('<<< 运行完成: E13_1_unitmin_country_LRglobal-2.m\n');

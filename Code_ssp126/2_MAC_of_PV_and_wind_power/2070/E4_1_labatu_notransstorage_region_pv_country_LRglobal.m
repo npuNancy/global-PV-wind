@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E4_1_labatu_notransstorage_region_pv_country_LRglobal.m\n');
 % 实际各国learning rate，当为nan和inf时和全球统一
 tic
 clear;
@@ -575,3 +576,4 @@ save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/ANS_ss
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/ANS_ssp126/cost_all2020_cou_pv_pro2070.mat','cost_all2020_cou');
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/ANS_ssp126/cost_ave_cou_pv_pro2070.mat','cost_ave_cou'); %
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/ANS_ssp126/costmin_cou_pv_pro2070.mat','costmin_cou'); %
+fprintf('<<< 运行完成: E4_1_labatu_notransstorage_region_pv_country_LRglobal.m\n');

@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E2_powerunit_pv_all_county.m\n');
 % -------------------------------------------------------------------------
 % E2_powerunit_pv_all_county.m
 % -------------------------------------------------------------------------
@@ -111,3 +112,4 @@ save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_a
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS_ssp585/unitid_all_w_pv_county.dat','unitid_all_w'); % 电厂id，电厂范围内所有面积
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS_ssp585/unitid_cy_w_pv_county.dat','unitid_cy_w'); % cy,每个国家内部排序
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS_ssp585/powerunit_w_pv_county.dat','powerunit_w');
+fprintf('<<< 运行完成: E2_powerunit_pv_all_county.m\n');

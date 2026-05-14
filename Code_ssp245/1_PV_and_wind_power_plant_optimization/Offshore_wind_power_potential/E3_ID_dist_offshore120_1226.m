@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E3_ID_dist_offshore120_1226.m\n');
 tic
 clear;
 
@@ -20,3 +21,4 @@ ID_dist_offshore120 = zeros(180*120,360*120);
 ID_dist_offshore120(sub2ind(size(ID_dist_offshore120), m, n))= dist_s120(sub2ind(size(dist_s120), m, n));
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp245/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp245/ID_dist_offshore120_1227_xz2_xz_county.mat','ID_dist_offshore120','-v7.3'); %  km
 
+fprintf('<<< 运行完成: E3_ID_dist_offshore120_1226.m\n');

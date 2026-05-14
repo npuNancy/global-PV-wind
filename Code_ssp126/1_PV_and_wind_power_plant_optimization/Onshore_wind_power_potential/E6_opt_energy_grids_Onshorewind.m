@@ -1,6 +1,8 @@
+fprintf('>>> 正在运行: E6_opt_energy_grids_Onshorewind.m\n');
 %%
 tic
 clear;
+global Relax_factor;
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/discount_country.mat')
 discount = discount/100;
 discount(35)=0.05; % per year
@@ -158,7 +160,7 @@ for coun = 1:192
             lcoeunit(j,14)=lcoeunit(j,5)*(1+OMratio_substation*discount1yr(coun,1)); % cost of PV module
             lcoeunit(j,16)=lcoeunit(j,7)*(1+OMratio_substation*discount1yr(coun,1)); % cost of land
             % LCoE
-            lcoeunit(j,20)=sum(lcoeunit(j,11:19),2)/lcoeunit(j,1)/degrat1yr(coun,1)/1000; % LCoE million USD2019/TWh->USD2019/kWh
+            lcoeunit(j,20)=(Relax_factor+sum(lcoeunit(j,11:19),2))/lcoeunit(j,1)/degrat1yr(coun,1)/1000; % LCoE million USD2019/TWh->USD2019/kWh
             if lcoeunit(j,20)<lcoemin
                 jopt=j;
                 lcoemin=lcoeunit(j,20);
@@ -201,11 +203,11 @@ for coun = 1:192
     coun
 end
 lcoe_onshorewind=powers(:,20);
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/lcoe_onshorewind_100GW_3_2_all_5%_inilow.mat','lcoe_onshorewind','-v7.3'); % USD2019/kWh
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/CPPP111_onshorewind_100GW_3_2_all_5%_inilow.mat','CPPP111','-v7.3'); % 	MW
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/powers_onshorewind_100GW_3_2_all_5%_inilow.mat','powers','-v7.3'); % USD2019/kWh
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/unitid_lcoe_100GW_3_2_all_5%_inilow.dat','unitid_lcoe','-v7.3');
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/unitid_lcoe_all_100GW_3_2_all_5%_inilow.dat','unitid_lcoe_all','-v7.3');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/tmp/lcoe_onshorewind_100GW_3_2_all_5%_inilow.mat','lcoe_onshorewind','-v7.3'); % USD2019/kWh
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/tmp/CPPP111_onshorewind_100GW_3_2_all_5%_inilow.mat','CPPP111','-v7.3'); % 	MW
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/tmp/powers_onshorewind_100GW_3_2_all_5%_inilow.mat','powers','-v7.3'); % USD2019/kWh
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/tmp/unitid_lcoe_100GW_3_2_all_5%_inilow.dat','unitid_lcoe','-v7.3');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/tmp/unitid_lcoe_all_100GW_3_2_all_5%_inilow.dat','unitid_lcoe_all','-v7.3');
 
 %%
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/windpower_100m_12to18_day_2.mat'); % wind_kineticenergy(4800x1950) (GWh/grid/day) for 100-m height
@@ -219,9 +221,9 @@ load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_a
 powerunit = powerunit_w;
 clear powerunit_w
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/tranmission_lines_500MW_all.dat','-mat'); % lines
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/CPPP111_onshorewind_100GW_3_2_all_5%_inilow.mat')
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/powers_onshorewind_100GW_3_2_all_5%_inilow.mat')
-load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/unitid_lcoe_100GW_3_2_all_5%_inilow.dat','-mat')
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/tmp/CPPP111_onshorewind_100GW_3_2_all_5%_inilow.mat')
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/tmp/powers_onshorewind_100GW_3_2_all_5%_inilow.mat')
+load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/tmp/unitid_lcoe_100GW_3_2_all_5%_inilow.dat','-mat')
 
 [B,IX]=sort(powers(:,20),1); %IX时powers(:,20)最小值到最大值的序号
 optpowerunit=zeros(size(powers,1),36);
@@ -241,16 +243,17 @@ optpowerunit(:,33)=cumsum(optpowerunit(:,32));
 optpowerunit(:,34)=cumsum(optpowerunit(:,1));
 
 optpowerunit_onshorewind = optpowerunit(:,1:34);
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/CPPP111_onshorewind_IX_100GW_3_2_all_5%_inilow.mat','CPPP111_IX','-v7.3'); % 	MW
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/optpowerunit_onshorewind_100GW_3_2_all_5%_inilow.mat','optpowerunit_onshorewind','-v7.3'); % power ID
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/tmp/CPPP111_onshorewind_IX_100GW_3_2_all_5%_inilow.mat','CPPP111_IX','-v7.3'); % 	MW
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/tmp/optpowerunit_onshorewind_100GW_3_2_all_5%_inilow.mat','optpowerunit_onshorewind','-v7.3'); % power ID
 powerunit_IX_onshorewind = powerunit_IX;
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/powerunit_IX_onshorewind_100GW_3_2_all_5%_inilow.mat','powerunit_IX_onshorewind','-v7.3'); % power ID
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/tranmission_lines_IX_100GW_3_2_all_5%_inilow.mat','lines_IX','-v7.3'); %
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/tmp/powerunit_IX_onshorewind_100GW_3_2_all_5%_inilow.mat','powerunit_IX_onshorewind','-v7.3'); % power ID
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/tmp/tranmission_lines_IX_100GW_3_2_all_5%_inilow.mat','lines_IX','-v7.3'); %
 powerunit_num_IX_onshorewind = powerunit_num_IX;
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/powerunit_num_IX_onshorewind_100GW_3_2_all_5%_inilow.mat','powerunit_num_IX_onshorewind','-v7.3'); %
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/tmp/powerunit_num_IX_onshorewind_100GW_3_2_all_5%_inilow.mat','powerunit_num_IX_onshorewind','-v7.3'); %
 
 
 [m,n] = find(powerunit_num_IX_onshorewind(:,5)==35);
 sum(optpowerunit_onshorewind(m,30))/10^6 % TW
 sum(optpowerunit_onshorewind(m,1)) % TWh/year
 
+fprintf('<<< 运行完成: E6_opt_energy_grids_Onshorewind.m\n');

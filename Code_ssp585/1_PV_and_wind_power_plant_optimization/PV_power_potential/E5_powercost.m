@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E5_powercost.m\n');
 %% E5_powercost.m（成本单元 cost unit 构造：由近及远扩容并累积成本/碳项）
 % -------------------------------------------------------------------------
 % 功能（与会话总结一致）：
@@ -501,3 +502,4 @@ save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_a
 
 
 
+fprintf('<<< 运行完成: E5_powercost.m\n');

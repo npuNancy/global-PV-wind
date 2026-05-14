@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E4_costunits_offshorewind1226_2.m\n');
 %%
 tic
 clear;
@@ -118,3 +119,4 @@ asd = sum(costunits_offshorewind,2);
 costunits_offshorewind(m,:)=[];
 
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp245/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp245/costunits_offshorewind1227_xz2_xz_county.dat','costunits_offshorewind');
+fprintf('<<< 运行完成: E4_costunits_offshorewind1226_2.m\n');

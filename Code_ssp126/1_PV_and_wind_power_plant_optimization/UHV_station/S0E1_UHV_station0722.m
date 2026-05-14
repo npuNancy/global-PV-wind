@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: S0E1_UHV_station0722.m\n');
 tic
 clear;
 
@@ -223,4 +224,4 @@ angDeg = c .* rad2deg;
 end
 
 % 输出调试信息
-disp('Done')
+disp('Done')fprintf('<<< 运行完成: S0E1_UHV_station0722.m\n');

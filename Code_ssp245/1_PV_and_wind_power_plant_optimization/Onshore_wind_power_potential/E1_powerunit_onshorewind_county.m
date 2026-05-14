@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E1_powerunit_onshorewind_county.m\n');
 % Author: Rong Wang
 % Date: 2021.5.16
 
@@ -1535,3 +1536,4 @@ end
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp245/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp245/position_county_onshorewind_500MW_sameC.dat','position_county');
 
 
+fprintf('<<< 运行完成: E1_powerunit_onshorewind_county.m\n');

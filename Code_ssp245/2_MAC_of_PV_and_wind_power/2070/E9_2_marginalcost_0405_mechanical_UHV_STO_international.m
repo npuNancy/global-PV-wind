@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E9_2_marginalcost_0405_mechanical_UHV_STO_international.m\n');
 tic
 clear;
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Data/r_module_hardwarecost_pv.mat');
@@ -1109,3 +1110,4 @@ axis([0 100 -200 250]);
 %
 % % carbon neutrality
 %
+fprintf('<<< 运行完成: E9_2_marginalcost_0405_mechanical_UHV_STO_international.m\n');

@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E4_num_plant.m\n');
 % -------------------------------------------------------------------------
 % E4_num_plant.m（UHV 分区/站点分配：给每个 PV 场站打上 dom(REG) 与 UHV 站点 ID）
 % -------------------------------------------------------------------------
@@ -163,3 +164,4 @@ save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_a
 
 
 
+fprintf('<<< 运行完成: E4_num_plant.m\n');

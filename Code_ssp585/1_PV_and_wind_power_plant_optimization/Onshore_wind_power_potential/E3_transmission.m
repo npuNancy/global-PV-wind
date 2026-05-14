@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E3_transmission.m\n');
 % Author: Yijing Wang
 % Date: 2022.2.09
 
@@ -139,3 +140,4 @@ save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_a
 % toc
 
 
+fprintf('<<< 运行完成: E3_transmission.m\n');

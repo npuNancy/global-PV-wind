@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E2_cost_offshorewind1226.m\n');
 tic
 clear;
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp585/S_offshorewind_1227_xzz_county2.mat');
@@ -15,3 +16,4 @@ cost_offshorewind(sub2ind(size(cost_offshorewind), m, n))= C(sub2ind(size(C), m,
 
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp585/cost_offshorewind1227_xz2_xz_county.mat','cost_offshorewind','-v7.3'); % $/W
 
+fprintf('<<< 运行完成: E2_cost_offshorewind1226.m\n');

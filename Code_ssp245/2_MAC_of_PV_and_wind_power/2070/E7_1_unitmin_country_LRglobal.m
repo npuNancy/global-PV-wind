@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E7_1_unitmin_country_LRglobal.m\n');
 % 实际各国learning rate，当为nan和inf时和全球统一
 tic
 clear;
@@ -173,4 +174,4 @@ plant_table_2070 = [
 ];
 
 % 1.lat; 2. lon; 3.GW; 4.$/kWh; 5.period(2021-2070年，5年为一个阶段，即1为2021-2025,10为2066-2070); 6.type(1.pv; 2.onshore; 3.offshore)
-save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp245/ANS_ssp245/plant_table_2070_lat_lon_GW_LCOE_period_type.mat', 'plant_table_2070');
+save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp245/ANS_ssp245/plant_table_2070_lat_lon_GW_LCOE_period_type.mat', 'plant_table_2070');fprintf('<<< 运行完成: E7_1_unitmin_country_LRglobal.m\n');

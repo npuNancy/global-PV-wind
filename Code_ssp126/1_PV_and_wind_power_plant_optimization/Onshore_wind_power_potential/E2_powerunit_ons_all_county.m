@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E2_powerunit_ons_all_county.m\n');
 tic
 clear;
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/position_county_onshorewind_500MW_sameC.dat','-mat');
@@ -73,3 +74,4 @@ save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_a
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/unitid_all_w_onshorewind_county_500MW.dat','unitid_all_w');
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/unitid_cy_w_onshorewind_county_500MW.dat','unitid_cy_w');
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/powerunit_w_onshorewind_county_500MW.dat','powerunit_w');
+fprintf('<<< 运行完成: E2_powerunit_ons_all_county.m\n');

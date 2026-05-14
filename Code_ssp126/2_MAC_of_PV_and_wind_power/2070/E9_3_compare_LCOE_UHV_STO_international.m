@@ -1,3 +1,4 @@
+fprintf('>>> 正在运行: E9_3_compare_LCOE_UHV_STO_international.m\n');
 tic
 clear
 load('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/ANS_ssp126/countryy_IX_county_all_pro.mat')
@@ -186,3 +187,4 @@ CHO_ALL(:,2) = optpowerunit_IX(:,40);
 CHO_ALL(:,3) = cho;
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/ANS_ssp126/CHO_ALL_pro_8_2070.mat','CHO_ALL'); %
 
+fprintf('<<< 运行完成: E9_3_compare_LCOE_UHV_STO_international.m\n');
