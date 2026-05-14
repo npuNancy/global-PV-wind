@@ -100,5 +100,13 @@ for ii = 1:length(file_list)
         copyfile(fullfile(BS_ANS, 'tmp', file_list(ii).name), fullfile(BS_ANS, file_list(ii).name));
     end
 end
+% E6: 输电线路连接 + 按 LCOE 排序
+fprintf('=== Running E6_transmission_offshorewind ===\n');
+run('E6_transmission_offshorewind_5_100GW.m');
+
+% E7: 区域 REG 分配
+fprintf('=== Running E7_REG_plant ===\n');
+run('E7_REG_plant.m');
+
 fprintf('=== Done! ===\n');
 fprintf('<<< 运行完成: auto_run_off.m\n');
