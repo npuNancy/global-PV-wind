@@ -1,0 +1,70 @@
+fprintf('>>> 正在运行: auto_run_PV.m\n');
+% auto_run_PV.m — PV 场站选址 + 松弛系数二分搜索 (SSP-126)
+% 用法: cd 到本文件所在目录, 然后运行:
+%   matlab -batch auto_run_PV &> run_PV.log
+global Relax_factor;
+global BS_TARGET BS_MIN BS_MAX BS_GAP BS_ITER BS_ANS;
+
+BS_TARGET = 11510013;  % 11510.01253 GW in MW
+BS_ANS = '/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS_ssp126';
+
+% 创建临时目录
+if ~exist(fullfile(BS_ANS, 'tmp'), 'dir')
+    mkdir(fullfile(BS_ANS, 'tmp'));
+end
+
+% 步骤 1-5 只运行一次（不受 Relax_factor 影响）
+fprintf('=== Running E1-E5 (prerequisite steps) ===\n');
+fprintf('E1_powerunit_PV_county2');
+run('E1_powerunit_PV_county2.m');
+fprintf('E2_powerunit_pv_all_county');
+run('E2_powerunit_pv_all_county.m');
+fprintf('E3_transmission');
+run('E3_transmission.m');
+fprintf('E4_num_plant');
+run('E4_num_plant.m');
+fprintf('E5_powercost');
+run('E5_powercost.m');
+fprintf('=== E1-E5 completed ===\n');
+
+% 二分搜索
+BS_MIN = -1000;
+BS_MAX = 1000;
+BS_GAP = 1e8;
+BS_ITER = 0;
+
+fprintf('=== Starting binary search for PV (SSP-126) ===\n');
+fprintf('Target capacity: %.0f MW (%.2f GW)\n', BS_TARGET, BS_TARGET/1000);
+
+while (BS_GAP > 1000) && (BS_MAX - BS_MIN > 0.001)
+    BS_ITER = BS_ITER + 1;
+    Relax_factor = (BS_MIN + BS_MAX) / 2;
+    fprintf('Iter %d: Relax_factor = %.6f\n', BS_ITER, Relax_factor);
+
+    run('E6_opt_energy_grids_PV_3_country.m');
+
+    total_installed_capa = sum(optpowerunit_PV(:,30));
+
+    if total_installed_capa > BS_TARGET
+        BS_MAX = Relax_factor;
+    else
+        BS_MIN = Relax_factor;
+    end
+    BS_GAP = abs(total_installed_capa - BS_TARGET);
+    fprintf('  Total: %.0f MW, GAP: %.0f MW\n', total_installed_capa, BS_GAP);
+end
+
+fprintf('=== Binary search converged after %d iterations ===\n', BS_ITER);
+fprintf('Final Relax_factor: %.6f\n', Relax_factor);
+fprintf('Final total capacity: %.0f MW (%.2f GW)\n', total_installed_capa, total_installed_capa/1000);
+
+% 收敛后，将 tmp/ 内容复制到 ANS_ssp126/
+fprintf('=== Copying results from tmp/ to ANS_ssp126/ ===\n');
+file_list = dir(fullfile(BS_ANS, 'tmp'));
+for ii = 1:length(file_list)
+    if ~file_list(ii).isdir
+        copyfile(fullfile(BS_ANS, 'tmp', file_list(ii).name), fullfile(BS_ANS, file_list(ii).name));
+    end
+end
+fprintf('=== Done! ===\n');
+fprintf('<<< 运行完成: auto_run_PV.m\n');
