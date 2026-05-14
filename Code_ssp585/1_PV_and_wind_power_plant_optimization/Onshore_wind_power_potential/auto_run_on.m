@@ -1,8 +1,7 @@
 fprintf('>>> 正在运行: auto_run_on.m\n');
-% auto_run_on.m — Onshore Wind 场站选址 + 松弛系数二分搜索 (SSP-585)
+% auto_run_on.m — Onshore Wind 场站选址 + 松弛系数二分搜索 (SSP-585) — 使用加速版 E6
 % 用法: cd 到本文件所在目录, 然后运行:
 %   matlab -batch auto_run_on &> run_on.log
-global Relax_factor;
 
 % 是否运行 E1-E5 前置步骤
 % true  = 运行 E1-E5
@@ -35,8 +34,6 @@ else
     fprintf('=== Skipping E1-E5 because run_E1_E5 = false ===\n');
 end
 
-global BS_TARGET BS_MIN BS_MAX BS_GAP BS_ITER BS_ANS Relax_factor;
-
 BS_TARGET = 2741063;  % 2741.063300133798 GW in MW
 BS_ANS = '/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp585';
 
@@ -59,12 +56,8 @@ while (BS_GAP > 1000) && (BS_MAX - BS_MIN > 0.001)
     Relax_factor = (BS_MIN + BS_MAX) / 2;
     fprintf('Iter %d: Relax_factor = %.6f\n', BS_ITER, Relax_factor);
 
-    run('E6_opt_energy_grids_Onshorewind.m');
-
-    % E6 中的 clear 会清除当前工作区的全局变量引用，需要重新声明
-    global BS_TARGET BS_MIN BS_MAX BS_GAP BS_ITER BS_ANS Relax_factor;
-
-    total_installed_capa = sum(optpowerunit_onshorewind(:,30));
+    % 快速评估：只返回总装机，不保存文件，不构造 unitid_lcoe
+    total_installed_capa = E6_opt_energy_grids_Onshorewind_fast(Relax_factor, false, BS_ANS);
 
     if total_installed_capa > BS_TARGET
         BS_MAX = Relax_factor;
@@ -77,6 +70,10 @@ end
 
 fprintf('=== Binary search converged after %d iterations ===\n', BS_ITER);
 fprintf('Final Relax_factor: %.6f\n', Relax_factor);
+
+% 最终保存：用收敛后的 Relax_factor 完整生成 tmp/ 结果
+fprintf('=== Running final E6 save with converged Relax_factor ===\n');
+[total_installed_capa, optpowerunit_onshorewind] = E6_opt_energy_grids_Onshorewind_fast(Relax_factor, true, BS_ANS);
 fprintf('Final total capacity: %.0f MW (%.2f GW)\n', total_installed_capa, total_installed_capa/1000);
 
 % 收敛后，将 tmp/ 内容复制到 ANS_ssp585/
