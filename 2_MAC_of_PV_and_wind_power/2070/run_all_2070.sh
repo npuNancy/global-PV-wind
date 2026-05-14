@@ -35,64 +35,6 @@ SCRIPTS=(
     E13_1_unitmin_country_LRglobal-2.m
     E13_2_learnprice_region_county0811_all_nodiffuse.m
     E14_1_unitmin_country_LRglobal.m
-    E14_2_learnprice_region_county0811_all_diffuse.m
-    E15_1_trans_capacity_and_cost.m
-    E15_2_trans_capacity_and_cost_mechanical.m
-    E16_countryy_IX.m
-    E17_1_marginalcost_0405_battery_UHV_STO_international.m
-    E17_2_marginalcost_0405_mechanical_UHV_STO_international.m
-    E18_compare_LCOE_UHV_STO_international.m
-    E19_1_marginalcost_0405_battery_UHV_STO_international.m
-    E19_2_marginalcost_0405_mechanical_UHV_STO_international.m
-    E20_1_etrans_1000_2_nodomUHV0822.m
-    E20_2_etrans_1000_2_nodomUHVsto0822.m
-    E20_3_etrans_1000_2_nointerUHV.m
-    E20_4_etrans_1000_2_nointerUHV0822.m
-    E20_5_etrans_1000_2_nointerUHVsto0822.m
-    'E20_6_etrans_1000_2_nosto0822_没有国际运输附带的sto.m'
-    E20_7_etrans_1000_2_nosto0822.m
-    E20_8_etrans_1000_2_noUHV0822.m
-    E20_9_etrans_1000_2_noUHVsto0822.m
-    E20_10_etrans_1000_2_去掉部分洲之间的UHV.m
-    E20_11_etrans_1000_2.m
-    E21_1_MAC_no替换电厂_nodomUHV_nosto.m
-    E21_2_MAC_no替换电厂_nodomUHV.m
-    E21_3_MAC_no替换电厂_nointerUHV_noSto_noUHV.m
-    E21_4_MAC_no替换电厂_nointerUHV_noSto.m
-    E21_5_MAC_no替换电厂_nointerUHV_noUHV.m
-    E21_6_MAC_no替换电厂_nointerUHV.m
-    E21_7_MAC_no替换电厂_nosto.m
-    E21_8_MAC_no替换电厂.m
-    E22_compare_LCOE.m
-    E23_MAC2060_UHV_STO_international_withUHVcost_sameEPEF_2070.m
-    E24_1__etrans_lant_clearsomeUHV.m
-    E24_2__etrans_lant.m
-    E24_3_etrans_lant2.m
-    E24_4_etrans_lant-nodomUHV.m
-    E24_5__etrans_lant-nodomUHV_nosto.m
-    E24_6__etrans_lant-nodomUHVinterUHV.m
-    E24_7__etrans_lant-nosto.m
-    E25_mineral_limit.m
-    E26_1_learnprice_region_county0811_all_diffuse.m
-    E26_2_learnprice_region_county0811_all_nodiffuse.m
-    E27_1_MAC_no替换电厂_nointerUHV_noSto_noUHV.m
-    E27_2_MAC_no替换电厂_nointerUHV_noSto.m
-    E27_3_MAC_no替换电厂_nointerUHV.m
-    E27_4_MAC_no替换电厂_nodomUHV_nosto.m
-    E27_5_MAC_no替换电厂_nodomUHV.m
-    E27_6_MAC_no替换电厂_nointerUHV_noUHV.m
-    E27_7_MAC_no替换电厂_nosto.m
-    E27_8_MAC_no替换电厂.m
-    E28_compare_LCOE.m
-    E29_1_MAC2060_UHV_STO_international_withUHVcost_sameEPEF_2020to40.m
-    E29_2_MAC2060_UHV_STO_international_withUHVcost_sameEPEF_2045.m
-    E29_3_MAC2060_UHV_STO_international_withUHVcost_sameEPEF_2050.m
-    E29_4_MAC2060_UHV_STO_international_withUHVcost_sameEPEF_2055.m
-    E29_5_MAC2060_UHV_STO_international_withUHVcost_sameEPEF_2060.m
-    E29_6_MAC2060_UHV_STO_international_withUHVcost_sameEPEF_2065.m
-    E29_7_MAC2060_UHV_STO_international_withUHVcost_sameEPEF_2070.m
-    E30_mineral_limit_xz.m
-    E31_etrans_lant_xz2.m
 )
 
 echo "========================================="
