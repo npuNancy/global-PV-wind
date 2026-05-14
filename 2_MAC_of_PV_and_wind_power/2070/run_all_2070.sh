@@ -8,34 +8,34 @@ cd /data4/yanxiaokai/project_energy_climate/global-PV-wind/2_MAC_of_PV_and_wind_
 
 # 定义运行顺序
 SCRIPTS=(
-    # E1_provincial_mineral_distribution.m
-    # E2_mineral_limitation_pro.m
-    # E3_Carbonsink_cou.m
-    # E4_1_labatu_notransstorage_region_pv_country_LRglobal.m
-    # E4_2_labatu_notransstorage_region_ons_country_LRglobal.m
-    # E4_3_labatu_notransstorage_region_off_country_LRglobal.m
-    # E5_1_labatu_notransstorage_region_pv_country_LRglobal.m
-    # E5_2_labatu_notransstorage_region_ons_country_LRglobal.m
-    # E5_3_labatu_notransstorage_region_off_country_LRglobal.m
-    # E6_1_unitmin_country_LRglobal-2.m
-    # E6_2_learnprice_region_county0811_all_nodiffuse.m
-    # E7_1_unitmin_country_LRglobal.m
-    # E7_2_learnprice_region_county0811_all_diffuse.m
-    # E8_1_trans_capacity_and_cost.m
-    # E8_2_trans_capacity_and_cost_mechanical.m
-    # E8_3_countryy_IX.m
-    # E9_1_marginalcost_0405_battery_UHV_STO_international.m
-    # E9_2_marginalcost_0405_mechanical_UHV_STO_international.m
-    # E9_3_compare_LCOE_UHV_STO_international.m
-    # E10_PUE.m
-    # E11_index_MAC-more-than-200.m
-    # E12_1_labatu_notransstorage_region_pv_country_LRglobal.m
-    # E12_2_labatu_notransstorage_region_ons_country_LRglobal.m
-    # E12_3_labatu_notransstorage_region_off_country_LRglobal.m
-    # E13_1_unitmin_country_LRglobal-2.m
-    # E13_2_learnprice_region_county0811_all_nodiffuse.m
-    # E14_1_unitmin_country_LRglobal.m
-    # E14_2_learnprice_region_county0811_all_diffuse.m
+    E1_provincial_mineral_distribution.m
+    E2_mineral_limitation_pro.m
+    E3_Carbonsink_cou.m
+    E4_1_labatu_notransstorage_region_pv_country_LRglobal.m
+    E4_2_labatu_notransstorage_region_ons_country_LRglobal.m
+    E4_3_labatu_notransstorage_region_off_country_LRglobal.m
+    E5_1_labatu_notransstorage_region_pv_country_LRglobal.m
+    E5_2_labatu_notransstorage_region_ons_country_LRglobal.m
+    E5_3_labatu_notransstorage_region_off_country_LRglobal.m
+    E6_1_unitmin_country_LRglobal-2.m
+    E6_2_learnprice_region_county0811_all_nodiffuse.m
+    E7_1_unitmin_country_LRglobal.m
+    E7_2_learnprice_region_county0811_all_diffuse.m
+    E8_1_trans_capacity_and_cost.m
+    E8_2_trans_capacity_and_cost_mechanical.m
+    E8_3_countryy_IX.m
+    E9_1_marginalcost_0405_battery_UHV_STO_international.m
+    E9_2_marginalcost_0405_mechanical_UHV_STO_international.m
+    E9_3_compare_LCOE_UHV_STO_international.m
+    E10_PUE.m
+    E11_index_MAC-more-than-200.m
+    E12_1_labatu_notransstorage_region_pv_country_LRglobal.m
+    E12_2_labatu_notransstorage_region_ons_country_LRglobal.m
+    E12_3_labatu_notransstorage_region_off_country_LRglobal.m
+    E13_1_unitmin_country_LRglobal-2.m
+    E13_2_learnprice_region_county0811_all_nodiffuse.m
+    E14_1_unitmin_country_LRglobal.m
+    E14_2_learnprice_region_county0811_all_diffuse.m
     E15_1_trans_capacity_and_cost.m
     E15_2_trans_capacity_and_cost_mechanical.m
     E16_countryy_IX.m
