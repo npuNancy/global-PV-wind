@@ -262,7 +262,7 @@ for coun = 1:1:34
             %     i
         end
     end
-    coun
+    % coun
 end
 
 for coun = 35 % 1:192
@@ -487,7 +487,7 @@ for coun = 36:1:192
             %     i
         end
     end
-    coun
+    % coun
 end
 
 t=costs;

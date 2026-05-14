@@ -188,7 +188,7 @@ for coun = 1:34
         end
         %     i
     end
-    coun
+    % coun
 end
 
 % wind=SR2(1:id,:); % delete unused data
@@ -399,7 +399,7 @@ for coun = 36:192
         end
         %     i
     end
-    coun
+    % coun
 end
 
 t=costs;

@@ -671,7 +671,7 @@ for coun = 1:34 %max(max(GADM_country120)) %1:43% 45:59 %61:
     end
 
 
-    coun
+    % coun
     clear powerunit
 end
 
@@ -1529,7 +1529,7 @@ for coun = 36:1:max(max(GADM_country120)) %1:43% 45:59 %61:
     end
 
 
-    coun
+    % coun
     clear powerunit
 end
 

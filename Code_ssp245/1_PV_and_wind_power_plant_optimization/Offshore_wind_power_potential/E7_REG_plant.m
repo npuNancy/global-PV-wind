@@ -63,7 +63,7 @@ for i = 1:size(mmm,1)
             end
         end
     end
-    i
+    % i
     %     end
     %
     %     if mmm(i)==35

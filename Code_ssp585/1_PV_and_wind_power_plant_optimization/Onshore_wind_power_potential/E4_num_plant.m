@@ -69,7 +69,7 @@ for i = 1:size(mmm,1)
                 n12 = n12+1;
             end
         end
-        i
+        % i
     end
 
     if mmm(i)==35
@@ -105,7 +105,7 @@ for i = 1:size(mmm,1)
                 n12 = n12+1;
             end
         end
-        i
+        % i
     end
 end
 
@@ -122,7 +122,7 @@ for i = 1:size(aa,1)
     REG_plant_ons(Num_pant_ons(m,2),1) = Num_pant_ons(m,4);
     REG_plant_ons(Num_pant_ons(m,2),2) = Num_pant_ons(m,1);
     REG_plant_ons(Num_pant_ons(m,2),3) = Num_pant_ons(m,5);
-    i
+    % i
 end
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp585/powerdemand_plant_ons_all.mat', 'powerdemand_plant_ons', '-v7.3')  % 各电厂分配的power demand (TWh/year)，该区域有UHV的地方才有需电量
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp585/REG_plant_ons_all.mat', 'REG_plant_ons', '-v7.3')  % 各电厂所在的国家，REG的ID， UHV Station的ID

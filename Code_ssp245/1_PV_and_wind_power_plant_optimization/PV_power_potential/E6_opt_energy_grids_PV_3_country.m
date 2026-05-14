@@ -261,7 +261,7 @@ for coun = 1:192
 
         %    ii
     end
-    coun
+    % coun
 end
 
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp245/1_PV_and_wind_power_plant_optimization/PV_power_potential/ANS_ssp245/tmp/powers_PV_100GW_3_2_all2_5%_inilow.mat','powers','-v7.3'); % USD2019/kWh

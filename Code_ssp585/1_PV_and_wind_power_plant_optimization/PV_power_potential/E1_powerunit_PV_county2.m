@@ -705,7 +705,7 @@ for coun = 1:1:34 %max(max(GADM_country120))
     end
 
 
-    coun
+    % coun
     clear powerunit
 end
 
@@ -1564,7 +1564,7 @@ for coun =36:1:max(max(GADM_country120))
     end
 
 
-    coun
+    % coun
     clear powerunit
 end
 

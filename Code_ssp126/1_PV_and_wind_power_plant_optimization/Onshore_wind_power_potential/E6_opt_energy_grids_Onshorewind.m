@@ -200,7 +200,7 @@ for coun = 1:192
         end
         %     i
     end
-    coun
+    % coun
 end
 lcoe_onshorewind=powers(:,20);
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS_ssp126/tmp/lcoe_onshorewind_100GW_3_2_all_5%_inilow.mat','lcoe_onshorewind','-v7.3'); % USD2019/kWh

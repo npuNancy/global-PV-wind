@@ -160,7 +160,7 @@ for coun = 1:size(bb1,1)
         clear jopt
     end
     clear costunits_offshorewind1
-    coun
+    % coun
 end
 
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp245/1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS_ssp245/tmp/off_ID_county_5%_100GW_.mat','off_ID','-v7.3'); % power plant ID,country,pro,county

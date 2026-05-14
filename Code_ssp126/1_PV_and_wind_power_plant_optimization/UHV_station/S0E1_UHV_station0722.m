@@ -120,7 +120,7 @@ for i = 1:size(mmm,1)
             position_c(n11,7) = dom; % 象限编号
             n11 = n11+1;
         end
-        i
+        % i
     end
 
     % 中国：不做 4 象限，直接使用 7 个国内分区
@@ -131,7 +131,7 @@ for i = 1:size(mmm,1)
         position_c(n11:n11+6,6) = powerdemand_CN2060; % 7 分区需求
         position_c(n11:n11+6,7) = [1:1:7]'; % dom=1..7
         n11 = n11+7;
-        i
+        % i
     end
 end
 
@@ -161,7 +161,7 @@ for i = 1:size(mmm,1)
     position_c(n11,6) = powerdemand;
     position_c(n11,7) = 0; % 单站点国家
     n11 = n11+1;
-    i
+    % i
 end
 
 % 最终站点表：
@@ -199,7 +199,7 @@ for i = 1:size(position_c,1)
             end
         end
     end
-    i
+    % i
 end
 
 save('/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/ANS_ssp126/distance_UHV_Station_all.mat', 'distance_UHV_Station', '-v7.3')
