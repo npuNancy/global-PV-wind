@@ -34,6 +34,8 @@ Data/Slope_world.tif
 1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS
 1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS
 
+china_pv_wind_matlab_lisibo
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
