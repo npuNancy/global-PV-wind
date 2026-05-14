@@ -3,6 +3,38 @@ fprintf('>>> 正在运行: auto_run_on.m\n');
 % 用法: cd 到本文件所在目录, 然后运行:
 %   matlab -batch auto_run_on &> run_on.log
 global Relax_factor;
+
+% 是否运行 E1-E5 前置步骤
+% true  = 运行 E1-E5
+% false = 跳过 E1-E5，直接使用已有中间结果
+% 注意: E1 中有 clear global，会销毁所有全局变量，
+%       因此 BS_* 的声明和赋值必须放在 E1-E5 之后
+run_E1_E5 = false;
+
+if run_E1_E5
+    % 步骤 1-5 只运行一次
+    fprintf('=== Running E1-E5 (prerequisite steps) ===\n');
+
+    fprintf('E1_powerunit_onshorewind_county\n');
+    run('E1_powerunit_onshorewind_county.m');
+
+    fprintf('E2_powerunit_ons_all_county\n');
+    run('E2_powerunit_ons_all_county.m');
+
+    fprintf('E3_transmission\n');
+    run('E3_transmission.m');
+
+    fprintf('E4_num_plant\n');
+    run('E4_num_plant.m');
+
+    fprintf('E5_powercost\n');
+    run('E5_powercost.m');
+
+    fprintf('=== E1-E5 completed ===\n');
+else
+    fprintf('=== Skipping E1-E5 because run_E1_E5 = false ===\n');
+end
+
 global BS_TARGET BS_MIN BS_MAX BS_GAP BS_ITER BS_ANS;
 
 BS_TARGET = 2741063;  % 2741.063300133798 GW in MW
@@ -12,15 +44,6 @@ BS_ANS = '/data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp585/1_
 if ~exist(fullfile(BS_ANS, 'tmp'), 'dir')
     mkdir(fullfile(BS_ANS, 'tmp'));
 end
-
-% 步骤 1-5 只运行一次
-fprintf('=== Running E1-E5 (prerequisite steps) ===\n');
-run('E1_powerunit_onshorewind_county.m');
-run('E2_powerunit_ons_all_county.m');
-run('E3_transmission.m');
-run('E4_num_plant.m');
-run('E5_powercost.m');
-fprintf('=== E1-E5 completed ===\n');
 
 % 二分搜索
 BS_MIN = -1000;

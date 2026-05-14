@@ -3,6 +3,35 @@ fprintf('>>> 正在运行: auto_run_off.m\n');
 % 用法: cd 到本文件所在目录, 然后运行:
 %   matlab -batch auto_run_off &> run_off.log
 global Relax_factor;
+
+% 是否运行 E1-E4 前置步骤
+% true  = 运行 E1-E4
+% false = 跳过 E1-E4，直接使用已有中间结果
+% 注意: E1 中有 clear global，会销毁所有全局变量，
+%       因此 BS_* 的声明和赋值必须放在 E1-E4 之后
+run_E1_E4 = false;
+
+if run_E1_E4
+    % 步骤 1-4 只运行一次
+    fprintf('=== Running E1-E4 (prerequisite steps) ===\n');
+
+    fprintf('E1_S_avai_offshorewind_point_final_1231read_xz_county\n');
+    run('E1_S_avai_offshorewind_point_final_1231read_xz_county.m');
+
+    fprintf('E2_cost_offshorewind1226\n');
+    run('E2_cost_offshorewind1226.m');
+
+    fprintf('E3_ID_dist_offshore120_1226\n');
+    run('E3_ID_dist_offshore120_1226.m');
+
+    fprintf('E4_costunits_offshorewind1226_2\n');
+    run('E4_costunits_offshorewind1226_2.m');
+
+    fprintf('=== E1-E4 completed ===\n');
+else
+    fprintf('=== Skipping E1-E4 because run_E1_E4 = false ===\n');
+end
+
 global BS_TARGET BS_MIN BS_MAX BS_GAP BS_ITER BS_ANS;
 
 BS_TARGET = 404050;  % 404.05 GW in MW
@@ -13,13 +42,6 @@ if ~exist(fullfile(BS_ANS, 'tmp'), 'dir')
     mkdir(fullfile(BS_ANS, 'tmp'));
 end
 
-% 步骤 1-4 只运行一次
-fprintf('=== Running E1-E4 (prerequisite steps) ===\n');
-run('E1_S_avai_offshorewind_point_final_1231read_xz_county.m');
-run('E2_cost_offshorewind1226.m');
-run('E3_ID_dist_offshore120_1226.m');
-run('E4_costunits_offshorewind1226_2.m');
-fprintf('=== E1-E4 completed ===\n');
 
 % 二分搜索
 BS_MIN = -1000;
