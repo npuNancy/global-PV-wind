@@ -1,0 +1,17 @@
+All files are for a paper that is under review.
+
+Please use these files with caution, as the paper is still under review.
+
+Data, code or files here may be modified.
+
+A notification will be released when there is update of the data.
+
+Please note that run 'PV_power potential' , 'Onshore wind_power potential' and 'Offshore wind_power potential' files first to optimize spatial distribution and size of PV，onshorewind and offshore wind power plants, then run 'Optimization and MAC' file to  obtain marginal abatement cost curve.
+
+Rong Wang
+
+10 Jan 2023
+
+Contact: rongwang@fudan.edu.cn
+
+更多代码说明见 `Document/china_pv_wind_matlab-code_ssp245-说明文档.md`
