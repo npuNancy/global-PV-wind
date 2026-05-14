@@ -31,6 +31,9 @@ Data/windpower_100m_12to18_day_2.mat
 Data/Slope_world.mat
 Data/Slope_world.tif
 
+1_PV_and_wind_power_plant_optimization/Offshore_wind_power_potential/ANS
+1_PV_and_wind_power_plant_optimization/Onshore_wind_power_potential/ANS
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
