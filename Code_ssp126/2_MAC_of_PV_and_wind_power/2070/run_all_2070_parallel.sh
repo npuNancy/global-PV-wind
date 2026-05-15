@@ -1,13 +1,36 @@
 #!/bin/bash
 # 并行运行 2_MAC_of_PV_and_wind_power/2070/ 下所有 MATLAB 脚本
 # 并行点：E4_1/E4_2/E4_3, E5_1/E5_2/E5_3, E12_1/E12_2/E12_3
-# 用法: bash run_all_2070_parallel.sh &> run_all_2070_parallel.log
+# 用法: bash run_all_2070_parallel.sh [MODE] &> run_all_2070_parallel.log
+#   MODE: original (默认) | lutcost | dp
+#   original: 运行原始 E4/E12 脚本
+#   lutcost:  运行查表+成本预计算加速版
+#   dp:       运行查表+成本预计算+动态规划加速版
+
+MODE="${1:-original}"
 
 cd /data4/yanxiaokai/project_energy_climate/global-PV-wind/Code_ssp126/2_MAC_of_PV_and_wind_power/2070
 
 SCRIPT_DIR=$(pwd)
 LOG_DIR="${SCRIPT_DIR}/parallel_logs"
 mkdir -p "$LOG_DIR"
+
+# 根据模式选择 E4/E12 脚本后缀
+case "$MODE" in
+    original)
+        SUFFIX=""
+        ;;
+    lutcost)
+        SUFFIX="_lutcost"
+        ;;
+    dp)
+        SUFFIX="_dp"
+        ;;
+    *)
+        echo "错误: 未知模式 '$MODE'，请使用 original | lutcost | dp"
+        exit 1
+        ;;
+esac
 
 FAILED=()
 
@@ -54,6 +77,7 @@ run_parallel() {
 
 echo "========================================="
 echo "Parallel MATLAB run starting at $(date)"
+echo "Mode: $MODE"
 echo "Working directory: $SCRIPT_DIR"
 echo "========================================="
 
@@ -71,9 +95,9 @@ done
 
 # ---- 阶段 2: 并行执行 E4_1/E4_2/E4_3 ----
 run_parallel "E4" \
-    E4_1_labatu_notransstorage_region_pv_country_LRglobal.m \
-    E4_2_labatu_notransstorage_region_ons_country_LRglobal.m \
-    E4_3_labatu_notransstorage_region_off_country_LRglobal.m
+    E4_1_labatu_notransstorage_region_pv_country_LRglobal${SUFFIX}.m \
+    E4_2_labatu_notransstorage_region_ons_country_LRglobal${SUFFIX}.m \
+    E4_3_labatu_notransstorage_region_off_country_LRglobal${SUFFIX}.m
 
 # ---- 阶段 3: 并行执行 E5_1/E5_2/E5_3 ----
 # E5_* 也无交叉依赖，各 E5_i 只依赖对应的 E4_i 输出
@@ -114,9 +138,9 @@ done
 
 # ---- 阶段 6: 并行执行 E12_1/E12_2/E12_3 ----
 run_parallel "E12" \
-    E12_1_labatu_notransstorage_region_pv_country_LRglobal.m \
-    E12_2_labatu_notransstorage_region_ons_country_LRglobal.m \
-    E12_3_labatu_notransstorage_region_off_country_LRglobal.m
+    E12_1_labatu_notransstorage_region_pv_country_LRglobal${SUFFIX}.m \
+    E12_2_labatu_notransstorage_region_ons_country_LRglobal${SUFFIX}.m \
+    E12_3_labatu_notransstorage_region_off_country_LRglobal${SUFFIX}.m
 
 # ---- 阶段 7: 顺序执行 E13-E14 ----
 echo ""
@@ -133,11 +157,12 @@ done
 echo ""
 echo "========================================="
 echo "All done at $(date)"
+echo "Mode: $MODE"
 if [ ${#FAILED[@]} -gt 0 ]; then
     echo "Failed scripts (${#FAILED[@]}):"
     for f in "${FAILED[@]}"; do
         echo "  - $f (log: ${LOG_DIR}/${f%.m}.log)"
-    done
+    fi
 else
     echo "All scripts completed successfully!"
 fi
