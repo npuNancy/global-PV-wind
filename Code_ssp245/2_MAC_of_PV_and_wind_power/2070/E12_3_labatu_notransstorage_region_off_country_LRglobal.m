@@ -307,19 +307,23 @@ for country = 1:1:192
                 pene=zeros(5,2);
                 pene(1,1)=p1/100; % peneratration ratio in 2020-2030
                 idx=find(optpowerunit_IX(:,36)>=pene(1,1)); % percentage of energy
+                if isempty(idx), continue; end
                 unit2(1,1)=idx(1);
                 for p2=0:1:(100-p1)
                     pene(2,1)=(p1+p2)/100; % peneratration ratio in 2030-2040
                     idx=find(optpowerunit_IX(:,36)>=pene(2,1)); % percentage of energy
+                    if isempty(idx), continue; end
                     unit2(2,1)=idx(1);
                     for p3=0:1:(100-p1-p2)
                         pene(3,1)=(p1+p2+p3)/100; % peneratration ratio in 2040-2050
                         idx=find(optpowerunit_IX(:,36)>=pene(3,1)); % percentage of energy
+                        if isempty(idx), continue; end
                         unit2(3,1)=idx(1);
                         for p4=0:1:(100-p1-p2-p3)
                             pene(4,1)=(p1+p2+p3+p4)/100; % peneratration ratio in 2050-2060
                             pene(5,1)= 1; % peneratration ratio in 2050-2060
                             idx=find(optpowerunit_IX(:,36)>=pene(4,1)); % percentage of energy
+                            if isempty(idx), continue; end
                             unit2(4,1)=idx(1);
                             unit2(5,1)=size(optpowerunit_IX,1);
                             costall_PV=0;
@@ -385,39 +389,48 @@ for country = 1:1:192
                 pene=zeros(10,2);
                 pene(1,1)=p1/100; % peneratration ratio in 2020-2030
                 idx=find(optpowerunit_IX(:,36)>=pene(1,1)); % percentage of energy
+                if isempty(idx), continue; end
                 unit2(1,1)=idx(1);
                 for p2=peneminA(1,1)-p1
                     pene(2,1)=(p1+p2)/100; % peneratration ratio in 2030-2040
                     idx=find(optpowerunit_IX(:,36)>=pene(2,1)); % percentage of energy
+                    if isempty(idx), continue; end
                     unit2(2,1)=idx(1);
                     for p3=peneminA(1,1)-p1-p2:1:peneminA(2,1)-p1-p2
                         pene(3,1)=(p1+p2+p3)/100; % peneratration ratio in 2040-2050
                         idx=find(optpowerunit_IX(:,36)>=pene(3,1)); % percentage of energy
+                        if isempty(idx), continue; end
                         unit2(3,1)=idx(1);
                         for p4=peneminA(2,1)-p1-p2-p3
                             pene(4,1)=(p1+p2+p3+p4)/100; % peneratration ratio in 2050-2060
                             idx=find(optpowerunit_IX(:,36)>=pene(4,1)); % percentage of energy
+                            if isempty(idx), continue; end
                             unit2(4,1)=idx(1);
                             for p5=peneminA(2,1)-p1-p2-p3-p4:1:peneminA(3,1)-p1-p2-p3-p4
                                 pene(5,1)=(p1+p2+p3+p4+p5)/100; % peneratration ratio in 2050-2060
                                 idx=find(optpowerunit_IX(:,36)>=pene(5,1)); % percentage of energy
+                                if isempty(idx), continue; end
                                 unit2(5,1)=idx(1);
                                 for p6=peneminA(3,1)-p1-p2-p3-p4-p5
                                     pene(6,1)=(p1+p2+p3+p4+p5+p6)/100; % peneratration ratio in 2050-2060
                                     idx=find(optpowerunit_IX(:,36)>=pene(6,1)); % percentage of energy
+                                    if isempty(idx), continue; end
                                     unit2(6,1)=idx(1);
                                     for p7=peneminA(3,1)-p1-p2-p3-p4-p5-p6:1:peneminA(4,1)-p1-p2-p3-p4-p5-p6
                                         pene(7,1)=(p1+p2+p3+p4+p5+p6+p7)/100; % peneratration ratio in 2050-2060
                                         idx=find(optpowerunit_IX(:,36)>=pene(7,1)); % percentage of energy
+                                        if isempty(idx), continue; end
                                         unit2(7,1)=idx(1);
                                         for p8=peneminA(4,1)-p1-p2-p3-p4-p5-p6-p7
                                             pene(8,1)=(p1+p2+p3+p4+p5+p6+p7+p8)/100; % peneratration ratio in 2050-2060
                                             idx=find(optpowerunit_IX(:,36)>=pene(8,1)); % percentage of energy
+                                            if isempty(idx), continue; end
                                             unit2(8,1)=idx(1);
                                             for p9=peneminA(4,1)-p1-p2-p3-p4-p5-p6-p7-p8:1:peneminA(5,1)-p1-p2-p3-p4-p5-p6-p7-p8
                                                 pene(9,1)=(p1+p2+p3+p4+p5+p6+p7+p8+p9)/100; % peneratration ratio in 2050-2060
                                                 pene(10,1)= 1; % peneratration ratio in 2050-2060
                                                 idx=find(optpowerunit_IX(:,36)>=pene(9,1)); % percentage of energy
+                                                if isempty(idx), continue; end
                                                 unit2(9,1)=idx(1);
                                                 unit2(10,1)=size(optpowerunit_IX,1);
                                                 costall_PV=0;
