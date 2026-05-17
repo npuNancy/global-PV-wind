@@ -42,6 +42,8 @@ ANS_ssp585/
 
 china_pv_wind_matlab_lisibo
 
+bug_fix_record.md
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
