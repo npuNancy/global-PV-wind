@@ -11,6 +11,17 @@ mkdir -p "$LOG_DIR"
 
 FAILED=()
 
+# 遇到失败时打印摘要并退出整个脚本
+abort() {
+    local script="$1"
+    echo ""
+    echo "========================================="
+    echo "ABORTED: $script failed. Stopping all execution."
+    echo "Check log: ${LOG_DIR}/${script%.m}.log"
+    echo "========================================="
+    exit 1
+}
+
 # 运行单个 MATLAB 脚本，带日志
 run_matlab() {
     local script="$1"
@@ -27,12 +38,14 @@ run_matlab() {
 }
 
 # 并行运行一组 MATLAB 脚本，等待全部完成后检查结果
+# 若任意一个失败，收集完所有结果后中断整个脚本
 # 用法: run_parallel "组名" 脚本1 脚本2 脚本3 ...
 run_parallel() {
     local group_name="$1"
     shift
     local scripts=("$@")
     local pids=()
+    local group_failed=()
 
     echo ""
     echo "=== [PARALLEL] Starting group: $group_name at $(date) ==="
@@ -44,12 +57,20 @@ run_parallel() {
         pids+=($!)
     done
 
-    # 等待所有后台进程
+    # 等待所有后台进程，收齐结果再决定是否中断
+    # （不提前 kill，避免留下残损的输出文件）
     for i in "${!pids[@]}"; do
-        wait "${pids[$i]}" || FAILED+=("${scripts[$i]}")
+        if ! wait "${pids[$i]}"; then
+            group_failed+=("${scripts[$i]}")
+        fi
     done
 
     echo "=== [PARALLEL] Finished group: $group_name at $(date) ==="
+
+    if [ ${#group_failed[@]} -gt 0 ]; then
+        echo "Failed in group $group_name: ${group_failed[*]}"
+        abort "${group_failed[0]}"
+    fi
 }
 
 echo "========================================="
@@ -66,7 +87,7 @@ for script in \
     E3_Carbonsink_cou.m; do
     logfile="${LOG_DIR}/${script%.m}.log"
     > "$logfile"
-    run_matlab "$script" "$logfile" || FAILED+=("$script")
+    run_matlab "$script" "$logfile" || abort "$script"
 done
 
 # ---- 阶段 2: 并行执行 E4_1/E4_2/E4_3 (DP版) ----
@@ -98,7 +119,7 @@ for script in \
     E9_3_compare_LCOE_UHV_STO_international.m; do
     logfile="${LOG_DIR}/${script%.m}.log"
     > "$logfile"
-    run_matlab "$script" "$logfile" || FAILED+=("$script")
+    run_matlab "$script" "$logfile" || abort "$script"
 done
 
 # ---- 阶段 5: 顺序执行 E10-E11 ----
@@ -109,7 +130,7 @@ for script in \
     E11_index_MAC-more-than-200.m; do
     logfile="${LOG_DIR}/${script%.m}.log"
     > "$logfile"
-    run_matlab "$script" "$logfile" || FAILED+=("$script")
+    run_matlab "$script" "$logfile" || abort "$script"
 done
 
 # ---- 阶段 6: 并行执行 E12_1/E12_2/E12_3 (DP版) ----
@@ -127,18 +148,11 @@ for script in \
     E14_1_unitmin_country_LRglobal.m; do
     logfile="${LOG_DIR}/${script%.m}.log"
     > "$logfile"
-    run_matlab "$script" "$logfile" || FAILED+=("$script")
+    run_matlab "$script" "$logfile" || abort "$script"
 done
 
 echo ""
 echo "========================================="
 echo "All done at $(date)"
-if [ ${#FAILED[@]} -gt 0 ]; then
-    echo "Failed scripts (${#FAILED[@]}):"
-    for f in "${FAILED[@]}"; do
-        echo "  - $f (log: ${LOG_DIR}/${f%.m}.log)"
-    done
-else
-    echo "All scripts completed successfully!"
-fi
+echo "All scripts completed successfully!"
 echo "========================================="
